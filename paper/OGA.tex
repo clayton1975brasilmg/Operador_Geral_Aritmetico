@@ -1,0 +1,601 @@
+% OGA.tex -- build with: latexmk -pdf OGA.tex   (pdfLaTeX + BibTeX)
+% For arXiv upload OGA.tex and OGA.bbl (not the PDF).
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{cite}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{maintheorem}{Theorem}
+\renewcommand{\themaintheorem}{\Alph{maintheorem}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\M}[2]{\mathbin{\mathrm{M}(#1,#2)}}
+\newcommand{\BigM}[2]{\mathop{\vcenter{\hbox{\Huge\rule[-0.25ex]{0pt}{2.05ex}$\mathrm{M}$}}}\limits_{#1}^{#2}}
+\newcommand{\Dom}{\operatorname{Dom}}
+
+\title{The General Arithmetic Operator $\mathrm{M}(b,n)$:\\
+commutative operations at every integer level\\ and for every real base}
+\author{Clayton Ramos Pereira}
+\date{Working draft, December 22, 2026}
+
+\hypersetup{pdftitle={The General Arithmetic Operator M(b,n)},
+  pdfauthor={Clayton Ramos Pereira}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For a real base $b>0$, $b\neq 1$, we study the family of partial binary
+operations $\mathrm{M}(b,n)$, $n\in\mathbb{Z}$, that starts from addition at
+level $0$ and in which the logarithm to base $b$ carries each level to the
+level below. Level $1$ is multiplication, level $2$ is
+$b^{\log_b x\,\log_b y}$, and level $-1$ is $\log_b(b^x+b^y)$, which expresses
+the logarithm of a sum through the logarithms of its terms. For $b=e$, and
+recently for $b>1$, this family is known. We treat all bases, including
+$0<b<1$, in one notation, and prove the following.
+(1) The value in one base determines the value in another base only at the
+levels $0$, $1$ and $2$.
+(2) If four consecutive levels exist and give the same value on a pair of real
+numbers, then both numbers are $2$ and $b=\sqrt2$.
+(3) For $b>1$ we determine the limit of the operation as $n\to-\infty$: it is
+the larger operand if $b>e^{1/e}$, and otherwise the maximum of the two operands
+and the larger fixed point of $t\mapsto b^t$.
+(4) For $0<b<1$, real pairs on which the operation is defined exist at every
+negative level if and only if $b\le 1/16$.
+(5) On the extended complex numbers, exact neutral elements for the real numbers
+exist down to level $-2$ if $b>1$ and down to level $-3$ if $0<b<1$, and at no
+lower level.
+The last result motivates the Marta complex numbers, which keep the rectangular
+and the polar form of a number together.
+\end{abstract}
+
+\noindent\textbf{MSC 2020:} 39B12 (primary); 26A18, 33B10 (secondary).
+
+\noindent\textbf{Keywords:} commutative hyperoperations, iterated logarithm,
+iterated exponential, log-sum-exp, neutral element, extended complex numbers.
+
+\tableofcontents
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The logarithm of a sum}
+
+The logarithm turns a product into a sum: $\log_b(xy)=\log_b x+\log_b y$. This
+work began in 2002 with a question that a mathematics student put to the author:
+prove that there is, or that there is not, an operation $*$ such that
+\begin{equation}\label{eq:question}
+  \log_b(x+y)=\log_b x * \log_b y .
+\end{equation}
+In other words, can the logarithm of a sum be computed from the logarithms of
+its terms alone?
+
+Throughout, a \emph{base} is a real number $b$ with $b>0$ and $b\neq 1$. The
+answer to the question depends on whether $*$ is allowed to depend on the base.
+If it is not, the answer is negative, and two bases are enough to see it.
+
+\begin{theorem}\label{thm:no-common}
+Let $k\neq l$ be bases. There is no binary operation $*$ on $\RR$ that satisfies
+\eqref{eq:question} for all $x,y>0$ both with $b=k$ and with $b=l$.
+\end{theorem}
+
+\begin{proof}
+Take $x=y=1$. Since $\log_b 1=0$ for every base, \eqref{eq:question} gives
+$\log_k 2=0*0=\log_l 2$, that is, $\ln 2/\ln k=\ln 2/\ln l$. Hence $k=l$, a
+contradiction.
+\end{proof}
+
+For example, $0*0$ would have to be $\log_2 2=1$ and also $\log_4 2=1/2$. The
+contradiction has a clear source: the numbers $\log_b x$ and $\log_b y$ do not
+say which base produced them, and an operation that receives only these numbers
+has lost the base. The way out is an operation that keeps the base as a
+parameter.
+
+\subsection{The answer, and the family it belongs to}
+
+For real $x$ and $y$, put
+\begin{equation}\label{eq:marta}
+  x\M{b}{-1}y=\log_b\bigl(b^x+b^y\bigr).
+\end{equation}
+
+\begin{proposition}\label{prop:log-sum}
+For every base $b$ and all $x,y>0$,
+\begin{equation}\label{eq:answer}
+  \log_b(x+y)=\log_b x\M{b}{-1}\log_b y .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+With $X=\log_b x$ and $Y=\log_b y$, the right-hand side is
+$\log_b(b^X+b^Y)=\log_b(x+y)$.
+\end{proof}
+
+There is no conflict with Theorem~\ref{thm:no-common}, because $\M{2}{-1}$ and
+$\M{4}{-1}$ are different operations: $0\M{2}{-1}0=1$ and
+$0\M{4}{-1}0=1/2$. We call \eqref{eq:marta} the \emph{Marta operation}.
+
+The step that leads from addition to the Marta operation can be repeated.
+Equation \eqref{eq:answer} says that the logarithm carries addition to
+$\M{b}{-1}$, just as it carries multiplication to addition. If we ask that the
+logarithm carry each operation to the one below it,
+\begin{equation}\label{eq:rec-intro}
+  \log_b\bigl(u\M{b}{n}v\bigr)=\log_b u\M{b}{n-1}\log_b v ,
+\end{equation}
+and that level $0$ be addition, we obtain an operation for every integer $n$.
+Level $1$ is multiplication, level $2$ is $b^{\log_b x\,\log_b y}$, and the
+levels below $-1$ are nested logarithms of sums of nested exponentials, for
+instance
+\[
+  x\M{b}{-2}y=\log_b\log_b\bigl(b^{b^x}+b^{b^y}\bigr).
+\]
+We call $\M{b}{n}$ the \emph{General Arithmetic Operator}, or OGA, from its name
+in Portuguese, \emph{Operador Geral Aritm\'etico}. The letter $\mathrm{M}$
+honours Marta, the author's mother.
+
+\subsection{Related work}\label{sec:related}
+
+The idea of placing addition and multiplication on a ladder of operations joined
+by the logarithm is more than a century old.
+
+\paragraph{Commutative hyperoperations.}
+Bennett~\cite{Bennett1915} defined the operations of positive level with base
+$e$ by the recurrence \eqref{eq:rec-intro}, and asked whether the level can be
+made real or complex. Carroll~\cite{Carroll2001} extended the chain, still with
+base $e$, to all integer levels. He proved that every operation of the chain is
+associative and commutative and distributes over the previous one, and gave the
+neutral elements of the levels $-1$ to $3$, with $-\infty$ at level $-1$.
+Jaramillo~\cite{Jaramillo2021} studied the algebraic structure of these
+hyperoperations and of related sequences, and wrote level $-1$ with an arbitrary
+base in a remark. In three papers from 2026,
+Heiber~\cite{Heiber2026a,Heiber2026b,Heiber2026c} studies the family for the
+bases $b=e^a$ with $a>0$, that is, $b>1$, at all integer levels, with
+quasi-arithmetic means, branches of the complex logarithm, distributivity
+between distant levels and an extension to quaternions.
+
+\paragraph{Level $-1$ in other fields.}
+With $b=e$, the function $\log(e^x+e^y)$ is the log-sum-exp function of
+numerical analysis and machine learning, where it serves as a smooth
+approximation of the maximum~\cite{BlanchardHigham2020}. With a parameter $h$,
+the operation $h\ln(e^{x/h}+e^{y/h})$ tends to $\max(x,y)$ as $h\to0^+$. This is
+the Maslov dequantization, which joins ordinary arithmetic to max-plus, or
+tropical, algebra~\cite{Litvinov2007}. That limit moves the base and keeps the
+level. The limit studied in Section~\ref{sec:marta} moves the level and keeps
+the base.
+
+\paragraph{Iterated exponentials.}
+The operations of high and low level are built from iterates of $t\mapsto b^t$.
+Their behaviour, with the critical bases $e^{-e}$ and $e^{1/e}$, is classical;
+Knoebel~\cite{Knoebel1981} gives a survey. Iterates of non-integer order, which
+Bennett had in mind, lead to functional equations such as
+$\varphi(\varphi(x))=e^x$, which Kneser~\cite{Kneser1950} solved with a real
+analytic function. We do not treat non-integer levels here.
+
+\paragraph{What is not claimed.}
+We claim no originality for the family $\M{b}{n}$ or for its basic properties.
+For $b>1$, the present work coincides with the papers above on the following
+points:
+\begin{itemize}[nosep]
+  \item the definition and the general formula
+        \cite{Bennett1915,Carroll2001,Heiber2026a};
+  \item associativity, commutativity and distributivity between adjacent levels
+        \cite{Carroll2001,Heiber2026a};
+  \item the neutral and absorbing elements of the first levels, and the fact
+        that the neutral element of one level is the absorbing element of the
+        next \cite{Carroll2001,Heiber2026a};
+  \item the real domains of the operations, with neutral elements as endpoints
+        \cite{Heiber2026b};
+  \item the identity $2\M{\sqrt2}{n}2=4$ at every level
+        \cite{Heiber2026a,Heiber2026c}.
+\end{itemize}
+The coinciding results were obtained independently: the author learned of these
+papers only in December 2026, while reviewing the literature. Further points of
+contact are mentioned where they occur. The notation is specific to this work;
+it is chosen so that all integer levels and all bases, including $0<b<1$, can be
+treated uniformly.
+
+\subsection{Main results}\label{sec:main-results}
+
+The following results were not found in the literature we consulted. At most
+levels, $\M{b}{n}$ is not defined for all real operands, so we call a real pair $(x,y)$ \emph{admissible} for $(b,n)$ if $x\M{b}{n}y$
+exists as a real number.
+
+The first result concerns the change of base. A \emph{conversion} from $b$ to $k$
+at level $n$, on a set of pairs admissible for both bases, is a function $C$ with
+$x\M{k}{n}y=C\bigl(x\M{b}{n}y\bigr)$ for all pairs of the set.
+
+\begin{maintheorem}[Section~\ref{sec:base}]\label{thm:A}
+Let $b\neq k$ be bases. At levels $0$ and $1$ the identity is a conversion. At
+level $2$, if $b$ and $k$ lie on the same side of $1$, $C(t)=t^{\log_k b}$ is a
+conversion. At every other integer level there is no conversion on any nonempty
+open set of pairs admissible for both bases.
+\end{maintheorem}
+
+The second result says that the identity $2\M{\sqrt2}{n}2=4$ is the only one of
+its kind.
+
+\begin{maintheorem}[Section~\ref{sec:marta}]\label{thm:B}
+Let $b$ be a base and let $x$ and $y$ be real. If $x\M{b}{n}y$ exists and has
+the same value at four consecutive integer levels, then $x=y=2$ and $b=\sqrt2$,
+and the value is $4$ at every integer level.
+\end{maintheorem}
+
+Three consecutive levels are not enough. With $x=3$, $y=3/2$ and
+$\ln b=\ln x\ln y/\ln(xy)$, so that $b=1.3446\ldots$, the levels $0$, $1$ and $2$
+all give $9/2$, but level $3$ gives $3.2856\ldots$
+
+The third result gives the behaviour of the very low levels when $b>1$. For
+$1<b\le e^{1/e}$, let $\beta_b$ be the larger real fixed point of
+$t\mapsto b^t$, with $\beta_b=e$ when $b=e^{1/e}$.
+
+\begin{maintheorem}[Section~\ref{sec:marta}]\label{thm:C}
+Let $b>1$ and let $x$ and $y$ be real. Then
+\[
+  \lim_{n\to-\infty} x\M{b}{n}y=
+  \begin{cases}
+    \max(x,y) & \text{if } b>e^{1/e},\\
+    \max(x,y,\beta_b) & \text{if } 1<b\le e^{1/e}.
+  \end{cases}
+\]
+\end{maintheorem}
+
+For $b=e$, Carroll~\cite{Carroll2001} stated as probable that this limit is
+$\max(x,y)$. Theorem~\ref{thm:C} confirms it, and shows that the answer changes
+at the critical base $e^{1/e}$.
+
+For $0<b<1$ the negative levels behave in another way. From level $-2$ on, some
+pairs are not admissible, and for many bases no pair is admissible from some
+level on.
+
+\begin{maintheorem}[Section~\ref{sec:fractional}]\label{thm:D}
+Let $0<b<1$, and let $p$ be the real number with $b^p=p$.
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+  \item Every negative level has admissible real pairs if and only if
+        $b\le 1/16$.
+  \item A single real pair $(x,y)$ is admissible at all negative levels if and
+        only if $x=y=p$ and $b\le b^*$, where $b^*=c^{1/c}=0.0468\ldots$ and
+        $c=0.3463\ldots$ is the solution in $(0,1)$ of $c^{\,c}=2c$.
+\end{enumerate}
+\end{maintheorem}
+
+The fifth result concerns neutral elements. On the real numbers, the operation
+$\M{b}{n}$ has a neutral element for every $n\ge0$ and for no $n<0$. We pass to
+the set $\overline{\CC}$ of the points $a+ci$ with $a,c\in[-\infty,+\infty]$, and
+define the operation there with the principal logarithm. A \emph{neutral element
+for the reals} at level $n$ is a point $w$ of $\overline{\CC}$ such that
+$x\M{b}{n}w=x$ for every real $x$.
+
+\begin{maintheorem}[Section~\ref{sec:extended}]\label{thm:E}
+Let $k\ge1$ be an integer. In $\overline{\CC}$ there is a neutral element for the
+reals at level $-k$ if and only if $k\le2$, when $b>1$, or $k\le3$, when
+$0<b<1$.
+\end{maintheorem}
+
+For instance, with $b>1$ the point $+\infty+(\pi/\ln b)\,i$ is neutral at level
+$-2$; it appears, without a proof of neutrality, in~\cite{Heiber2026b}. What is
+lost below these levels is always an angle: of a zero, of an infinity, or of a
+number of turns that the rectangular form $(a,c)$ does not record. This leads to
+the \emph{Marta complex numbers} of Section~\ref{sec:martacomplex}, which keep
+the rectangular and the polar form together.
+
+\subsection{Three guiding principles}
+
+Several choices in this work follow three principles, which we state because
+they explain the course of the paper.
+\begin{enumerate}[label=(\alph*),nosep]
+  \item Do not destroy information. The base is kept in $\M{b}{n}$ for this
+        reason, and so are the angle and the turns in
+        Section~\ref{sec:martacomplex}.
+  \item When there are two or more possibilities, keep all of them, under
+        different names.
+  \item When a limitation appears, look for a definition that goes around it.
+\end{enumerate}
+
+\subsection{Organization and conventions}
+
+Section~\ref{sec:operator} defines the operator and computes its first levels.
+Section~\ref{sec:iterated} studies the iterated logarithm and the iterated
+exponential, and Section~\ref{sec:general} uses them to prove the general formula
+and the algebraic properties. Section~\ref{sec:elements} treats the neutral
+element, the inverse operation and the absorbing element, and
+Section~\ref{sec:base} the change of base. Section~\ref{sec:marta} studies the
+level $-1$ and the lower levels for $b>1$, and Section~\ref{sec:fractional} the
+negative levels for $0<b<1$. In Sections~\ref{sec:operator}
+to~\ref{sec:fractional} all operands are real. Section~\ref{sec:extended} passes
+to the extended complex numbers and Section~\ref{sec:martacomplex} to the Marta
+complex numbers. Section~\ref{sec:conclusion} lists open problems.
+
+We write $\ln$ for the natural logarithm and $\log_b x=\ln x/\ln b$. Powers $b^x$
+with real $x$ are the usual real powers, and nested powers are read from the top:
+$b^{b^x}=b^{(b^x)}$.
+\section{The operator \texorpdfstring{$\mathrm{M}(b,n)$}{M(b,n)}}\label{sec:operator}
+
+\subsection{Parameters and operands}
+
+The operator is written
+\[
+  x\M{b}{n}y ,\qquad\text{or, in display,}\qquad x\BigM{b}{n}y ,
+\]
+where the real number $b>0$, $b\neq1$, is the \emph{base}, the integer $n$ is the
+\emph{level}, and $x$ and $y$ are the \emph{operands}. In
+Sections~\ref{sec:operator} to~\ref{sec:fractional} the operands are real. As a
+function, the operator has four arguments, $b$, $n$, $x$ and $y$. With $b$ and $n$
+fixed, $\M{b}{n}$ is a binary operation, possibly partial, and it is of this
+operation that we say that it is commutative or associative or that it has a
+neutral element. Outside the real numbers more than one rule of computation is
+possible, and further parameters are added after a bar, as in $\M{b}{n\,|\,s}$;
+they are not needed before Section~\ref{sec:extended}.
+
+\subsection{Definition}
+
+A \emph{partial binary operation} on $\RR$ is a function from a subset of $\RR^2$,
+its domain, to $\RR$. We write $\Dom(b,n)$ for the domain of $\M{b}{n}$, and say
+that $x\M{b}{n}y$ \emph{exists} when $(x,y)\in\Dom(b,n)$.
+
+\begin{definition}\label{def:family}
+Fix a base $b$. The family $\M{b}{n}$, $n\in\ZZ$, consists of partial binary
+operations on $\RR$ such that:
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item\label{it:zero} $x\M{b}{0}y=x+y$ for all real $x$ and $y$;
+  \item\label{it:rec} for every integer $n$ and all real $x$ and $y$,
+    $x\M{b}{n-1}y$ exists if and only if $b^x\M{b}{n}b^y$ exists and is
+    positive, and in that case
+    \begin{equation}\label{eq:rec}
+      \log_b\bigl(b^x\M{b}{n}b^y\bigr)=x\M{b}{n-1}y ;
+    \end{equation}
+  \item\label{it:pos} for every $n\ge1$, the operands and the values of
+    $\M{b}{n}$ are positive.
+\end{enumerate}
+\end{definition}
+
+In display, with $x=\log_b(b^x)$ and $y=\log_b(b^y)$ written out, the recurrence
+\eqref{eq:rec} takes the symmetric form
+\begin{equation}\label{eq:rec-sym}
+  \log_b\Bigl(b^x\BigM{b}{n}b^y\Bigr)
+  =\log_b(b^x)\BigM{b}{n-1}\log_b(b^y) .
+\end{equation}
+On the real numbers \eqref{eq:rec} and \eqref{eq:rec-sym} say the same thing.
+They differ on the complex numbers, where $\log_b(b^x)$ need not be equal to $x$,
+and there \eqref{eq:rec-sym} is the correct form (Section~\ref{sec:extended}).
+
+\begin{remark}[Why condition \ref{it:pos} is needed]\label{rem:positive}
+The recurrence speaks only of operands of the form $b^x$, which are positive.
+Without \ref{it:pos} nothing would be said about the others. At level $1$, for
+example, the recurrence does not give $(-2)\cdot(-3)=6$. We call the domain fixed
+by Definition~\ref{def:family} the \emph{natural domain}. Extending an operation
+beyond it is a separate choice, made in Section~\ref{sec:elements}.
+\end{remark}
+
+\begin{remark}[Provenance]
+With base $e$ and positive levels, the recurrence is in
+Bennett~\cite{Bennett1915}; with base $e$ and all integer levels, in
+Carroll~\cite{Carroll2001}; with $b>1$ and all integer levels, in
+Heiber~\cite{Heiber2026a}.
+\end{remark}
+
+\subsection{Going up and going down}
+
+Raising $b$ to both sides of \eqref{eq:rec} gives the operation of level $n$ from
+that of level $n-1$. Reading \eqref{eq:rec} from right to left gives the operation
+of level $n-1$ from that of level $n$:
+\begin{align}
+  \text{ascent:}\quad  & u\M{b}{n}v=b^{\,\log_b u\M{b}{n-1}\log_b v},
+     && n\ge1,\ u,v>0, \label{eq:up}\\
+  \text{descent:}\quad & x\M{b}{n-1}y=\log_b\bigl(b^x\M{b}{n}b^y\bigr),
+     && n\le0,\ x,y\in\RR. \label{eq:down}
+\end{align}
+Each formula holds whenever one of its sides exists; in \eqref{eq:down} this
+includes the condition that the argument of the logarithm be positive. Starting at
+addition, the ascent reaches all positive levels and the descent all negative
+ones. This is the content of the next theorem.
+
+\begin{theorem}[existence and uniqueness]\label{thm:exists-unique}
+For each base $b$ there is exactly one family of partial binary operations that
+satisfies Definition~\ref{def:family}.
+\end{theorem}
+
+\begin{proof}
+\emph{Uniqueness.} Level $0$ is given by \ref{it:zero}. We show that each level
+determines its neighbour farther from $0$.
+
+Let $n\ge1$ and suppose that $\M{b}{n-1}$ is known. By \ref{it:pos}, a pair
+$(u,v)$ in $\Dom(b,n)$ has $u,v>0$ and a positive value. Write $u=b^x$ and
+$v=b^y$, with $x=\log_b u$ and $y=\log_b v$. Since the value is automatically
+positive, \ref{it:rec} says that $(u,v)\in\Dom(b,n)$ if and only if
+$(x,y)\in\Dom(b,n-1)$, and \eqref{eq:rec} gives the value \eqref{eq:up}. Hence
+$\M{b}{n}$ is determined, with its domain.
+
+Let $n\le0$ and suppose that $\M{b}{n}$ is known. Condition \ref{it:rec} gives
+directly the domain and the values \eqref{eq:down} of $\M{b}{n-1}$. By induction in
+both directions, all levels are determined.
+
+\emph{Existence.} Define level $0$ by \ref{it:zero}. For $n\ge1$, define
+$\M{b}{n}$ by \eqref{eq:up} on the pairs $(u,v)$ with $u,v>0$ and
+$(\log_b u,\log_b v)\in\Dom(b,n-1)$. For $n\le0$, define $\M{b}{n-1}$ by
+\eqref{eq:down} on the pairs $(x,y)$ for which $b^x\M{b}{n}b^y$ exists and is
+positive. Condition \ref{it:zero} holds by construction, and \ref{it:pos} holds
+because powers of $b$ are positive. For $n\le0$, \ref{it:rec} is the definition of
+level $n-1$. For $n\ge1$, let $x$ and $y$ be real. By the definition of level $n$,
+$(b^x,b^y)\in\Dom(b,n)$ if and only if $(x,y)\in\Dom(b,n-1)$; the value is then
+$b^{\,x\M{b}{n-1}y}$, which is positive and whose logarithm is
+$x\M{b}{n-1}y$. This is \ref{it:rec}.
+\end{proof}
+
+The proof is constructive but does not describe the domains. This is done in
+Section~\ref{sec:general}, with the iterated logarithm and the iterated
+exponential of Section~\ref{sec:iterated}. A version of
+Theorem~\ref{thm:exists-unique} for an arbitrary pair of mutually inverse
+functions in the place of $b^x$ and $\log_b x$ has been checked in the proof
+assistant Lean~4; the file accompanies this paper.
+
+\subsection{The first levels}
+
+\begin{proposition}\label{prop:first-levels}
+For every base $b$, the operations of levels $-2$ to $3$ are as follows.
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item\label{it:lm2} $x\M{b}{-2}y=\log_b\log_b\bigl(b^{b^x}+b^{b^y}\bigr)$. It
+    exists for all real $x$ and $y$ if $b>1$, and exactly when
+    $b^{b^x}+b^{b^y}<1$ if $0<b<1$.
+  \item\label{it:lm1} $x\M{b}{-1}y=\log_b(b^x+b^y)$, for all real $x$ and $y$.
+  \item\label{it:l1} $x\M{b}{1}y=xy$, for $x,y>0$.
+  \item\label{it:l2} $x\M{b}{2}y=b^{\log_b x\,\log_b y}$, for $x$ and $y$ in
+    $D_2$, where $D_2=(1,\infty)$ if $b>1$ and $D_2=(0,1)$ if $0<b<1$.
+  \item\label{it:l3} $x\M{b}{3}y=b^{\,b^{(\log_b\log_b x)(\log_b\log_b y)}}$, for
+    $x$ and $y$ in $D_3$, where $D_3=(b,\infty)$ if $b>1$ and $D_3=(b,1)$ if
+    $0<b<1$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\ref{it:lm1} In the descent \eqref{eq:down} with $n=0$, the number $b^x+b^y$ is
+always positive.
+
+\ref{it:lm2} With $n=-1$ in \eqref{eq:down},
+$b^x\M{b}{-1}b^y=\log_b S$ with $S=b^{b^x}+b^{b^y}$, and the condition is
+$\log_b S>0$. If $b>1$, this means $S>1$, which always holds, because
+$b^{b^x}>b^0=1$. If $0<b<1$, it means $S<1$.
+
+\ref{it:l1} By the ascent \eqref{eq:up} with $n=1$,
+$b^{\log_b x+\log_b y}=b^{\log_b x}\,b^{\log_b y}=xy$, for all $x,y>0$.
+
+\ref{it:l2} By \eqref{eq:up} with $n=2$ and \ref{it:l1}, the operands must
+satisfy $x>0$ and $\log_b x>0$, that is, $x\in D_2$, and likewise for $y$. The
+value is $b$ raised to the product $\log_b x\,\log_b y$.
+
+\ref{it:l3} By \eqref{eq:up} with $n=3$ and \ref{it:l2}, the operands must satisfy
+$x>0$ and $\log_b x\in D_2$. If $b>1$, this is $\log_b x>1$, or $x>b$. If
+$0<b<1$, it is $0<\log_b x<1$, or $b<x<1$. The value is $b$ raised to
+$b^{(\log_b\log_b x)(\log_b\log_b y)}$.
+\end{proof}
+
+Multiplication is not assumed in Definition~\ref{def:family}. It is deduced from
+addition by one application of the recurrence. The base is a parameter of the
+operation, but it leaves no trace in the values of levels $0$ and $1$. From level
+$2$ on, and from level $-1$ down, it does: $4\M{2}{2}8=2^{2\cdot3}=64$ and
+$4\M{4}{2}8=4^{1\cdot3/2}=8$.
+
+\begin{example}\label{ex:values}
+With $b=2$:
+\begin{gather*}
+  3\M{2}{-1}3=\log_2(8+8)=4,\qquad
+  0\M{2}{-2}0=\log_2\log_2(2+2)=1,\\
+  4\M{2}{1}8=2^{2+3}=32,\qquad
+  16\M{2}{3}256=2^{\,2^{\,2\cdot3}}=2^{64}.
+\end{gather*}
+With $b=1/2$, the value $(-2)\M{\tfrac12}{-2}(-2)=\log_{1/2}\log_{1/2}\tfrac18
+=\log_{1/2}3=-1.5849\ldots$ exists, because
+$2\cdot(\tfrac12)^4=\tfrac18<1$. But $1\M{\tfrac12}{-2}1$ does not exist,
+because $2\cdot(\tfrac12)^{1/2}=1.4142\ldots>1$. Section~\ref{sec:fractional}
+studies this phenomenon.
+\end{example}
+
+\begin{table}[t]
+\centering
+\caption{The levels $0$ to $3$ on their natural domains. The last column gives the
+value for the operands $16$ and $256$ with $b=2$.}\label{tab:levels}
+\begin{tabular}{@{}clcccc@{}}
+\toprule
+Level & Operation & Domain, $b>1$ & Domain, $0<b<1$ & Neutral & Value\\
+\midrule
+$0$ & $x+y$ & $\RR$ & $\RR$ & $0$ & $272$\\
+$1$ & $xy$ & $(0,\infty)$ & $(0,\infty)$ & $1$ & $4096$\\
+$2$ & $b^{\log_b x\,\log_b y}$ & $(1,\infty)$ & $(0,1)$ & $b$ & $2^{32}$\\
+$3$ & $b^{\,b^{(\log_b\log_b x)(\log_b\log_b y)}}$ & $(b,\infty)$ & $(b,1)$ &
+  $b^b$ & $2^{64}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:levels} collects the levels $0$ to $3$. In each row the neutral
+element is checked directly: for instance, at level $3$,
+$\log_b\log_b(b^b)=1$, and therefore $x\M{b}{3}b^b=b^{\,b^{\log_b\log_b x}}=x$.
+At level $-1$ there is no neutral element on the real numbers, because
+$b^x+b^y>b^x$ implies $x\M{b}{-1}y\neq x$. The neutral elements are the subject
+of Sections~\ref{sec:elements}, \ref{sec:extended} and~\ref{sec:martacomplex}.
+
+\subsection{Level 2 and the ordinary power}
+
+The ordinary power is not commutative: $2^3=8$ and $3^2=9$. Level $2$ is a
+commutative operation closely related to it.
+
+\begin{proposition}\label{prop:power}
+Let $x\in D_2$.
+\begin{enumerate}[label=\textup{(\alph*)},nosep]
+  \item\label{it:sym} If $y\in D_2$, then
+    $x\M{b}{2}y=x^{\log_b y}=y^{\log_b x}$.
+  \item\label{it:conv} If $y>0$, then $x^y=x\M{b}{2}b^y$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\ref{it:sym} We have
+$b^{\log_b x\,\log_b y}=\bigl(b^{\log_b x}\bigr)^{\log_b y}=x^{\log_b y}$, and the
+other form follows by exchanging $x$ and $y$.
+\ref{it:conv} If $y>0$, then $b^y>1$ when $b>1$ and $0<b^y<1$ when $0<b<1$, so
+$b^y\in D_2$. By \ref{it:sym}, $x\M{b}{2}b^y=x^{\log_b(b^y)}=x^y$.
+\end{proof}
+
+For this reason we call level $2$ the \emph{symmetric power}. The ordinary power
+is the symmetric power with the second operand replaced by $b^y$, and this
+replacement, made on one side only, is what breaks the symmetry. For example,
+$3^2=3\M{2}{2}2^2=3\M{2}{2}4$.
+% PLACEHOLDERS. Each section will be written in its own file and replace the
+% corresponding entry here. Remove this file before submission.
+\newcommand{\pending}[1]{\noindent\emph{[To be written. #1]}\par}
+
+\section{Iterated logarithm and iterated exponential}\label{sec:iterated}
+\pending{Definitions, inversion, monotonicity, integer indices and composition,
+the domains $D(b,n)$ for $b>1$ and for $0<b<1$, critical bases.}
+
+\section{General formula and algebraic properties}\label{sec:general}
+\pending{One formula for all integer levels, domains, descent by $k$ levels,
+commutativity, associativity, distributivity.}
+
+\section{Neutral element, inverse operation, absorbing element}\label{sec:elements}
+\pending{The neutral element $I(b,n)$, the inverse operation $W(b,n)$, the
+extension of the natural domain.}
+
+\section{Change of base}\label{sec:base}
+\pending{Proof of Theorem~\ref{thm:A}.}
+
+\section{Level \texorpdfstring{$-1$}{-1} and the lower levels for
+\texorpdfstring{$b>1$}{b>1}}\label{sec:marta}
+\pending{The Marta operation; proofs of Theorems~\ref{thm:B} and~\ref{thm:C}.}
+
+\section{Negative levels for \texorpdfstring{$0<b<1$}{0<b<1}}\label{sec:fractional}
+\pending{Proof of Theorem~\ref{thm:D}; the deep levels in base $1/16$.}
+
+\section{The operator on the extended complex numbers}\label{sec:extended}
+\pending{Proof of Theorem~\ref{thm:E}.}
+
+\section{The operator on the Marta complex numbers}\label{sec:martacomplex}
+\pending{Definition, zeros and infinities, neutral elements at all levels.}
+
+\section{Conclusion and further work}\label{sec:conclusion}
+\pending{Open problems.}
+
+\section*{Use of AI tools}
+Generative AI assistants, among them Claude (Anthropic) and ChatGPT (OpenAI),
+were used in this work: to
+search the literature, to draft and check proofs, to run numerical checks, to write
+the Lean file and to prepare the English text. The questions, the operator and
+the direction of the work are the author's, who takes full responsibility for the
+content.
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}
