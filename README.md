@@ -83,7 +83,9 @@ Essa parte é uma construção em andamento. Ainda não há, por exemplo, uma to
 .
 ├── README.md
 ├── paper/
-│   ├── OGA.tex           artigo para o arXiv, em inglês
+│   ├── OGA.pdf           artigo para o arXiv, em inglês
+│   ├── OGA.md            o mesmo texto em Markdown
+│   ├── OGA.tex           fonte em LaTeX
 │   └── references.bib    bibliografia
 ├── lean/
 │   └── OGA.lean          formalização em Lean 4
