@@ -47,7 +47,7 @@
 \title{The General Arithmetic Operator $\mathrm{M}(b,n)$:\\
 commutative operations at every integer level\\ and for every positive real base}
 \author{Clayton Ramos Pereira}
-\date{Working draft, December 23, 2026}
+\date{Version 12, December 23, 2026. DOI: 10.5281/zenodo.25547356}
 
 \hypersetup{pdftitle={The General Arithmetic Operator M(b,n)},
   pdfauthor={Clayton Ramos Pereira}}
@@ -71,8 +71,8 @@ numbers, then both numbers are $2$ and $b=\sqrt2$.
 (3) For $b>1$ we determine the limit of the operation as $n\to-\infty$: it is
 the larger operand if $b>e^{1/e}$, and otherwise the maximum of the two operands
 and the larger fixed point of $t\mapsto b^t$.
-(4) For $0<b<1$, real pairs on which the operation is defined exist at every
-negative level if and only if $b\le 1/16$.
+(4) For $0<b<1$, every negative level admits at least one real pair if and only if
+$b\le 1/16$. The pair may depend on the level.
 (5) On the extended complex numbers, exact neutral elements for the real numbers
 exist down to level $-2$ if $b>1$ and down to level $-3$ if $0<b<1$, and at no
 lower level.
@@ -409,9 +409,7 @@ In display, with $x=\log_b(b^x)$ and $y=\log_b(b^y)$ written out, the recurrence
   \log_b\Bigl(b^x\BigM{b}{n}b^y\Bigr)
   =\log_b(b^x)\BigM{b}{n-1}\log_b(b^y) .
 \end{equation}
-On the real numbers \eqref{eq:rec} and \eqref{eq:rec-sym} say the same thing.
-They differ on the complex numbers, where $\log_b(b^x)$ need not be equal to $x$,
-and there \eqref{eq:rec-sym} is the correct form (Section~\ref{sec:extended}).
+Over the reals, \eqref{eq:rec} and \eqref{eq:rec-sym} are equivalent. Neither holds in general for principal complex logarithms, so Section~\ref{sec:extended} defines ascent and descent separately.
 
 \begin{remark}[Why condition \ref{it:pos} is needed]\label{rem:positive}
 The recurrence speaks only of operands of the form $b^x$, which are positive.

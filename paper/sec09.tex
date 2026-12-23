@@ -58,20 +58,23 @@ Let $k\ge1$.
 \begin{enumerate}[label=\textup{(\alph*)},nosep]
   \item\label{it:extinv1} If $w$ is a nonzero complex number and $z=\Ll_{k\,|\,m_1,\ldots,m_k}(w)$ exists, then $\Pp_k(z)=w$, whatever
     the indices are.
-  \item\label{it:extinv2} If $z$ is a complex number, then $\Ll_k(\Pp_k(z))=z$ if and only if at each of the $k$ steps the angle
-    $\lambda\operatorname{Im}(\cdot)$ of the exponential is in $(-\pi,\pi]$. For every $z$ there are indices with
-    $\Ll_{k\,|\,m_1,\ldots,m_k}(\Pp_k(z))=z$.
+  \item\label{it:extinv2} For $z\in\CC$, $\Ll_k(\Pp_k(z))$ is defined and equals $z$ if and only if
+    $\lambda\operatorname{Im}(\Pp_j(z))\in(-\pi,\pi]$ for every $0\le j<k$, where $\Pp_0(z)=z$.
+    For every $z$ there are indices with $\Ll_{k\,|\,m_1,\ldots,m_k}(\Pp_k(z))=z$.
 \end{enumerate}
 \end{proposition}
 
 \begin{proof}
-\ref{it:extinv1} The exponential undoes every branch of the logarithm. \ref{it:extinv2} The exponential of a complex number is not
-$0$, so all the steps exist. For complex $u$, the principal logarithm of $b^u$ is $u+2\pi ji/\lambda$, where $j$ is the integer that
-brings $\lambda\operatorname{Im}(u)+2\pi j$ into $(-\pi,\pi]$, the unwinding number of Corless and Jeffrey~\cite{CorlessJeffrey1996} up to
-notation. If $j=0$ at each step, the logarithms return $z$. If not, take the first logarithm, in the order in which they are applied, with
-$j\neq0$, and let $u$ be the number that it should return. It returns $u+2\pi ji/\lambda\neq u$. If the remaining logarithms led to $z$ after
-all, applying $E$ to $z$ as many times as there are remaining logarithms would give $u+2\pi ji/\lambda$, by \ref{it:extinv1}, and also $u$, a
-contradiction. With the index $-j$ at each step, the logarithms return $z$.
+\ref{it:extinv1} The exponential undoes every branch of the logarithm.
+
+\ref{it:extinv2} Write $z_j=\Pp_j(z)$. For $0\le j<k$, $z_{j+1}=E(z_j)\ne0$.
+Its principal logarithm to base $b$ equals $z_j$ exactly when $\lambda\operatorname{Im}(z_j)\in(-\pi,\pi]$.
+If all these conditions hold, the principal logarithms successively return $z_{k-1},\ldots,z_0$.
+
+Conversely, suppose all $k$ principal logarithms exist and the last returns $z$. Applying $E$ successively to $z$ recovers the intermediate values in reverse order by \ref{it:extinv1}.
+Thus each principal logarithm of $z_{j+1}$ returned $z_j$, so every strip condition holds.
+
+For arbitrary $z$, choose at each step the branch that maps $z_{j+1}$ to $z_j$, starting with $j=k-1$. Each input on this path is nonzero, so these choices always exist.
 \end{proof}
 
 \subsection{Neutral elements}\label{sec:extneutral}
@@ -281,7 +284,7 @@ $s\in D(b,k)$, all the logarithms are real.
 
 For example, $1\M{\tfrac12}{-2}1$, which does not exist on the real numbers (Example~\ref{ex:values}), has the value $1-(\pi/\ln2)i$. For real
 operands, the number $1/16$ of Theorem~\ref{thm:threshold} is therefore the border of the real values, and not of the existence of the operation: for
-$b>1/16$, no real pair has a real value from level $-K(b)$ on, but nearly every pair has a complex value.
+$1/16<b<1$ and $k\ge K(b)$, no real pair gives a real value at level $-k$, but nearly every real pair gives a complex value.
 
 With complex operands, this border disappears.
 

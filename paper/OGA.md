@@ -2,11 +2,11 @@
 
 **Clayton Ramos Pereira**
 
-Working draft, December 23, 2026. The PDF and LaTeX versions are in `paper/`.
+Version 12, December 23, 2026. DOI: 10.5281/zenodo.25547356. The PDF and LaTeX versions are in `paper/`.
 
 # Abstract
 
-For a real base $`b>0`$, $`b\neq 1`$, we study the family of partial binary operations $`\mathrm{M}(b,n)`$, $`n\in\mathbb{Z}`$, that starts from addition at level $`0`$ and in which the logarithm to base $`b`$ carries each level to the level below. Level $`1`$ is multiplication, level $`2`$ is $`b^{\log_b x\,\log_b y}`$, and level $`-1`$ is $`\log_b(b^x+b^y)`$, which expresses the logarithm of a sum through the logarithms of its terms. For $`b=e`$, and recently for $`b>1`$, this family is known. We treat all bases, including $`0<b<1`$, in one notation, and prove the following. (1) On open sets of pairs of operands, the value in one base determines the value in another base only at the levels $`0`$, $`1`$ and, for bases on the same side of $`1`$, $`2`$. (2) If four consecutive levels exist and give the same value on a pair of real numbers, then both numbers are $`2`$ and $`b=\sqrt2`$. (3) For $`b>1`$ we determine the limit of the operation as $`n\to-\infty`$: it is the larger operand if $`b>e^{1/e}`$, and otherwise the maximum of the two operands and the larger fixed point of $`t\mapsto b^t`$. (4) For $`0<b<1`$, real pairs on which the operation is defined exist at every negative level if and only if $`b\le 1/16`$. (5) On the extended complex numbers, exact neutral elements for the real numbers exist down to level $`-2`$ if $`b>1`$ and down to level $`-3`$ if $`0<b<1`$, and at no lower level. The last result motivates the Marta complex numbers, which keep the rectangular and the polar form of a number together, over the hyperreal numbers. There the exact neutral elements stop at the same levels, but neutral elements up to an infinitesimal exist at every negative level, and exact ones exist at every negative level when the logarithm also stores the object from which it was taken.
+For a real base $`b>0`$, $`b\neq 1`$, we study the family of partial binary operations $`\mathrm{M}(b,n)`$, $`n\in\mathbb{Z}`$, that starts from addition at level $`0`$ and in which the logarithm to base $`b`$ carries each level to the level below. Level $`1`$ is multiplication, level $`2`$ is $`b^{\log_b x\,\log_b y}`$, and level $`-1`$ is $`\log_b(b^x+b^y)`$, which expresses the logarithm of a sum through the logarithms of its terms. For $`b=e`$, and recently for $`b>1`$, this family is known. We treat all bases, including $`0<b<1`$, in one notation, and prove the following. (1) On open sets of pairs of operands, the value in one base determines the value in another base only at the levels $`0`$, $`1`$ and, for bases on the same side of $`1`$, $`2`$. (2) If four consecutive levels exist and give the same value on a pair of real numbers, then both numbers are $`2`$ and $`b=\sqrt2`$. (3) For $`b>1`$ we determine the limit of the operation as $`n\to-\infty`$: it is the larger operand if $`b>e^{1/e}`$, and otherwise the maximum of the two operands and the larger fixed point of $`t\mapsto b^t`$. (4) For $`0<b<1`$, every negative level admits at least one real pair if and only if $`b\le 1/16`$. The pair may depend on the level. (5) On the extended complex numbers, exact neutral elements for the real numbers exist down to level $`-2`$ if $`b>1`$ and down to level $`-3`$ if $`0<b<1`$, and at no lower level. The last result motivates the Marta complex numbers, which keep the rectangular and the polar form of a number together, over the hyperreal numbers. There the exact neutral elements stop at the same levels, but neutral elements up to an infinitesimal exist at every negative level, and exact ones exist at every negative level when the logarithm also stores the object from which it was taken.
 
 **MSC 2020:** 39B12 (primary); 26A18, 33B10 (secondary).
 
@@ -201,7 +201,7 @@ In display, with $`x=\log_b(b^x)`$ and $`y=\log_b(b^y)`$ written out, the recurr
 \tag{6}
 ```
 
-On the real numbers (5) and (6) say the same thing. They differ on the complex numbers, where $`\log_b(b^x)`$ need not be equal to $`x`$, and there (6) is the correct form (Section 9).
+Over the reals, (5) and (6) are equivalent. Neither holds in general for principal complex logarithms, so Section 9 defines ascent and descent separately.
 
 **Remark 2.2** (Why condition (iii) is needed)**.** The recurrence speaks only of operands of the form $`b^x`$, which are positive. Without (iii) nothing would be said about the others. At level $`1`$, for example, the recurrence does not give $`(-2)\cdot(-3)=6`$. We call the domain fixed by Definition 2.1 the *natural domain*. Extending an operation beyond it is a separate choice, made in Section 5.
 
@@ -416,7 +416,7 @@ Figure 1 shows three bases.
 
 ![Figure 1](domains.png)
 
-Figure 1. The domains D(b,n), 1 ≤ n ≤ 14, for three bases. For b = 1.3 the domains are half-lines (arrows) that shrink to [α<sub>b</sub>, ∞). For b = 0.4 they shrink to one point. For b = 0.03 they shrink to the interval [α,β]. The domain D(b,1) is always a half-line. The dashed lines mark the endpoints of the intersection D(b,∞) of Theorem 3.23.
+Figure 1. The domains D(b, n), 1 ≤ n ≤ 14, for three bases. For b = 1.3 the domains are half-lines (arrows) that shrink to [α<sub>b</sub>, ∞). For b = 0.4 they shrink to one point. For b = 0.03 they shrink to the interval [α, β]. The domain D(b, 1) is always a half-line. The dashed lines mark the endpoints of the intersection D(b, ∞) of Theorem 3.23.
 
 **Corollary 3.6** (order of the numbers $`I_n`$)**.** If $`b>1`$, the sequence $`I_0,I_1,I_2,\ldots`$ is strictly increasing. If $`0<b<1`$, the terms of even index increase strictly, those of odd index decrease strictly, and every term of even index is smaller than every term of odd index.
 
@@ -1726,13 +1726,13 @@ F=E\circ E .
 
 It is an increasing function, with fixed points $`\alpha<p<\beta`$ if $`b<e^{-e}`$ (Corollary 3.18). By Theorem 3.19, its iterates $`F^m`$ tend to $`\alpha`$ on $`(-\infty,p)`$ and to $`\beta`$ on $`(p,\infty)`$. At the even levels, $`\mathrm{P}_{2m}=F^m`$.
 
-First, the bases below $`1/16`$ forget the operands.
+First consider even negative levels with $`0<b<1/16`$ and $`x,y<p`$.
 
 **Proposition 8.10.** Let $`0<b<1/16`$ and let $`x`$ and $`y`$ be real numbers smaller than $`p`$. For all large $`m`$ the pair $`(x,y)`$ is admissible at level $`-2m`$, and $`x\mathbin{\mathrm{M}(b,-2m)}y\to p`$ as $`m\to\infty`$.
 
 *Proof.* The sum $`s_m=F^m(x)+F^m(y)`$ tends to $`2\alpha`$, and $`\alpha<2\alpha<\beta`$, because $`\zeta>2`$. So, for large $`m`$, $`s_m`$ lies in a closed interval $`[r,t]\subset(\alpha,\beta)`$, which is contained in $`D(b,\infty)`$, and the pair is admissible. The value is $`\mathrm{L}_{2m}(s_m)`$, and $`\mathrm{L}_{2m}`$ is the inverse of $`F^m`$. The inverse of $`F`$ takes $`(\alpha,\beta)`$ onto itself and moves each point towards $`p`$, since $`F(t)<t`$ on $`(\alpha,p)`$ and $`F(t)>t`$ on $`(p,\beta)`$. So $`\mathrm{L}_{2m}(r)\to p`$ and $`\mathrm{L}_{2m}(t)\to p`$. As $`\mathrm{L}_{2m}`$ is increasing, $`\mathrm{L}_{2m}(s_m)`$ lies between these two numbers. $`\square`$
 
-For $`b>1/16`$ there are no values at all at the deep levels. In the base $`1/16`$ itself the limit exists, is real for many pairs, and depends on the operands. To describe it we need a classical tool.
+For $`1/16<b<1`$, sufficiently deep negative levels admit no real pair. At $`b=1/16`$, both admissibility and the limiting behaviour depend on the operands. We use the linearization theorem of Koenigs to describe this dependence.
 
 Let $`b=1/16`$, so that $`\alpha=1/4`$, $`\beta=1/2`$ and $`p=0.3642\ldots`$ At both $`\alpha`$ and $`\beta`$ the derivative of $`F`$ is
 
@@ -1828,7 +1828,7 @@ In the coordinates of Koenigs, the limit is an addition once more: the coordinat
 
 Table 7. Values of $`x\mathbin{\mathrm{M}(b,-k)}y`$ at deep even levels, rounded. A dash means that the pair is not admissible. The limit is that of Theorem 8.12 for $`b=1/16`$ and $`p`$ for $`b=0.06`$.
 
-Table 7 shows the two behaviours. Below $`1/16`$ the deep levels tend to $`p`$ whatever the operands are. Above $`1/16`$ they do not exist. Only at $`1/16`$ do they keep the information about the operands. Compare with Theorem C, where for $`b>1`$ the limit keeps at most the larger operand.
+For $`0<b<1/16`$ and $`x,y<p`$, the values at sufficiently deep even negative levels exist and converge to $`p`$ (Proposition 8.10). At $`b=1/16`$, admissibility and the limiting behaviour depend on the operands, as Theorem 8.12 and Table 7 show. By contrast, for $`b>1`$ the limit in Theorem C depends on the operands only through their maximum.
 
 ## 8.6. How fast the last level goes down
 
@@ -1926,9 +1926,15 @@ The logarithm can also be taken with an integer $`m`$ of additional turns: $`\lo
 
 - \(a\) If $`w`$ is a nonzero complex number and $`z=\mathrm{L}_{k\,|\,m_1,\ldots,m_k}(w)`$ exists, then $`\mathrm{P}_k(z)=w`$, whatever the indices are.
 
-- \(b\) If $`z`$ is a complex number, then $`\mathrm{L}_k(\mathrm{P}_k(z))=z`$ if and only if at each of the $`k`$ steps the angle $`\lambda\operatorname{Im}(\cdot)`$ of the exponential is in $`(-\pi,\pi]`$. For every $`z`$ there are indices with $`\mathrm{L}_{k\,|\,m_1,\ldots,m_k}(\mathrm{P}_k(z))=z`$.
+- \(b\) For $`z\in\mathbb{C}`$, $`\mathrm{L}_k(\mathrm{P}_k(z))`$ is defined and equals $`z`$ if and only if $`\lambda\operatorname{Im}(\mathrm{P}_j(z))\in(-\pi,\pi]`$ for every $`0\le j<k`$, where $`\mathrm{P}_0(z)=z`$. For every $`z`$ there are indices with $`\mathrm{L}_{k\,|\,m_1,\ldots,m_k}(\mathrm{P}_k(z))=z`$.
 
-*Proof.* (a) The exponential undoes every branch of the logarithm. (b) The exponential of a complex number is not $`0`$, so all the steps exist. For complex $`u`$, the principal logarithm of $`b^u`$ is $`u+2\pi ji/\lambda`$, where $`j`$ is the integer that brings $`\lambda\operatorname{Im}(u)+2\pi j`$ into $`(-\pi,\pi]`$, the unwinding number of Corless and Jeffrey [6] up to notation. If $`j=0`$ at each step, the logarithms return $`z`$. If not, take the first logarithm, in the order in which they are applied, with $`j\neq0`$, and let $`u`$ be the number that it should return. It returns $`u+2\pi ji/\lambda\neq u`$. If the remaining logarithms led to $`z`$ after all, applying $`E`$ to $`z`$ as many times as there are remaining logarithms would give $`u+2\pi ji/\lambda`$, by (a), and also $`u`$, a contradiction. With the index $`-j`$ at each step, the logarithms return $`z`$. $`\square`$
+*Proof.* (a) The exponential undoes every branch of the logarithm.
+
+\(b\) Write $`z_j=\mathrm{P}_j(z)`$. For $`0\le j<k`$, $`z_{j+1}=E(z_j)\ne0`$. Its principal logarithm to base $`b`$ equals $`z_j`$ exactly when $`\lambda\operatorname{Im}(z_j)\in(-\pi,\pi]`$. If all these conditions hold, the principal logarithms successively return $`z_{k-1},\ldots,z_0`$.
+
+Conversely, suppose all $`k`$ principal logarithms exist and the last returns $`z`$. Applying $`E`$ successively to $`z`$ recovers the intermediate values in reverse order by (a). Thus each principal logarithm of $`z_{j+1}`$ returned $`z_j`$, so every strip condition holds.
+
+For arbitrary $`z`$, choose at each step the branch that maps $`z_{j+1}`$ to $`z_j`$, starting with $`j=k-1`$. Each input on this path is nonzero, so these choices always exist. $`\square`$
 
 ## 9.2. Neutral elements
 
@@ -2055,7 +2061,7 @@ We now return to the bases of Section 8, where many real pairs are not admissib
 
 *Proof.* A logarithm, in any branch, of a complex number that is not a positive real number is not real, because its exponential would be positive. The same holds for the logarithm of a positive number with index $`m\neq0`$. So, once one of the successive logarithms of $`s`$ is not real, none of the following ones is real or $`0`$, and all exist. This proves (c). For (a), a step fails only if the $`j`$-th logarithm is $`0`$ for some $`j<k`$, and then $`s=\mathrm{P}_j(0)=I_j`$ by Proposition 9.3(a). Here $`j\ge1`$, because $`s>0`$. Conversely, if $`s=I_j`$ with $`1\le j<k`$, the $`j`$-th logarithm is $`0`$. For (b), if the value is a real number $`r`$, then $`s=\mathrm{P}_k(r)\in D(b,k)`$, and if $`s\in D(b,k)`$, all the logarithms are real. $`\square`$
 
-For example, $`1\mathbin{\mathrm{M}(\tfrac12,-2)}1`$, which does not exist on the real numbers (Example 2.6), has the value $`1-(\pi/\ln2)i`$. For real operands, the number $`1/16`$ of Theorem 8.3 is therefore the border of the real values, and not of the existence of the operation: for $`b>1/16`$, no real pair has a real value from level $`-K(b)`$ on, but nearly every pair has a complex value.
+For example, $`1\mathbin{\mathrm{M}(\tfrac12,-2)}1`$, which does not exist on the real numbers (Example 2.6), has the value $`1-(\pi/\ln2)i`$. For real operands, the number $`1/16`$ of Theorem 8.3 is therefore the border of the real values, and not of the existence of the operation: for $`1/16<b<1`$ and $`k\ge K(b)`$, no real pair gives a real value at level $`-k`$, but nearly every real pair gives a complex value.
 
 With complex operands, this border disappears.
 
@@ -2405,7 +2411,18 @@ Table 10. Neutral elements for the reals at the negative levels.
 
 #### The price.
 
-The layered set has two costs. First, the exponential no longer depends only on the value: $`I^{*}_{-3}`$ and $`I^{*}_{-4}`$ have the same value, for every base, and different exponentials, $`I^{*}_{-2}`$ and $`I^{*}_{-3}`$ (Theorem 10.21). At level $`-3`$ the first is neutral for the reals, and the second is absorbing (Corollary 10.23). So the conclusion of Proposition 10.10 for the negative levels does not extend to objects with nonempty origin. Second, the layered logarithm undoes the exponential on one side only. We have $`E(\mathrm{L}^{*}_1(w))=w`$ for every $`w`$, but $`\mathrm{L}^{*}_1(E(z))`$ can be different from $`z`$: if $`z`$ is $`1`$ with one turn, then $`E(z)=b`$ and $`\mathrm{L}^{*}_1(b)=1`$, without the turn.
+The layered construction has two costs. First, the exponential depends on the origin as well as the value. For every base, $`I^{*}_{-3}`$ and $`I^{*}_{-4}`$ have the same value, yet their exponentials are the distinct objects $`I^{*}_{-2}`$ and $`I^{*}_{-3}`$ (Theorem 10.21). At level $`-3`$, $`I^{*}_{-3}`$ is neutral for the reals and $`I^{*}_{-4}`$ is absorbing for the reals under $`\mathbin{\mathrm{M}^{*}(b,-3)}`$ (Corollary 10.23).
+
+A finite example shows why the negative-level conclusion of Proposition 10.10 need not extend to arbitrary origins. Take $`b=2`$. Let $`u`$ be the canonical real object $`1`$ with empty origin. Let $`u'`$ have the same rectangular and polar forms as $`u`$ but take the canonical real object $`4`$ as its origin. Definition 10.18 gives $`E(u)=2`$ and $`E(u')=4`$. Both sums are positive real objects with complete angle $`0`$. Thus
+
+```math
+u\mathbin{\mathrm{M}^{*}(2,-1)}u=\log_2(2+2)=2,\qquad
+  u'\mathbin{\mathrm{M}^{*}(2,-1)}u=\log_2(4+2)=\log_2 6\ne 2 .
+```
+
+Here the ordinary and layered logarithms agree on both sums, so the same example works for $`\mathbin{\mathrm{M}(2,-1)}`$ on $`\mathbb{M}^{*}`$.
+
+Second, the layered logarithm undoes the exponential on one side only. We have $`E(\mathrm{L}^{*}_1(w))=w`$ for every $`w`$, but $`\mathrm{L}^{*}_1(E(z))`$ can differ from $`z`$. If $`z`$ is $`1`$ with one turn, then $`E(z)=b`$ and $`\mathrm{L}^{*}_1(b)=1`$, without the turn.
 
 **Remark 10.24** (Provenance)**.** The ingredients are known. The hyperreal numbers are Robinson’s [20]. The ordinary objects with real data in whole form are the points of the Riemann surface of the logarithm; a calculus on that surface, with the product that adds the angles, is in Bashirov and Norozpour [2], and Theorem 10.9 transports the field structure of $`\mathbb{C}`$ to it by the logarithm. Another extension of $`\mathbb{C}`$, made for the identities of complex powers and logarithms, is proposed by Tischhauser [21]. Signed zeros are used in floating-point arithmetic, and a zero with a direction recalls the real oriented blow-up of the origin, which puts the circle of the directions in the place of $`0`$; see Popescu-Pampu [19] for an introduction. The analogy is only about the direction: a point of a circle does not count the turns, which $`0_\Theta`$ does, and it defines no topology on $`\mathbb{M}`$. Infinities with a direction are in the transcomplex numbers [8]. What we did not find in the literature we consulted is the combination of these data in one set for the study of the operator, the layered logarithm, and Theorems 10.16, 10.21 and 10.22.
 
@@ -2479,15 +2496,19 @@ This leads to three questions. For which pairs of complex bases is there a conve
 
 ## 11.5. Formalization
 
-The Lean file that accompanies this paper contains the general theory for an abstract exponential and logarithm, its application to the real numbers, the extended complex numbers of Section 9, and models of $`\mathbb{M}`$ and $`\mathbb{M}^{*}`$ with real and with hyperreal data. All the theorems, propositions, lemmas and corollaries of the paper have been checked, Theorems A to E among them, with the exceptions below. In this section these are Proposition 11.1; the fact that level $`1`$ is the multiplication of nonzero complex numbers in every complex base; and the fact, stated in problem 4, that for $`0<b<1`$ no continuous function $`f\colon\mathbb{R}\to\mathbb{R}`$ satisfies $`f(f(x))=b^x`$.
+The accompanying Lean file develops the abstract theory of exponentials and logarithms, its application to the real numbers, the extended complex numbers of Section 9, and models of $`\mathbb{M}`$ and $`\mathbb{M}^{*}`$ with real and hyperreal data. It covers the numbered theorems, propositions, lemmas and corollaries, including Theorems A–E, subject to the qualifications below.
 
-The exceptions are these.
+In this section, `complex_two_two` and `complex_two_bases` establish Proposition 11.1. The theorem `cVal_one` identifies level $`1`$ with multiplication on nonzero complex numbers for every $`\lambda\ne0`$. The theorem `no_half_iterate` establishes the obstruction in problem 4. For $`0<b<1`$, no continuous function $`f`$ on the real line satisfies $`f(f(x))=b^x`$ for all real $`x`$.
+
+The following limitations apply.
 
 - The functions $`\Psi_\alpha`$ and $`\Psi_\beta`$ of Section 8.5 have not been proved to be real analytic.
 
 - The decimal values, the tables, the figure and most of the numerical examples are not in the file, and neither are some remarks made in the text.
 
 - For $`\mathbb{M}`$ and $`\mathbb{M}^{*}`$, what has been checked refers to the two models described at the end of Section 10. The hyperreal numbers there are one ultrapower of $`\mathbb{R}`$, and not an arbitrary field with the transfer principle.
+
+- The axial sum convention is formalized for positive real summands. Its extension to negative real summands and the step from level $`-1`$ to level $`0`$ are outside the recorded verification, as is the finite example with arbitrary origins in Section 10.6.
 
 The file has $`680`$ theorems, auxiliary ones included. It contains no `sorry` and declares no axioms of its own; only the three standard axioms of Lean are used, `propext`, `Quot.sound` and `Classical.choice`. It was compiled with Lean 4.33.0 and Mathlib v4.33.0 on December 23, 2026. Lean checks the proofs. That the definitions and statements of the file are those of the paper has to be checked by reading them, and the beginning of the file has a table of correspondence for this purpose.
 
@@ -2511,7 +2532,7 @@ Generative AI assistants, among them Claude (Anthropic) and ChatGPT (OpenAI), we
 
 [7] Marek Czachor. Relativity of arithmetic as a fundamental symmetry of physics. *Quantum Studies: Mathematics and Foundations*, 3(2):123–133, 2016. arXiv:1412.8583.
 
-[8] Tiago S. dos Reis and James A. D. W. Anderson. Transcomplex numbers: properties, topology and functions. *Engineering Letters*, 25(1), 2017.
+[8] Tiago S. dos Reis and James A. D. W. Anderson. Transcomplex numbers: properties, topology and functions. *Engineering Letters*, 25(1):90–103, 2017.
 
 [9] Godfrey H. Hardy, John E. Littlewood, and George Pólya. *Inequalities*. Cambridge University Press, Cambridge, second edition, 1952.
 

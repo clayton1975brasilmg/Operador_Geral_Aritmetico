@@ -233,7 +233,7 @@ It is an increasing function, with fixed points $\alpha<p<\beta$ if $b<e^{-e}$ (
 Theorem~\ref{thm:iterates}, its iterates $F^m$ tend to $\alpha$ on $(-\infty,p)$ and to $\beta$ on $(p,\infty)$. At the even
 levels, $\Pp_{2m}=F^m$.
 
-First, the bases below $1/16$ forget the operands.
+First consider even negative levels with $0<b<1/16$ and $x,y<p$.
 
 \begin{proposition}\label{prop:forget}
 Let $0<b<1/16$ and let $x$ and $y$ be real numbers smaller than $p$. For all large $m$ the pair $(x,y)$ is admissible at
@@ -248,8 +248,7 @@ and moves each point towards $p$, since $F(t)<t$ on $(\alpha,p)$ and $F(t)>t$ on
 $\Ll_{2m}(t)\to p$. As $\Ll_{2m}$ is increasing, $\Ll_{2m}(s_m)$ lies between these two numbers.
 \end{proof}
 
-For $b>1/16$ there are no values at all at the deep levels. In the base $1/16$ itself the limit exists, is real for many pairs,
-and depends on the operands. To describe it we need a classical tool.
+For $1/16<b<1$, sufficiently deep negative levels admit no real pair. At $b=1/16$, both admissibility and the limiting behaviour depend on the operands. We use the linearization theorem of Koenigs to describe this dependence.
 
 Let $b=1/16$, so that $\alpha=1/4$, $\beta=1/2$ and $p=0.3642\ldots$ At both $\alpha$ and $\beta$ the derivative of $F$ is
 \[
@@ -367,9 +366,7 @@ $0.06$ & $(-1,0.2)$ & $0.374848$ & $0.361660$ & $0.361580$ & $0.361579\ldots$\\
 \end{tabular}
 \end{table}
 
-Table~\ref{tab:deep} shows the two behaviours. Below $1/16$ the deep levels tend to $p$ whatever the operands are. Above
-$1/16$ they do not exist. Only at $1/16$ do they keep the information about the operands. Compare with
-Theorem~\ref{thm:C}, where for $b>1$ the limit keeps at most the larger operand.
+For $0<b<1/16$ and $x,y<p$, the values at sufficiently deep even negative levels exist and converge to $p$ (Proposition~\ref{prop:forget}). At $b=1/16$, admissibility and the limiting behaviour depend on the operands, as Theorem~\ref{thm:deep} and Table~\ref{tab:deep} show. By contrast, for $b>1$ the limit in Theorem~\ref{thm:C} depends on the operands only through their maximum.
 
 \subsection{How fast the last level goes down}\label{sec:growth}
 

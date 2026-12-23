@@ -81,15 +81,16 @@ $e^{-e}$, $1/16$ and $e^{1/e}$ in the plane? And how do the turns of the base, t
 
 \subsection{Formalization}\label{sec:formalization}
 
-The Lean file that accompanies this paper contains the general theory for an abstract exponential and logarithm, its application to the real numbers, the extended complex numbers of Section~\ref{sec:extended}, and models of $\MM$ and $\MMs$ with real and with hyperreal data. All the
-theorems, propositions, lemmas and corollaries of the paper have been checked, Theorems~\ref{thm:A} to~\ref{thm:E} among them, with the exceptions below. In this section these are Proposition~\ref{prop:complextwo}; the fact that level $1$ is the multiplication of nonzero complex numbers in
-every complex base; and the fact, stated in problem~\ref{op:noninteger}, that for $0<b<1$ no continuous function $f\colon\RR\to\RR$ satisfies $f(f(x))=b^x$.
+The accompanying Lean file develops the abstract theory of exponentials and logarithms, its application to the real numbers, the extended complex numbers of Section~\ref{sec:extended}, and models of $\MM$ and $\MMs$ with real and hyperreal data. It covers the numbered theorems, propositions, lemmas and corollaries, including Theorems~\ref{thm:A}--\ref{thm:E}, subject to the qualifications below.
 
-The exceptions are these.
+In this section, \texttt{complex\_two\_two} and \texttt{complex\_two\_bases} establish Proposition~\ref{prop:complextwo}. The theorem \texttt{cVal\_one} identifies level $1$ with multiplication on nonzero complex numbers for every $\lambda\ne0$. The theorem \texttt{no\_half\_iterate} establishes the obstruction in problem~\ref{op:noninteger}. For $0<b<1$, no continuous function $f$ on the real line satisfies $f(f(x))=b^x$ for all real $x$.
+
+The following limitations apply.
 \begin{itemize}[nosep]
   \item The functions $\Psi_\alpha$ and $\Psi_\beta$ of Section~\ref{sec:deep} have not been proved to be real analytic.
   \item The decimal values, the tables, the figure and most of the numerical examples are not in the file, and neither are some remarks made in the text.
   \item For $\MM$ and $\MMs$, what has been checked refers to the two models described at the end of Section~\ref{sec:martacomplex}. The hyperreal numbers there are one ultrapower of $\RR$, and not an arbitrary field with the transfer principle.
+  \item The axial sum convention is formalized for positive real summands. Its extension to negative real summands and the step from level $-1$ to level $0$ are outside the recorded verification, as is the finite example with arbitrary origins in Section~\ref{sec:layered}.
 \end{itemize}
 
 The file has $680$ theorems, auxiliary ones included. It contains no \texttt{sorry} and declares no axioms of its own; only the three standard axioms of Lean are used, \texttt{propext}, \texttt{Quot.sound} and \texttt{Classical.choice}. It was compiled with Lean 4.33.0 and Mathlib v4.33.0 on

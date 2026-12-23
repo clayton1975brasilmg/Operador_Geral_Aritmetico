@@ -2,7 +2,9 @@
 
 **Autor:** Clayton Ramos Pereira
 
-> **English summary.** OGA is a family of arithmetic operations $M(b,n)$ linked by logarithms: addition ($n=0$), multiplication ($n=1$) and $\log_b(b^x+b^y)$ ($n=-1$), for real $b>0$, $b\neq 1$, and integer $n$. The project studies domains, neutral elements, inverses, change of base and negative levels, including bases between 0 and 1. It also introduces the Marta complex numbers, designed to preserve information when operating with infinities. The numbered results of the paper are formalized in Lean 4 with Mathlib (680 theorems, no `sorry`, no additional axioms), with the exceptions listed below. A book (in Portuguese) and a paper (in English) are in preparation. Not peer reviewed.
+**DOI:** [10.5281/zenodo.25547356](https://doi.org/10.5281/zenodo.25547356)
+
+> **English summary.** OGA is a family of arithmetic operations $M(b,n)$ linked by logarithms: addition ($n=0$), multiplication ($n=1$) and $\log_b(b^x+b^y)$ ($n=-1$), for real $b>0$, $b\neq 1$, and integer $n$. The project studies domains, neutral elements, inverses, change of base and negative levels, including bases between 0 and 1. It also introduces the Marta complex numbers, designed to preserve information when operating with infinities. The numbered results of the paper are formalized in Lean 4 with Mathlib (680 theorems, no `sorry`, no additional axioms), with the exceptions listed below. The paper is in English, and a book in Portuguese is in preparation. Not peer reviewed.
 
 ## A pergunta
 
@@ -95,6 +97,8 @@ Todos os teoremas, proposições, lemas e corolários numerados do artigo estão
 - Não está provado em Lean que as funções $\Psi_\alpha$ e $\Psi_\beta$ da seção 8 são analíticas.
 - Os valores decimais, as tabelas, a figura, quase todos os exemplos numéricos e algumas observações do texto não estão no arquivo.
 - Na seção 10, a verificação vale para dois modelos dos Complexos de Marta: um com dados reais e outro com hiper-reais, construídos como ultrapotência de $\mathbb{R}$. Com hiper-reais foi verificada uma parte dos resultados, indicada na tabela. O fim da seção 10 do artigo descreve os limites dos modelos.
+
+A verificação registrada cobre a convenção axial para parcelas reais positivas. A extensão às negativas, a passagem do nível −1 ao nível 0 e o exemplo finito com origens arbitrárias não foram verificados nessa execução.
 
 O Lean confere as demonstrações. Que as definições e os enunciados do arquivo sejam os do artigo é algo que se confere lendo, e a tabela abaixo serve para isso.
 
@@ -339,7 +343,8 @@ O segundo comando baixa a Mathlib já compilada. Sem ele, o terceiro compila da 
 │   ├── OGA.md                 o mesmo texto em Markdown
 │   ├── OGA.tex                fonte em LaTeX, seções 1 a 4
 │   ├── sec05.tex a sec11.tex  seções 5 a 11
-│   ├── domains.pdf            Figura 1
+│   ├── OGA.bbl                bibliografia já processada
+│   ├── domains.pdf            Figura 1 (domains.png, para o Markdown)
 │   └── references.bib         bibliografia
 ├── lean/
 │   ├── OGA.lean               formalização em Lean 4
@@ -368,9 +373,9 @@ O livro, em português, ainda não está neste repositório. O plano dele é o s
 ## Estado do projeto
 
 - **Livro:** todas as seções têm uma primeira redação, em revisão pelo autor.
-- **Artigo:** as onze seções estão escritas em inglês, com as demonstrações. Falta a revisão final do autor.
+- **Artigo:** as onze seções estão escritas em inglês, com as demonstrações. O autor concluiu a revisão final em 23 de dezembro de 2026. O artigo ainda não passou por revisão por pares.
 - **Lean 4:** resultados numerados do artigo verificados, com as ressalvas acima.
-- **Uso de IA:** parte dos textos, das demonstrações e do arquivo Lean foi redigida com assistência de inteligência artificial. A revisão pelo autor está em andamento.
+- **Uso de IA:** parte dos textos, das demonstrações e do arquivo Lean foi redigida com assistência de inteligência artificial. O autor assume a responsabilidade pelo conteúdo.
 
 ## Como compilar o artigo
 
@@ -391,7 +396,7 @@ Não se reivindica originalidade para a família $M(b,n)$ nem para as suas propr
 
 ## Como citar
 
-> PEREIRA, Clayton Ramos. *OGA: Operador Geral Aritmético*. Repositório no GitHub, 2026.
+> PEREIRA, Clayton Ramos. *The General Arithmetic Operator M(b,n): commutative operations at every integer level and for every positive real base*. Versão 12. Zenodo, 2026. https://doi.org/10.5281/zenodo.25547356
 
 ## Licença
 

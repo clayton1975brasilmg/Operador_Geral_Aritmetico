@@ -12,6 +12,10 @@ authors:
 
 version: "12"
 
+date-released: "2026-12-23"
+
+doi: "10.5281/zenodo.25547356"
+
 repository-code: "https://github.com/clayton1975brasilmg/Operador_Geral_Aritmetico"
 
 keywords:

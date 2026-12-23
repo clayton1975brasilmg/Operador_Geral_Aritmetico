@@ -418,10 +418,16 @@ layered & $\MMs$ & all & $x\M{b}{-k}I^{*}_{-k}=x$\\
 \end{tabular}
 \end{table}
 
-\paragraph{The price.} The layered set has two costs. First, the exponential no longer depends only on the value: $I^{*}_{-3}$ and $I^{*}_{-4}$ have the same value, for every base, and different exponentials, $I^{*}_{-2}$ and $I^{*}_{-3}$ (Theorem~\ref{thm:layered}). At level $-3$ the first is neutral for the reals, and the second is absorbing (Corollary~\ref{cor:layerabs}). So the conclusion of
-Proposition~\ref{prop:Mlevels} for the negative levels does not extend to objects with nonempty origin. Second, the layered logarithm
-undoes the exponential on one side only. We have $E(\Lls_1(w))=w$ for every $w$, but $\Lls_1(E(z))$ can be different from $z$: if $z$ is $1$ with one turn, then $E(z)=b$ and
-$\Lls_1(b)=1$, without the turn.
+\paragraph{The price.} The layered construction has two costs. First, the exponential depends on the origin as well as the value. For every base, $I^{*}_{-3}$ and $I^{*}_{-4}$ have the same value, yet their exponentials are the distinct objects $I^{*}_{-2}$ and $I^{*}_{-3}$ (Theorem~\ref{thm:layered}). At level $-3$, $I^{*}_{-3}$ is neutral for the reals and $I^{*}_{-4}$ is absorbing for the reals under $\Ms{b}{-3}$ (Corollary~\ref{cor:layerabs}).
+
+A finite example shows why the negative-level conclusion of Proposition~\ref{prop:Mlevels} need not extend to arbitrary origins. Take $b=2$. Let $u$ be the canonical real object $1$ with empty origin. Let $u'$ have the same rectangular and polar forms as $u$ but take the canonical real object $4$ as its origin. Definition~\ref{def:layered} gives $E(u)=2$ and $E(u')=4$. Both sums are positive real objects with complete angle $0$. Thus
+\[
+  u\Ms{2}{-1}u=\log_2(2+2)=2,\qquad
+  u'\Ms{2}{-1}u=\log_2(4+2)=\log_2 6\ne 2 .
+\]
+Here the ordinary and layered logarithms agree on both sums, so the same example works for $\M{2}{-1}$ on $\MMs$.
+
+Second, the layered logarithm undoes the exponential on one side only. We have $E(\Lls_1(w))=w$ for every $w$, but $\Lls_1(E(z))$ can differ from $z$. If $z$ is $1$ with one turn, then $E(z)=b$ and $\Lls_1(b)=1$, without the turn.
 
 \begin{remark}[Provenance]
 The ingredients are known. The hyperreal numbers are Robinson's~\cite{Robinson1966}. The ordinary objects with real data in whole form are the points of the Riemann surface of the logarithm; a calculus on that surface, with the product that adds the angles, is in Bashirov and

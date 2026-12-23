@@ -11,21 +11,34 @@ ORCID: https://orcid.org/0009-0006-3719-4867
 
 ### Planned
 
-- Final mathematical and editorial review.
 - Independent verification of selected proofs.
 - Bibliographic verification.
-- Preparation for Zenodo and arXiv submission.
+- Preparation for arXiv submission.
 
-## [v12] - 2026-12-23 (draft)
+## [v12] - 2026-12-23
+
+DOI: https://doi.org/10.5281/zenodo.25547356
 
 ### Manuscript
 
 - 63-page English manuscript.
+- Final review by the author. Section 2.2 states the limits of (5) and (6) for
+  principal logarithms, and Section 8.5 gives the operands and the parity
+  required by Proposition 8.10.
+- Proposition 9.3(b) requires the principal iterate to exist, and its proof
+  treats the two implications separately.
+- The abstract and the comment after Theorem 9.11 state the quantifiers and the
+  range of the base.
 - Paragraphs on the Lean formalization added to Sections 2 to 8, 10 and 11.
 - Section 10: the axial convention holds for every nonzero real number, and
   the step from level -1 to level 0 was added.
 - Section 10, "The price": the example now holds for every base. It compares
   the layered neutral elements of levels -3 and -4.
+- Section 10, "The price": a finite example shows how the origin of an object
+  can change a value at level -1.
+- Section 11.5 names the Lean theorems behind the results of Section 11 and
+  states the limits of the verification.
+- Page numbers added to the reference to dos Reis and Anderson (2017).
 - Notation: the letter q no longer appears in Section 6 (now eta), in the proof
   of Theorem B (now 1 - p) or in the proof of Theorem 8.12 (now rho^m).
 
