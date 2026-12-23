@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+
+message: "If you use this work, please cite it using the metadata below."
+
+title: "The General Arithmetic Operator M(b,n): commutative operations at every integer level and for every positive real base"
+
+authors:
+  - family-names: "Pereira"
+    given-names: "Clayton Ramos"
+    orcid: "https://orcid.org/0009-0006-3719-4867"
+    affiliation: "Independent Researcher"
+
+version: "11"
+
+repository-code: "https://github.com/clayton1975brasilmg/Operador_Geral_Aritmetico"
+
+keywords:
+  - General Arithmetic Operator
+  - Commutative hyperoperations
+  - Iterated logarithms
+  - Iterated exponentials
+  - Functional equations
+  - Marta complex numbers
+  - Lean 4
+  - Formal verification
