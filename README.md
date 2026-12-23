@@ -72,7 +72,7 @@ Os resultados abaixo estão demonstrados no artigo e verificados em Lean. Ainda 
 
 ## Complexos de Marta
 
-Nos reais, os níveis negativos não têm elemento neutro. Nos complexos estendidos, que são os pontos $a+c\,i$ com $a$ e $c$ em $[-\infty,+\infty]$, ele existe só até o nível −2 ou −3. O que se perde abaixo daí é sempre um ângulo.
+Nos reais, os níveis negativos não têm elemento neutro. Nos complexos estendidos, que são os pontos $a+ci$ com $a$ e $c$ em $[-\infty,+\infty]$, ele existe só até o nível −2 ou −3. O que se perde abaixo daí é sempre um ângulo.
 
 Os Complexos de Marta foram criados para conservar essa informação. Cada objeto guarda juntas a forma retangular e a forma polar, com o número de voltas, e os dados são hiper-reais. Quando tudo é finito, a média das duas formas é o próprio número:
 
