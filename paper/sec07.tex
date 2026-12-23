@@ -1,0 +1,458 @@
+\section{Level \texorpdfstring{$-1$}{-1} and the lower levels for
+\texorpdfstring{$b>1$}{b>1}}\label{sec:marta}
+
+We return to one fixed base $b$ and to the short notation $E$, $\Pp_n$, $\Ll_n$, $D_n$, $I_n$ and
+$\lambda=\ln b$ of Section~\ref{sec:iterated}. This section studies level $-1$ in every base, and then
+the levels below it for $b>1$, where the operation is defined for all real operands. In between, it
+proves Theorem~\ref{thm:B}, which concerns all the levels together. Theorem~\ref{thm:C} is proved at the
+end. The levels below $-1$ with $0<b<1$ are left to Section~\ref{sec:fractional}.
+
+\subsection{The Marta operation}\label{sec:marta-op}
+
+Level $-1$ is $x\M{b}{-1}y=\log_b(b^x+b^y)$, and it exists for all real $x$ and $y$ in every base.
+
+\begin{proposition}[laws]\label{prop:marta-laws}
+Let $b$ be a base and let $x$, $y$ and $a$ be real.
+\begin{enumerate}[label=\textup{(\alph*)},nosep]
+  \item\label{it:mlaws} The operation $\M{b}{-1}$ is commutative and associative on $\RR$, and it is
+    continuous and strictly increasing in each operand.
+  \item\label{it:mdiag} $x\M{b}{-1}x=x+\log_b2$. So $\M{b}{-1}$ has no idempotent and, in particular, no
+    real neutral element and no real absorbing element.
+  \item\label{it:mtrans} $a+\bigl(x\M{b}{-1}y\bigr)=(a+x)\M{b}{-1}(a+y)$.
+  \item\label{it:mscale} If $r\neq0$, then
+    $x\M{b^r}{-1}y=\tfrac1r\bigl[(rx)\M{b}{-1}(ry)\bigr]$. In particular,
+    \[
+      x\M{1/b}{-1}y=-\bigl[(-x)\M{b}{-1}(-y)\bigr] .
+    \]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Commutativity and associativity are in Remark~\ref{rem:neglaws}. The functions $E$ and $\Ll_1$ are
+continuous and are both increasing or both decreasing, which gives the rest of \ref{it:mlaws}. For
+\ref{it:mdiag}, $\log_b(2b^x)=x+\log_b2$, and $\log_b2\neq0$. A neutral element $w$ would satisfy
+$w\M{b}{-1}w=w$, and so would an absorbing element. Part \ref{it:mtrans} is $b^a(b^x+b^y)=b^{a+x}+b^{a+y}$,
+and \ref{it:mscale} follows from $(b^r)^x=b^{rx}$ and $\log_{b^r}t=\frac1r\log_bt$.
+\end{proof}
+
+Part \ref{it:mtrans} is the distributive law of addition over the Marta operation, that is, of level $0$
+over level $-1$. By \ref{it:mscale}, all the Marta operations are copies of a single one with the scale
+changed, and the bases $b$ and $1/b$ are exchanged by the reflection $x\mapsto-x$.
+
+By translation, the value is known once it is known how much it exceeds the maximum.
+
+\begin{proposition}[increment]\label{prop:increment}
+Let $b>1$ and $g(d)=\log_b\bigl(1+b^{-d}\bigr)$ for $d\ge0$. Then
+\begin{equation}\label{eq:increment}
+  x\M{b}{-1}y=\max(x,y)+g\bigl(|x-y|\bigr) .
+\end{equation}
+The function $g$ is strictly decreasing, $g(0)=\log_b2$, and
+\[
+  0<g(d)<\frac{b^{-d}}{\ln b} .
+\]
+If $0<b<1$, then $x\M{b}{-1}y=\min(x,y)-\log_{1/b}\bigl(1+b^{|x-y|}\bigr)$.
+\end{proposition}
+
+\begin{proof}
+Let $x\ge y$ and $d=x-y$. Then $b^x+b^y=b^x(1+b^{-d})$, which gives \eqref{eq:increment}. The bounds are
+$0<\ln(1+u)<u$ with $u=b^{-d}$. The last statement follows from the case $1/b>1$ by the reflection of
+Proposition~\ref{prop:marta-laws}\ref{it:mscale}.
+\end{proof}
+
+For $b=10$, $3\M{10}{-1}3=3.3010\ldots$ and $3\M{10}{-1}1=3.0043\ldots$. The logarithm of a sum is close to the
+larger logarithm, and the difference is at most $\log_{10}2$.
+
+\begin{corollary}[limits in the base]\label{cor:baselimits}
+Let $x$ and $y$ be fixed real numbers. Then $x\M{b}{-1}y$ tends to $\max(x,y)$ as $b\to\infty$, to
+$\min(x,y)$ as $b\to0^+$, to $+\infty$ as $b\to1^+$ and to $-\infty$ as $b\to1^-$.
+\end{corollary}
+
+\begin{proof}
+For $b>1$ the increment is at most $\log_b2$, which tends to $0$ as $b\to\infty$. As $b\to1^+$,
+$\ln(b^x+b^y)\to\ln2$ and $\ln b\to0^+$. The other two limits follow by reflection.
+\end{proof}
+
+The first limit is the Maslov dequantization of Section~\ref{sec:related}, with $h=1/\ln b$.
+
+\paragraph{The integer part.} For integers, the increment often disappears when the value is rounded
+down. Two bases mark where this happens.
+
+\begin{proposition}\label{prop:intpart}
+Let $b>1$ and let $\varphi=(1+\sqrt5)/2$.
+\begin{enumerate}[label=\textup{(\alph*)},nosep]
+  \item\label{it:int1} $\lfloor x\M{b}{-1}y\rfloor=\max(x,y)$ for all integers $x$ and $y$ if and only if
+    $b>2$.
+  \item\label{it:int2} $\lfloor x\M{b}{-1}y\rfloor=\max(x,y)$ for all integers $x\neq y$ if and only if
+    $b>\varphi$.
+  \item\label{it:int3} Let $N\ge2$. The integer part of $x_1\M{b}{-1}x_2\M{b}{-1}\cdots\M{b}{-1}x_N$ is
+    $\max(x_1,\ldots,x_N)$ for all integers $x_1,\ldots,x_N$ if and only if $N<b$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Let $m$ be the maximum of the operands. The integer part of the value is $m$ if and only if the sum of the
+powers $b^{x_j}$ is less than $b^{m+1}$, because this sum is always at least $b^m$. The largest sum with
+maximum $m$ is $Nb^m$, attained when all the operands are $m$. This proves \ref{it:int3}, and
+\ref{it:int1} is the case $N=2$. For two different integers, the largest sum is $b^m+b^{m-1}$, and it is
+less than $b^{m+1}$ if and only if $b^2>b+1$, that is, $b>\varphi$.
+\end{proof}
+
+At the two limiting bases there is an equality: $x\M{2}{-1}x=x+1$ and $x\M{\varphi}{-1}(x-1)=x+1$. The second
+one is $\varphi^x+\varphi^{x-1}=\varphi^{x+1}$, the recurrence of the Fibonacci numbers.
+
+\subsection{The same value at several levels}\label{sec:samevalue}
+
+It is well known that $2+2=2\cdot2=4$. With $b=\sqrt2$ the equality goes on through all the levels, because
+$2$ and $4$ are the two fixed points of $t\mapsto(\sqrt2)^t$. The same happens with more operands. As the
+operations are associative, no parentheses are needed. By induction on $N$, the value of $N$ operands
+$x_1,\ldots,x_N$ at level $n$ is, when it exists,
+\[
+  \Ll_{-n}\bigl(\Ll_n(x_1)+\cdots+\Ll_n(x_N)\bigr) .
+\]
+
+\begin{proposition}\label{prop:invariance}
+Let $N\ge2$ be an integer.
+\begin{enumerate}[label=\textup{(\alph*)},nosep]
+  \item\label{it:inv1} If $b^x=x$ and $b^{Nx}=Nx$, then $N$ operands equal to $x$ give the value $Nx$ at
+    every integer level.
+  \item\label{it:inv2} The two conditions hold if and only if
+    \[
+      x=N^{1/(N-1)}\qquad\text{and}\qquad b=x^{1/x} ,
+    \]
+    and the common value is then $Nx=N^{N/(N-1)}$.
+  \item\label{it:inv3} If $N$ operands equal to $x$ give the same value at the levels $0$, $1$ and $2$, then
+    $x$ and $b$ are the numbers of \ref{it:inv2}.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\ref{it:inv1} The numbers $x$ and $Nx$ are two different fixed points of $E$, so $b>1$. They belong to all the
+domains, and
+$\Ll_n(x)=x$, $\Ll_n(Nx)=Nx$ for every integer $n$. The value at level $n$ is $\Ll_{-n}$ of the sum of $N$
+terms equal to $\Ll_n(x)=x$, that is, $\Ll_{-n}(Nx)=Nx$.
+
+\ref{it:inv2} If $b^x=x$, then $x>0$, $b=x^{1/x}$ and $b^{Nx}=x^N$. So the second condition is $x^N=Nx$, that
+is, $x^{N-1}=N$. Conversely, with these $x$ and $b$, $b^x=x$ and $b^{Nx}=x^N=Nx$.
+
+\ref{it:inv3} The levels $0$ and $1$ give $Nx=x^N$ with $x>0$, so $x^{N-1}=N$. Put $X=\log_bx$, which is
+positive because $x\in D_2$. By Corollary~\ref{cor:product}, the logarithm of the value of level $2$ is
+$X^N$, and that of the value of level $1$ is $NX$. Hence $X^{N-1}=N$ and $X=x$, that is, $b^x=x$. Then
+$b^{Nx}=x^N=Nx$.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\caption{$N$ equal operands with the same value at every integer level.}\label{tab:invariance}
+\begin{tabular}{clll}
+\toprule
+$N$ & operand $x$ & base $b$ & common value $Nx$\\
+\midrule
+$2$ & $2$ & $\sqrt2=1.414213\ldots$ & $4$\\
+$3$ & $\sqrt3=1.732050\ldots$ & $1.373197\ldots$ & $3\sqrt3=5.196152\ldots$\\
+$4$ & $4^{1/3}=1.587401\ldots$ & $1.337903\ldots$ & $4^{4/3}=6.349604\ldots$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+As $b^x=x$ and $b^{Nx}=Nx$ give $x^{Nx}=(Nx)^x$, the numbers $x$ and $Nx$ solve Euler's equation $u^v=v^u$.
+For $N=2$ this is $2^4=4^2$.
+
+If the operands may be different, three levels are not enough.
+
+\begin{proposition}\label{prop:threelevels}
+For every $x>1$ there are exactly one $y$ and one base $b$ such that $x\M{b}{n}y$ has the same value at the
+levels $0$, $1$ and $2$. They are given by
+\[
+  y=\frac{x}{x-1}\qquad\text{and}\qquad \ln b=\frac{\ln x\,\ln y}{\ln(xy)} ,
+\]
+and $b>1$.
+\end{proposition}
+
+\begin{proof}
+The levels $0$ and $1$ give $x+y=xy$, that is, $(x-1)(y-1)=1$, so $y=x/(x-1)>1$. By
+Proposition~\ref{prop:first-levels}, the logarithm of the value of level $2$ is $\ln x\,\ln y/\ln b$. It must be
+equal to $\ln(xy)$, which gives $b$. As $\ln b>0$, $x$ and $y$ are in $D_2=(1,\infty)$, and level $2$ exists.
+\end{proof}
+
+For $x=3$ we get $y=3/2$ and $b=1.344686\ldots$, the example that follows Theorem~\ref{thm:B}. With a fourth
+level only one member of this family remains.
+
+\begin{proof}[Proof of Theorem~\ref{thm:B}]
+\emph{The levels $0$, $1$, $2$ and $3$.} Let $z$ be the common value. As level $3$ exists, $x,y\in D_3$, so
+the numbers $x$, $y$, $X=\Ll_1(x)$, $Y=\Ll_1(y)$, $A=\Ll_2(x)$ and $B=\Ll_2(y)$ are positive. By
+Corollary~\ref{cor:domains}\ref{it:nonneg} and Corollary~\ref{cor:product}, level $n$ adds the coordinates
+$\Ll_n$ and level $n+1$ multiplies them. For $n=0,1,2$ this gives
+\[
+  x+y=z=xy,\qquad X+Y=\Ll_1(z)=XY,\qquad A+B=\Ll_2(z)=AB ,
+\]
+that is,
+\begin{equation}\label{eq:threesums}
+  \frac1x+\frac1y=1,\qquad \frac1X+\frac1Y=1,\qquad \frac1A+\frac1B=1 .
+\end{equation}
+The first equality gives $x>1$. As $X=\log_bx>0$, it follows that $b>1$ and $\lambda>0$.
+
+Put $p=1/X$. Then $1/Y=1-p$ and $0<p<1$. From $x=b^X$ and $X=b^A$ we get
+\[
+  \frac1x=e^{-\lambda/p},\qquad \alpha:=\lambda A=\ln X=-\ln p ,
+\]
+and likewise $1/y=e^{-\lambda/(1-p)}$ and $\beta:=\lambda B=-\ln(1-p)$, with $\alpha,\beta>0$. The third equality in
+\eqref{eq:threesums} becomes $\lambda/\alpha+\lambda/\beta=1$, or $\lambda=\alpha\beta/(\alpha+\beta)$.
+
+As $1/p=e^{\alpha}$ and $1/(1-p)=e^{\beta}$, the inequality between the weighted arithmetic and geometric means, with
+weights $p$ and $1-p$, gives
+\[
+  \frac1x+\frac1y=p\,e^{\alpha-\lambda/p}+(1-p)\,e^{\beta-\lambda/(1-p)}\ \ge\ e^{\,p\alpha+(1-p)\beta-2\lambda} .
+\]
+The exponent satisfies
+\[
+  (\alpha+\beta)\bigl(p\alpha+(1-p)\beta-2\lambda\bigr)=p\alpha^2+(1-p)\beta^2-\alpha\beta
+  =(\alpha-\beta)\bigl(p\alpha-(1-p)\beta\bigr) .
+\]
+
+Suppose that $p\neq\frac12$. By symmetry we may take $0<p<\frac12$. Then $\alpha>\beta$. Moreover,
+$p\alpha-(1-p)\beta=h(p)$, where
+\[
+  h(t)=-t\ln t+(1-t)\ln(1-t),\qquad h''(t)=-\frac1t+\frac1{1-t} .
+\]
+On $(0,\frac12)$ we have $h''<0$, so $h$ is strictly concave there. It tends to $0$ as $t\to0$, and
+$h(\frac12)=0$. Hence $h(p)>0$. The exponent is therefore positive and $1/x+1/y>1$, which contradicts
+\eqref{eq:threesums}.
+
+So $p=\frac12$ and $X=Y=2$. Then $A=B$, and \eqref{eq:threesums} gives $A=2$. From $b^A=X$ we get $b^2=2$, so
+$b=\sqrt2$, and $x=y=b^2=2$.
+
+\emph{The levels $j$, $j+1$, $j+2$ and $j+3$, with $j\ge1$.} Let $z$ be the common value. As level $j+3$ exists,
+$x$, $y$ and $z$ are in $D_{j+3}\subset D_j$. By Theorem~\ref{thm:descent} with $k=j$, the operands $\Ll_j(x)$ and
+$\Ll_j(y)$ have the value $\Ll_j(z)$ at the levels $0$, $1$, $2$ and $3$. By the first case, $b=\sqrt2$ and
+$\Ll_j(x)=\Ll_j(y)=2$. Hence $x=y=\Pp_j(2)=2$.
+
+\emph{The levels $j$, $j+1$, $j+2$ and $j+3$, with $j\le-1$.} Let $z$ be the common value and $k=-j$. We apply
+Theorem~\ref{thm:descent} to the operands $\Pp_k(x)$ and $\Pp_k(y)$, which are in $D_k$, at the levels
+$n=0,1,2,3$. The value $\Ll_k(\Pp_k(x))\M{b}{n-k}\Ll_k(\Pp_k(y))=x\M{b}{n-k}y$ exists and is $z$. So
+$\Pp_k(x)\M{b}{n}\Pp_k(y)$ exists and is equal to $\Pp_k(z)$ for $n=0,1,2,3$. By the first case, $b=\sqrt2$ and
+$\Pp_k(x)=\Pp_k(y)=2$. Hence $x=y=\Ll_k(2)=2$.
+
+Conversely, for $x=y=2$ and $b=\sqrt2$ the value is $4$ at every integer level, by
+Proposition~\ref{prop:invariance} with $N=2$.
+\end{proof}
+
+We do not know whether a similar statement holds for $N\ge3$ operands that are not supposed equal.
+
+\begin{remark}
+One can also fix the operands and ask for the base. For $N\ge2$ and $k\ge1$ there is exactly one base $b>1$ with
+which $N$ operands equal to $2$ give $4$ at level $-k$. We only mention these numbers here. At level $-1$ the
+base is $\sqrt N$, because $Nb^2=b^4$. For $N=2$ it is $\sqrt2$ at every level.
+\end{remark}
+
+\subsection{\texorpdfstring{The levels $-k$ with $b>1$}{The levels -k with b > 1}}\label{sec:lowlevels}
+
+From here to the end of the section $b>1$ and $k\ge1$. By Corollary~\ref{cor:domains},
+\[
+  x\M{b}{-k}y=\Ll_k\bigl(\Pp_k(x)+\Pp_k(y)\bigr)
+\]
+exists for all real $x$ and $y$. Like level $-1$, it stays above the maximum.
+
+\begin{proposition}\label{prop:lowvalues}
+Let $x$ and $y$ be real and let $m=\max(x,y)$.
+\begin{enumerate}[label=\textup{(\alph*)},nosep]
+  \item\label{it:low1} $m<x\M{b}{-k}y\le m\M{b}{-k}m$, with equality only if $x=y$.
+  \item\label{it:low2} The set of the values is $\RR$ if $k=1$, and $(c_k,\infty)$ with
+    $c_k=\Ll_k(2I_{k-1})$ if $k\ge2$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\ref{it:low1} The functions $\Pp_k$ and $\Ll_k$ are strictly increasing, and
+$\Pp_k(m)<\Pp_k(x)+\Pp_k(y)\le2\Pp_k(m)$, because the values of $\Pp_k$ are positive.
+
+\ref{it:low2} By Corollary~\ref{cor:limits}, the image of $\Pp_k$ is $(I_{k-1},\infty)$, so the sums
+$\Pp_k(x)+\Pp_k(y)$ fill $(2I_{k-1},\infty)$. If $k=1$, then $I_0=0$, and $\Ll_1$ takes $(0,\infty)$ onto $\RR$. If
+$k\ge2$, then $I_{k-1}>0$. So $2I_{k-1}$ is in $D_k=(I_{k-1},\infty)$, and $\Ll_k$ takes $(2I_{k-1},\infty)$ onto
+$(c_k,\infty)$.
+\end{proof}
+
+At level $-2$ the bound is $c_2=\log_b\log_b2$: $0$ for $b=2$, $-0.4192\ldots$ for $b=3$ and $-0.5213\ldots$ for
+$b=10$. Two numbers, however negative, have a value greater than $c_2$.
+
+For the diagonal we write
+\[
+  \Delta_k(x)=x\M{b}{-k}x-x .
+\]
+By Proposition~\ref{prop:lowvalues}\ref{it:low1}, $\Delta_k(m)$ is the largest increment over the maximum $m$.
+
+\begin{proposition}[increment at level $-k$]\label{prop:Delta}
+The increments on the diagonal have the following properties.
+\begin{enumerate}[label=\textup{(\alph*)},nosep]
+  \item\label{it:D1} $\Delta_1(x)=\log_b2$ and, for $k\ge2$,
+    \[
+      \Delta_k(x)=\log_b\bigl(1+\Delta_{k-1}(b^x)\,b^{-x}\bigr) .
+    \]
+  \item\label{it:D2} For $k\ge2$, $\Delta_k$ is positive and strictly decreasing. It tends to $+\infty$ as
+    $x\to-\infty$ and to $0$ as $x\to+\infty$.
+  \item\label{it:D3} For all real $x$ and $y$, with $m=\max(x,y)$,
+    \begin{equation}\label{eq:lowbound}
+      0<x\M{b}{-k}y-m\le\Delta_k(m)<\frac1{\lambda^k\,\Pp_1(m)\,\Pp_2(m)\cdots\Pp_{k-1}(m)} ,
+    \end{equation}
+    where the empty product, for $k=1$, is $1$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\ref{it:D1} By condition \ref{it:rec} of Definition~\ref{def:family},
+$x\M{b}{-k}x=\log_b\bigl(b^x\M{b}{-k+1}b^x\bigr)=\log_b\bigl(b^x+\Delta_{k-1}(b^x)\bigr)$.
+
+\ref{it:D2} By induction, $\Delta_{k-1}$ is positive and does not increase, while $b^{-x}$ is positive and
+strictly decreasing. So the product in \ref{it:D1} is positive and strictly decreasing. As $x\to-\infty$,
+$\Delta_{k-1}(b^x)\to\Delta_{k-1}(0)>0$ and $b^{-x}\to\infty$. As $x\to+\infty$, $\Delta_{k-1}(b^x)$ is bounded and
+$b^{-x}\to0$.
+
+\ref{it:D3} Only the last inequality needs a proof. Put $s=\Pp_k(m)$. By the mean value theorem there is $\xi$ in
+$(s,2s)$ with $\Delta_k(m)=\Ll_k(2s)-\Ll_k(s)=s\,\Ll_k'(\xi)$. By Proposition~\ref{prop:derivatives},
+\[
+  \Ll_k'(\xi)=\frac1{\lambda^k\prod_{j=0}^{k-1}\Ll_j(\xi)}<\frac1{\lambda^k\prod_{j=0}^{k-1}\Ll_j(s)}
+  =\frac1{\lambda^k\prod_{j=1}^{k}\Pp_j(m)} ,
+\]
+because the $\Ll_j$ are increasing and $\Ll_j(s)=\Pp_{k-j}(m)>0$ for $j<k$. We multiply by $s=\Pp_k(m)$.
+\end{proof}
+
+At level $-1$ the increment on the diagonal is constant, and this is why addition distributes over that level.
+From level $-2$ on it depends on $x$, and the translation property is lost: $0\M{2}{-2}0=1$, but
+$1\M{2}{-2}1=\log_23=1.5849\ldots$ is not $2$.
+
+The rule for the integer part survives in part.
+
+\begin{proposition}\label{prop:intlow}
+Let $k\ge1$. There is a number $r_k$ such that $\lfloor x\M{b}{-k}y\rfloor=\max(x,y)$ for all integers $x,y\ge0$ if and only
+if $b>r_k$. Moreover, $r_1=r_2=2$, the sequence $r_2,r_3,r_4,\ldots$ is strictly decreasing, and it tends to $e^{1/e}$.
+\end{proposition}
+
+\begin{proof}
+By Propositions~\ref{prop:lowvalues} and~\ref{prop:Delta}, the increment over the maximum $m\ge0$ is positive and at most
+$\Delta_k(m)\le\Delta_k(0)$, with equality for $x=y=0$. So the rule holds if and only if $\Delta_k(0)<1$, that is,
+$\Ll_k(2I_k)<1$, or $2I_k<\Pp_k(1)=I_{k+1}$. Put $d_k=I_k-I_{k-1}$. As $I_{k+1}=b^{I_k}$ and $I_k=b^{I_{k-1}}$, the condition is
+\begin{equation}\label{eq:rk}
+  \lambda d_k>\ln2 .
+\end{equation}
+We have $I_0=0$, $d_1=1$ and $d_{k+1}=b^{I_{k-1}}\bigl(b^{d_k}-1\bigr)=I_k\bigl(b^{d_k}-1\bigr)$. By induction, $I_k$ and $d_k$ are
+continuous nondecreasing functions of $b$ on $(1,\infty)$, and $d_k>0$. So $\lambda d_k$ is strictly increasing. It tends to $0$ as $b\to1^+$ and to $\infty$ as
+$b\to\infty$. Hence \eqref{eq:rk} means $b>r_k$, where $r_k$ is the only base with $\lambda d_k=\ln2$. For $k=1$ this is
+$\ln b=\ln2$, and for $k=2$ it is $(b-1)\ln b=\ln2$. Both give $b=2$.
+
+If $\lambda d_k\ge\ln2$, then $b^{d_k}-1\ge1$ and $\lambda d_{k+1}\ge\lambda I_k\ge\lambda d_k\ge\ln2$. For $k\ge2$ the second inequality is strict, because
+$I_{k-1}>0$. With $b=r_k$ this gives $r_{k+1}\le r_k$, and $r_{k+1}<r_k$ if $k\ge2$.
+
+Let $b>e^{1/e}$. Then $I_k\to\infty$ by Theorem~\ref{thm:iterates}, and $d_{k+1}\ge\lambda I_k\,d_k$. Choose $k_0$ with $\lambda I_k\ge2$ for all $k\ge k_0$. Then $d_{k+1}\ge2d_k$ for $k\ge k_0$, so $d_k\to\infty$ and $b>r_k$ for all large
+$k$. Let $b\le e^{1/e}$. Then $I_k$ converges, $d_k\to0$, and $b<r_k$ for all large $k$, hence for all $k$. So $r_k>e^{1/e}$ for all $k$, and
+the limit is $e^{1/e}$.
+\end{proof}
+
+The next values are $r_3=1.8207\ldots$, $r_4=1.7068\ldots$ and $r_5=1.6369\ldots$. The critical base of Theorem~\ref{thm:C} appears again: if
+$b>e^{1/e}$, the rule holds for the integers $x,y\ge0$ from some level down, and if $b\le e^{1/e}$, it holds at no level.
+
+For negative integers the rule fails when $k\ge2$, since the values are greater than $c_k$. For example,
+$(-2)\M{10}{-2}(-2)=-0.5071\ldots$, whose integer part is $-1$.
+
+\subsection{\texorpdfstring{The limit $n\to-\infty$}{The limit n to minus infinity}}\label{sec:lowlimit}
+
+By \eqref{eq:lowbound}, the value at level $-k$ approaches the maximum when the iterates $\Pp_j(m)$ are large. For
+the bases up to $e^{1/e}$ they need not be large, and then the limit is another one.
+
+\begin{proof}[Proof of Theorem~\ref{thm:C}]
+Let $m=\max(x,y)$ and $z_k=x\M{b}{-k}y$. We use the fixed points $\alpha_b\le e\le\beta_b$ of
+Section~\ref{sec:dynamics}, with $\alpha_b=\beta_b=e$ if $b=e^{1/e}$.
+
+\emph{Case 1: $b>e^{1/e}$, or $b\le e^{1/e}$ and $m>\beta_b$, or $b<e^{1/e}$ and $m=\beta_b$.} The limit to be proved
+is $m$. The bound \eqref{eq:lowbound} is
+\[
+  0<z_k-m<\frac1\lambda\prod_{j=1}^{k-1}\frac1{\lambda\Pp_j(m)} .
+\]
+If $b>e^{1/e}$ or $m>\beta_b$, then $\Pp_j(m)\to\infty$ by Theorem~\ref{thm:iterates}, and the factors tend to
+$0$. If $b<e^{1/e}$ and $m=\beta_b$, every factor is $1/(\lambda\beta_b)=1/\ln\beta_b$, which is less than $1$ because
+$\beta_b>e$. In both situations the product tends to $0$, and $z_k\to m$.
+
+\emph{Case 2: $1<b<e^{1/e}$ and $m<\beta_b$, or $b=e^{1/e}$ and $m\le e$.} The limit to be proved is $\beta_b$. By
+Theorem~\ref{thm:iterates}, $\Pp_k(x)$ and $\Pp_k(y)$ tend to $\alpha_b$, and their sum tends to $2\alpha_b$. As
+$\alpha_b>0$, we can choose $c$ and $C$ with
+\[
+  \alpha_b<c<2\alpha_b<C .
+\]
+By Theorem~\ref{thm:Dinf}, $c$ and $C$ are in all the domains $D_k$. For all large $k$ the sum is between $c$ and
+$C$, and then
+\[
+  \Ll_k(c)<z_k<\Ll_k(C) .
+\]
+It is enough to show that $\Ll_k(t)\to\beta_b$ for every $t>\alpha_b$. The function $\Ll_1$ is continuous and
+increasing, it takes $(\alpha_b,\infty)$ onto itself, and there its only possible fixed point is $\beta_b$. If
+$\alpha_b<t<\beta_b$, then $b^t<t$, so $t<\Ll_1(t)$, and the sequence $\Ll_k(t)$ increases, stays below $\beta_b$ and
+converges to $\beta_b$. If $t>\beta_b$, then $b^t>t$, so $\Ll_1(t)<t$, and the sequence decreases, stays above
+$\beta_b$ and converges to $\beta_b$. If $t=\beta_b$, it is constant.
+
+In Case 1 the limit is $m=\max(x,y)$, which is $\max(x,y,\beta_b)$ when $b\le e^{1/e}$. In Case 2,
+$\max(x,y,\beta_b)=\beta_b$.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\caption{Values of $x\protect\M{b}{-k}y$, rounded, and their limit as $k\to\infty$.}\label{tab:lowlimit}
+\begin{tabular}{ccrrrrrl}
+\toprule
+$b$ & $(x,y)$ & $k=1$ & $k=2$ & $k=3$ & $k=5$ & $k=10$ & limit\\
+\midrule
+$1.3$ & $(0,0)$ & $2.6419$ & $4.9264$ & $6.3044$ & $7.4590$ & $7.8460$ & $\beta_b=7.8570\ldots$\\
+$\sqrt2$ & $(0,0)$ & $2.0000$ & $3.1699$ & $3.6500$ & $3.9297$ & $3.9982$ & $\beta_b=4$\\
+$\sqrt2$ & $(1,3)$ & $4.1699$ & $4.1457$ & $4.0973$ & $4.0339$ & $4.0014$ & $\beta_b=4$\\
+$e^{1/e}$ & $(0,0)$ & $1.8842$ & $2.8793$ & $3.2198$ & $3.3177$ & $3.1547$ & $e=2.7182\ldots$\\
+$2$ & $(0,0)$ & $1.0000$ & $1.0000$ & $0.6644$ & $0.0319$ & & $0$\\
+$e$ & $(-1,1)$ & $1.1269$ & $1.0329$ & $1.0000$ & & & $1$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:lowlimit} shows the two situations. For $b\le e^{1/e}$ small operands are forgotten: any two numbers
+below $\beta_b$ lead to the same limit $\beta_b$. For $b>e^{1/e}$ the limit is the maximum. The sequence need not be
+monotone, and at the critical base it is slow: with $(0,0)$ it passes above $e$, and at $k=100$ it is still
+$2.7722\ldots$
+
+For $b=\sqrt2$ the theorem agrees with Theorem~\ref{thm:B}: the constant value of $2\M{\sqrt2}{n}2$ is
+$4=\beta_{\sqrt2}$.
+
+\begin{remark}[Two roads to the maximum]
+Corollary~\ref{cor:baselimits} and Theorem~\ref{thm:C} both lead from addition to the maximum. In the first the level is
+fixed and the base grows. In the second the base is fixed and the level goes down. Only the second one meets an
+obstacle, the fixed points of $t\mapsto b^t$.
+\end{remark}
+
+\begin{remark}[Provenance]
+Level $-1$ with $b=e$ is the log-sum-exp function, and its bounds are classical~\cite{BlanchardHigham2020}.
+For $b=e$, Carroll~\cite{Carroll2001} gave the limit $\max(x,y)$ as probable. The identity
+$2\M{\sqrt2}{n}2=4$ at all levels is in Heiber~\cite{Heiber2026a}, who also proposes, for complex arguments, the
+study of the levels as $n\to\pm\infty$~\cite{Heiber2026b}.
+
+Theorem~\ref{thm:C} is related to a question on means. If $\Pp_k(x)+\Pp_k(y)$ is replaced by half of it, the result is the
+quasi-arithmetic mean of $x$ and $y$ generated by $\Pp_k$. Pasteczka~\cite{Pasteczka2016} characterized the sequences of
+generators whose means tend to the maximum. For increasing convex generators $f_k$ the condition is
+$f_k'(q)/f_k'(p)\to\infty$ whenever $p<q$. Here $\Pp_k'(q)/\Pp_k'(p)=b^{\,\sum_{j<k}(\Pp_j(q)-\Pp_j(p))}$. So the means
+tend to the maximum if $b>e^{1/e}$, but not if $1<b<e^{1/e}$ and the operands are below $\beta_b$, because then the sum
+in the exponent converges. The operation itself has no factor $1/2$, its values are above the maximum, and it is this
+difference that brings $\beta_b$ into the limit.
+
+Theorem~\ref{thm:B}, Theorem~\ref{thm:C} and
+Proposition~\ref{prop:invariance} for $N\ge3$ were not found in the literature we consulted.
+\end{remark}
+
+All the theorems, propositions and corollaries of this section, with Theorems~\ref{thm:B}
+and~\ref{thm:C}, have been checked in Lean~4 with Mathlib, for the real numbers. Several
+proofs in the file are more elementary than the ones above.
+\begin{itemize}[nosep]
+  \item In Theorem~\ref{thm:B}, the inequalities $e^t\ge1+t$ and $\ln t<t-1$ take the place of
+    the inequality of the means and of the concavity of $h$.
+  \item The proof of Theorem~\ref{thm:C} does not use \eqref{eq:lowbound}: with the notation
+    above, if $\Pp_k(m)\to\infty$ and $\varepsilon>0$, then
+    $\Pp_k(m+\varepsilon)\ge2\Pp_k(m)$ for all large $k$, which gives $m<z_k\le m+\varepsilon$
+    at once.
+  \item The last inequality of \eqref{eq:lowbound} follows by induction, without the mean value
+    theorem. By the recurrence of Proposition~\ref{prop:Delta}\ref{it:D1} and $\ln(1+u)<u$,
+    $\Delta_k(x)<\Delta_{k-1}(b^x)\,b^{-x}/\lambda$ for $k\ge2$, and $\Pp_j(b^x)=\Pp_{j+1}(x)$.
+  \item In Proposition~\ref{prop:intlow}, the difference $\Pp_k(t+1)-\Pp_k(t)$ does not
+    decrease with $t$, and the rule is equivalent to $\Pp_k(1)>2\,\Pp_k(0)$.
+\end{itemize}

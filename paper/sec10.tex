@@ -1,0 +1,443 @@
+\section{The operator on the Marta complex numbers}\label{sec:martacomplex}
+
+In $\overline{\CC}$ what is lost is always an angle: that of a zero, that of an infinity, an infinitesimal angle, or a number of
+complete turns. In this section we enlarge the set so that these angles are stored, and study the operator there. Three questions
+guide the section. Does the exact neutral element then exist at every negative level? (No: Theorem~\ref{thm:Mexact}.) What becomes of the
+approximate neutral elements of Theorem~\ref{thm:approx}? (They become elements of the set: Theorem~\ref{thm:Minfinitesimal}.) And what must
+be stored to have a neutral element at every level? (The object from which a logarithm was taken: Theorem~\ref{thm:layered}.)
+
+The base is real, $b>0$, $b\ne1$, with $\lambda=\ln b$ and $E(z)=b^z$, as before.
+
+\subsection{The set}
+
+\paragraph{Hyperreal numbers.} We fix an ordered field $\hR$ that properly contains $\RR$ and satisfies the \emph{transfer principle}: every
+function and every set of real numbers has an extension to $\hR$, and a first-order statement about them holds in $\RR$ if and only if it holds
+in $\hR$ for the extensions. Such a field exists, for instance an ultrapower of $\RR$; see Robinson~\cite{Robinson1966}. We use the same
+symbols for the extensions of $b^x$, $\log_b$, $\sin$ and $\cos$. The hyperintegers are written $\hZ$, and $\hC=\hR+i\,\hR$. A hyperreal $x$ is
+\emph{infinitesimal} if $|x|<1/n$ for every positive integer $n$, and \emph{infinite} if $|x|>n$ for every $n$. We write $x\approx y$ if
+$x-y$ is infinitesimal, and also for elements of $\hC$. As $\hR$ is a field, nothing is absorbed in it: if $\Omega$ is infinite, then
+$\Omega+3\neq\Omega$ and $\Omega-\Omega=0$.
+
+\paragraph{Ordinary objects.} A Marta complex number stores two forms at the same time, the rectangular one and the polar one.
+
+\begin{definition}\label{def:ordinary}
+An \emph{ordinary object} is
+\[
+  Z=\langle(a,c)\,;\,(r,\varphi,v)\rangle,\qquad a,c,r,v\in\hR,\quad r>0,\quad \varphi\in{}^{*}(-\pi,\pi],
+\]
+with $a=r\cos\Theta$ and $c=r\sin\Theta$, where $\Theta=\varphi+2\pi v$. The number $\Theta$ is the \emph{complete angle}, and $v$ is the
+\emph{number of turns}, which may be negative or fractional. If $v\in\hZ$, we say that $Z$ is in \emph{whole form}.
+\end{definition}
+
+For example, $\langle(-1,0);(1,\pi,0)\rangle$ is $180^\circ$ without turns, and $\langle(-1,0);(1,0,\tfrac12)\rangle$ is $0^\circ$ with half a
+turn. Both have $\Theta=\pi$, and they are different objects.
+
+\begin{proposition}\label{prop:ordinary}
+An ordinary object is determined by $(r,\varphi,v)$, which can be prescribed at will, and also by $(a,c,v)$, which can be prescribed at will with
+$(a,c)\neq(0,0)$. Among the objects in whole form it is determined by $(r,\Theta)$.
+\end{proposition}
+
+\begin{proof}
+The first claim is the definition. Given $(a,c)\ne(0,0)$ and $v$, we have $r=\sqrt{a^2+c^2}$, and the class of $\Theta$ modulo $2\pi\,\hZ$ is the argument
+of $a+ci$. By transfer, the class of $\Theta-2\pi v$ has exactly one representative $\varphi$ in ${}^{*}(-\pi,\pi]$. If $v\in\hZ$, then $\varphi$ is
+the representative of the class of $\Theta$, and $v=(\Theta-\varphi)/2\pi$.
+\end{proof}
+
+\paragraph{Zeros.} There are three kinds of zeros, all with $(a,c)=(0,0)$ and $r=0$: the \emph{common zero} $0$, which has no direction; the
+\emph{directed zeros} $0_\Theta$, one for each complete angle $\Theta\in\hR$; and the \emph{undetermined zeros} $0_u$, whose complete angle
+$u$ can have more than one value. A zero is not an infinitesimal: an infinitesimal $\varepsilon\neq0$ is an ordinary object, and its value has the inverse
+$1/\varepsilon$ in the field $\hC$.
+
+\paragraph{Absolute infinities.} We add to $\hR$ two symbols with $-\infty<x<+\infty$ for all $x\in\hR$. An absolute infinity absorbs the
+hyperreals on its axis, $\infty+x=\infty$ for all $x\in\hR$, infinite ones included. It cannot be a hyperreal number, because no field
+has an element $X$ with $X+1=X$.
+
+\begin{definition}\label{def:absolute}
+An \emph{absolute infinity} is $Z=\langle(a,c)\,;\,(\infty,\varphi,v)\rangle$ with $a,c\in\hR\cup\{\pm\infty\}$, at least one of them $\pm\infty$, and
+$\varphi$, $v$ and $\Theta$ as in Definition~\ref{def:ordinary}. The \emph{direction} of $Z$ is the class of $\Theta$ modulo $2\pi$, and it must agree with
+$(a,c)$. Let only one coordinate be $\pm\infty$, and let $\Theta_0$ be the angle of the half-axis of that coordinate. If the other coordinate is a finite hyperreal, the direction is the class of $\Theta_0$; if it is an
+infinite hyperreal, the direction is the class of a number infinitely close to $\Theta_0$. If both are $\pm\infty$, the direction lies in the open quadrant given by their signs.
+\end{definition}
+
+The direction is known only modulo $2\pi$, but the element also stores the complete angle, with $\varphi$ and $v$. So many absolute infinities have the same rectangular form.
+
+So the four corners of $\overline{\CC}$, whose direction was unknown, now have one: $\langle(+\infty,+\infty);(\infty,\frac\pi6,0)\rangle$ is the
+corner at $30^\circ$. An infinity can also store a \emph{quantity}, a hyperreal that allows some cases of $\infty-\infty$ to be computed. It plays no part in
+the results below, and we leave it out.
+
+\begin{definition}\label{def:MM}
+The set $\MM$ of the \emph{Marta complex numbers} consists of the ordinary objects, the zeros and the absolute infinities. The \emph{value} of an ordinary
+object is $a+ci\in\hC$, that of a zero is $0$, and that of an absolute infinity is $(a,c)$ with its direction. We write $Z=Z'$ if all the stored
+data are equal, and $Z\simeq Z'$ if the values are equal.
+\end{definition}
+
+For $z\in\hC$, $z\neq0$, we also write $z$ for the object of value $z$ with $v=0$, and the number $0$ is the common zero. So $\hC$, and with it $\CC$, is contained in $\MM$, and
+every point of $\overline{\CC}$ is the rectangular form of some element of $\MM$. The number $1$ and the object $1$ with one complete turn are different and have the same value.
+
+\begin{remark}[the mean of the two forms]\label{rem:mean}
+This work first defined a complex number as the mean of its two forms. For an ordinary object,
+\[
+  \tfrac12\bigl[(a+ci)+r(\cos\Theta+i\sin\Theta)\bigr]=a+ci ,
+\]
+so the mean is the value. It does not see the turns, and it has no meaning for an absolute infinity. For this reason the two forms are stored, and not their mean.
+\end{remark}
+
+\paragraph{Undetermined results.} A computation may leave a coordinate or an angle undetermined. Its result is then not one element of $\MM$, but a nonempty set of elements, the possible \emph{outcomes}. The next
+operation is applied to each outcome, and if the same undetermined datum is used twice, the choice is the same. An undetermined zero $0_u$ stands for the set of the directed zeros with the possible angles $u$. We say that a result is equal to $x$ if $x$ is its only
+outcome, and that it is a zero if all its outcomes are zeros. Equality of two results means equality of the sets of outcomes.
+
+\subsection{The three pieces and the operation}
+
+\begin{itemize}[nosep]
+  \item \emph{Level $0$.} The value of $x+y$ is the sum of the values, made on each axis separately, and $\infty-\infty$ is undetermined; this last case is not used below. If the
+    values of two ordinary objects cancel, the sum is the common zero. The common zero is neutral, and the directed and
+    undetermined zeros leave every ordinary object and every absolute infinity unchanged. Moreover $0_\Theta+0_\Theta=0_\Theta$, and
+    $0_\Theta+0_\Psi$ with $\Theta\ne\Psi$ is an undetermined zero, whose angle can be any hyperreal. The sum of positive hyperreals with $\Theta=0$ has $\Theta=0$. The
+    turns of the other sums of ordinary objects are discussed in Section~\ref{sec:junctions}, and those of a sum with an absolute infinity, in the one case that we need, after Definition~\ref{def:layered}.
+  \item \emph{Exponential.} It reads the rectangular form: $b^{a+ci}$ has radius $b^a$ and complete angle $\lambda c$, in whole form. If the radius
+    is $0$, the result is the directed zero $0_{\lambda c}$. If the radius is $\infty$, the coordinates are $\infty\cdot\cos(\lambda c)$ and
+    $\infty\cdot\sin(\lambda c)$, where a factor $0$ gives $0$. If $c=\pm\infty$, the angle is undetermined and can be any hyperreal.
+  \item \emph{Logarithm.} It reads the polar form: $\log_bZ=\log_br+i\,\Theta/\lambda$, with $\log_b0=-\infty$ and $\log_b\infty=+\infty$ if $b>1$, and with
+    the signs exchanged if $0<b<1$. An index $m\in\hZ$ replaces $\Theta$ by $\Theta+2\pi m$. The result has $v=0$ and, if it is an absolute infinity, the direction of its half-axis. The common
+    zero and the undetermined zeros have a logarithm with undetermined imaginary part, $\mp\infty+(u/\lambda)i$.
+\end{itemize}
+
+The logarithm now uses the complete angle, and the zeros and the corners, which had no logarithm in $\overline{\CC}$, have one. We write $\Pp_k$ and $\Ll_k$ for the
+iterates, $\Ll_{k\,|\,m_1,\ldots,m_k}$ for the iterated logarithm with the index $m_j$ in the $j$-th application, and $\Pp_{k\,|\,m}$ for the iterated exponential that adds $m$ turns to the last result.
+
+\begin{definition}\label{def:Mop}
+On $\MM$, the operation $\M{b}{n}$ is given by the three lines of Definition~\ref{def:extop}, with the three pieces above.
+\end{definition}
+
+In particular $x\M{b}{-k}y=\Ll_k\bigl(\Pp_k(x)+\Pp_k(y)\bigr)$ for $k\ge1$. For real operands for which the real operation exists, all
+the steps stay in the real numbers, and the value is the real one.
+
+\begin{proposition}[inversion with turns]\label{prop:Minversion}
+Let $w$ be an ordinary object.
+\begin{enumerate}[label=\textup{(\alph*)},nosep]
+  \item\label{it:Minv1} $E(\log_bw)\simeq w$ for every index of the logarithm. With index $0$, $E(\log_bw)=w$ if and only if $w$ is in whole form.
+  \item\label{it:Minv2} If $w$ is in whole form and $z=\Ll_{k\,|\,m_1,\ldots,m_k}(w)$ is reached through ordinary objects only, then
+    $\Pp_{k\,|\,-m_1}(z)=w$, turns included.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\ref{it:Minv1} The logarithm has the value $\log_br+i(\Theta+2\pi m)/\lambda$, and $E$ gives it the radius $r$ and the complete angle $\Theta+2\pi m$, in whole
+form. This has the value of $w$. For $m=0$, by Proposition~\ref{prop:ordinary}, it is $w$ if and only if $w$ is in whole form. \ref{it:Minv2} By \ref{it:Minv1}, the first $k-1$ exponentials give back the values
+of the successive logarithms, and the exponential reads only values. The last one gives the radius of $w$ and the complete angle $\Theta+2\pi m_1$, and the index $-m_1$ takes the added turns
+away.
+\end{proof}
+
+Proposition~\ref{prop:ordinary} and both parts of Proposition~\ref{prop:Minversion} have been checked in Lean~4 for real data, with the exponential and the logarithm of the ordinary objects defined as above. The first claim of Proposition~\ref{prop:ordinary} and both parts of
+Proposition~\ref{prop:Minversion}, with hyperinteger indices, have been checked for hyperreal data too. The end of the section says what else has been checked.
+
+\subsection{Turns at the levels 1 and 2}\label{sec:turns12}
+
+\begin{proposition}\label{prop:Mproduct}
+For ordinary $x$ and $y$, and with index $0$ in the logarithms, $x\M{b}{1}y$ is the object with radius $r_1r_2$ and complete angle $\Theta_1+\Theta_2$, in whole form.
+\end{proposition}
+
+\begin{proof}
+The sum of the logarithms has the value $\log_b(r_1r_2)+i(\Theta_1+\Theta_2)/\lambda$, and the exponential reads only this value.
+\end{proof}
+
+So level $1$ is the multiplication that adds the turns. For example, $(-1)\M{b}{1}(-1)$ has the complete angle $2\pi$: it is $1$ with one turn, and not the object $1$.
+By the proposition, $x\M{b}{1}1=x$ holds for $x$ in whole form only. There is also a product that adds $\varphi$ and $v$ separately, and carries a turn when the sum of
+the $\varphi$ leaves $(-\pi,\pi]$. It makes all the ordinary objects an abelian group with neutral element $1$ and gives the same values, but it does not come from the recurrence.
+
+In Section~\ref{sec:principal} we saw that level $2$ with the principal logarithm is not associative and does not distribute over the multiplication. With the turns stored, both laws come back.
+
+\begin{theorem}\label{thm:Mfield}
+Let $\mathcal L$ be the set of the ordinary objects in whole form, and let $\Lambda(Z)=\log_br+i\,\Theta/\lambda$. With $\M{b}{1}$ as addition and $\M{b}{2}$ as
+multiplication, $\mathcal L$ is a field, and $\Lambda$ is an isomorphism onto $\hC$. The objects with real $r$ and $\Theta$ form a subfield isomorphic to $\CC$.
+\end{theorem}
+
+\begin{proof}
+By Proposition~\ref{prop:ordinary}, $\Lambda$ is a bijection from $\mathcal L$ onto $\hC$. By Proposition~\ref{prop:Mproduct}, $\Lambda(x\M{b}{1}y)=\Lambda(x)+\Lambda(y)$. Now
+$x\M{b}{2}y=E(X\M{b}{1}Y)$, where $X$ and $Y$ are the logarithms of $x$ and $y$, with values $\Lambda(x)$ and $\Lambda(y)$. If neither is $0$, the
+value of $X\M{b}{1}Y$ is $\Lambda(x)\Lambda(y)$. If one of them is $0$, or both are, the logarithm of a zero is an absolute infinity, the sum of the logarithms has the same infinite real part, and
+$X\M{b}{1}Y$ is a zero, perhaps directed or undetermined, again with the value $\Lambda(x)\Lambda(y)=0$. The exponential reads only the value, so it is $1$ for every zero. In both cases $E$ gives the object in whole form with $\Lambda(x\M{b}{2}y)=\Lambda(x)\Lambda(y)$.
+\end{proof}
+
+The zero of this field is $1$ and its unit is $b$, the neutral elements of the levels $1$ and $2$. For the counterexample of Section~\ref{sec:principal}, with $b=2$, $(-1)\M{2}{2}4$ is now $1$ with one turn, and its operation
+with $\sqrt2$ gives $-1$, as it should. Level $3$ applies a second logarithm to $\Lambda(x)$, which has no turns stored, and it depends again on a choice of branch.
+
+\begin{proposition}[which levels see the turns]\label{prop:Mlevels}
+Let $x\simeq x'$ and $y\simeq y'$ be ordinary objects. Then $x\M{b}{n}y\simeq x'\M{b}{n}y'$ for $n=0$ and $n=1$, and $x\M{b}{n}y=x'\M{b}{n}y'$ for $n\le-1$, as sets of outcomes. For $n=2$ the values can be different.
+\end{proposition}
+
+\begin{proof}
+For $n=0$ this is the rule for the value of a sum. For $n=1$ the value is $r_1r_2e^{i(\Theta_1+\Theta_2)}$, which depends on $\Theta_1$ and $\Theta_2$ only modulo $2\pi$. For $n\le-1$ the first step is the exponential,
+and $E(x)=E(x')$, because $E$ reads only the value. For $n=2$, let $b=e$, let $x=-1$ and let $x'$ be $-1$ with one more turn, and let $y=e^{1/2}$. The logarithms of $x$ and $x'$ are $\pi i$ and $3\pi i$, that of $y$ is
+$\frac12$, and the values at level $2$ are $e^{\pi i/2}=i$ and $e^{3\pi i/2}=-i$.
+\end{proof}
+
+\subsection{Turns at level 0}\label{sec:junctions}
+
+Multiplication adds the turns. What does addition do with them? The value of the sum is given, and the question is only which complete angle to store. It has no perfect answer.
+
+\begin{theorem}\label{thm:nocontinuous}
+Let $D$ be the set of the $(r_1,\Theta_1,r_2,\Theta_2)$, with real entries and $r_1,r_2>0$, for which $s=r_1e^{i\Theta_1}+r_2e^{i\Theta_2}$ is not $0$. There is no continuous function
+$\Theta\colon D\to\RR$ such that $\Theta(r_1,\Theta_1,r_2,\Theta_2)$ is an argument of $s$.
+\end{theorem}
+
+\begin{proof}
+For small $\eta>0$ consider the closed path $r_1=1$, $\Theta_1=0$, $r_2=1+\eta\cos t$, $\Theta_2=\pi+\eta\sin t$, $0\le t\le2\pi$. Along it
+\[
+  s=1-(1+\eta\cos t)\,e^{i\eta\sin t}=-\eta\,e^{it}+O(\eta^2) ,
+\]
+uniformly in $t$. So the path stays in $D$, and $s$ goes once around $0$. A continuous argument of $s$ increases by $2\pi$ along the path. But $\Theta$ would return to its initial value.
+\end{proof}
+
+\begin{theorem}\label{thm:noring}
+There is no ring that contains $1$, $-1$ and an element $\omega\neq1$, in which $1$ is the unit of the product, $1+(-1)=0$, and $(-1)(-1)=\omega$.
+\end{theorem}
+
+\begin{proof}
+In a ring, $0=\bigl(1+(-1)\bigr)(-1)=(-1)+\omega$. So $\omega$ is the opposite of $-1$, which is $1$.
+\end{proof}
+
+By Proposition~\ref{prop:Mproduct}, these are the relations of level $1$ in whole form, with $\omega$ the number $1$ with one turn. So the product that adds the turns is not the product of a ring in which $1+(-1)=0$.
+
+Different rules for the turns at level $0$ are therefore possible, and each one gives its own family $\M{b}{n}$. We call them \emph{junctions}. The one that we take as principal keeps all the
+candidates. For ordinary $Z_1,\ldots,Z_N$ whose sum has the value $z\neq0$, let $\Theta_{\min}$ and $\Theta_{\max}$ be the smallest and the largest of the complete angles $\Theta_j$. The possible complete angles of the
+sum are the elements of
+\[
+  S=\bigl\{\Theta : \Theta\text{ is an argument of }z,\ \ \Theta_{\min}-\pi<\Theta<\Theta_{\max}+\pi\bigr\} .
+\]
+
+\begin{proposition}\label{prop:junction}
+The set $S$ does not depend on the order or on the grouping of the terms, if the $\Theta_{\min}$ and $\Theta_{\max}$ of the original terms are carried along, also when a partial sum is $0$. It is never empty. If $\Theta_{\max}-\Theta_{\min}<\pi$, it has exactly one element, and this element is in $[\Theta_{\min},\Theta_{\max}]$.
+\end{proposition}
+
+\begin{proof}
+The sum, the minimum and the maximum do not depend on the order or the grouping. The interval in the definition of $S$ has length at least $2\pi$. If the length is greater, the interval contains an argument of $z$. If it is $2\pi$, all the
+$\Theta_j$ are equal to a number $\Theta$, and $\Theta$ is an argument of $z$. In the last claim, $z$ is in the convex cone of the directions between $\Theta_{\min}$ and $\Theta_{\max}$, so it has an argument $\Theta$ in
+$[\Theta_{\min},\Theta_{\max}]$. Then $\Theta+2\pi\ge\Theta_{\min}+2\pi>\Theta_{\max}+\pi$, and in the same way $\Theta-2\pi<\Theta_{\min}-\pi$.
+\end{proof}
+
+So $1+i$ has the angle $45^\circ$, while $1$ and the object of radius $1$ and complete angle $270^\circ$ have a sum with the angle $-45^\circ$ or $315^\circ$. Positive numbers with $\Theta=0$ have a sum with $\Theta=0$. At a
+negative level the turns of the operands are forgotten in the first exponential, and those of the sum are read by the first logarithm.
+
+\subsection{The negative levels}\label{sec:Mnegative}
+
+As zero now has a logarithm, the operation has a value for all real operands.
+
+\begin{proposition}\label{prop:Mtotal}
+For every base, every $k\ge1$ and all real $x$ and $y$, $x\M{b}{-k}y$ has at least one outcome in $\MM$; its imaginary part may be undetermined. It is that of Theorem~\ref{thm:complexvalues} unless $0<b<1$ and $s=\Pp_k(x)+\Pp_k(y)$ is one of the numbers $I_j$
+with $1\le j\le k-1$. In this case it is
+\[
+  \begin{cases}
+    +\infty+(u/\lambda)i,\ \text{with $u$ undetermined,} & \text{if }k=j+1,\\
+    -\infty & \text{if }k=j+2,\\
+    -\infty+(\pi/\lambda)i & \text{if }k\ge j+3.
+  \end{cases}
+\]
+\end{proposition}
+
+\begin{proof}
+If all the logarithms are taken of ordinary objects, the value is that of Theorem~\ref{thm:complexvalues}. If not, that theorem says that $s=I_j$ with $1\le j\le k-1$. For $b>1$ this does not happen, because $s>I_{k-1}$. For $0<b<1$ the $j$-th logarithm is the common zero, and the next one is $+\infty+(u/\lambda)i$. This is an infinity with direction $0$, and
+its logarithm is $-\infty$. The logarithm of $-\infty$, whose direction is $\pi$, is $-\infty+(\pi/\lambda)i$. The logarithm of this last object, which has the same direction, is the same.
+\end{proof}
+
+For example, $0\M{\frac12}{-2}0=+\infty+(u/\lambda)i$, because $s=\frac12+\frac12=1=I_1$. This value did not exist on the real numbers or in $\overline{\CC}$.
+
+\paragraph{Exact neutral elements.} An element $h$ of $\MM$ is an \emph{exact neutral element} at level $n$ if $x\M{b}{n}h=x$ for every real $x$.
+
+\begin{lemma}\label{lem:Mroot}
+Let $k\ge1$ and $h\in\MM$. Then $h$ is an exact neutral element at level $-k$ if and only if $\Pp_k(h)$ is a zero.
+\end{lemma}
+
+\begin{proof}
+If $\Pp_k(h)$ is a zero, then $\Pp_k(x)+\Pp_k(h)=\Pp_k(x)$, and $k$ logarithms of hyperreal numbers return $x$. Conversely, let $x$ be real, let $x\M{b}{-k}h=x$, and let $S=\Pp_k(x)+\Pp_k(h)$, for one choice of the possible values. The logarithm of a zero or
+of an absolute infinity is an absolute infinity. As $x$ is not one, $S$ and its first $k-1$ logarithms are ordinary objects. By Proposition~\ref{prop:Minversion}\ref{it:Minv1}, and because $E$ reads only the value, $S\simeq\Pp_k(x)$. If $\Pp_k(h)$ had a coordinate $\pm\infty$, so
+would $S$. So $\Pp_k(h)$ has a value in the field $\hC$, and this value is $0$.
+\end{proof}
+
+\begin{theorem}\label{thm:Mexact}
+The exact neutral elements at the negative levels of $\MM$ are the objects whose rectangular form $a+ci$ is in Table~\ref{tab:extneutral}, with ``$c$ finite'' read as $c\in\hR$ and $[-\infty,+\infty]$ read as
+$\hR\cup\{\pm\infty\}$. At level $-3$, for $0<b<1$, the condition is $\lambda c=(2m+1)\pi$ with $m\in\hZ$. In particular there is none below level $-2$ if $b>1$, and none below level $-3$ if $0<b<1$.
+\end{theorem}
+
+\begin{proof}
+Let $N_k$ be the set of the $h$ for which $\Pp_k(h)$ is a zero. Again $h\in N_{k+1}$ if and only if $E(h)\in N_k$. The two facts used in the proof of Theorem~\ref{thm:extneutral} remain true. \emph{(i)} $E(h)$ is a zero if and only if its radius is $0$, that is, if the real part of $h$ is $-\infty$ for
+$b>1$ or $+\infty$ for $0<b<1$, since $b^a>0$ for $a\in\hR$. \emph{(ii)} If $E(h)$ has a determined real part that is $\pm\infty$, then its radius is $\infty$, $c\in\hR$, and the sign is that of $\cos(\lambda c)$. The imaginary part is
+$\infty\cdot\sin(\lambda c)$, which is $0$ or $\pm\infty$, and never another hyperreal, because the product of $\infty$ by a hyperreal that is not $0$, infinitesimal or not, is $\pm\infty$. If $c=\pm\infty$ and the radius is $\infty$, every direction is possible, and the outcomes are not all of one kind, so $h$ is in no $N_{k+1}$. With these facts the two cases of that proof apply word for word, with $\hR$ in the place of $\RR$ for the finite coordinates.
+\end{proof}
+
+So neither the infinitesimals, nor the turns, nor the zeros with direction give a neutral element at the levels where $\overline{\CC}$ had none. The obstruction is that an exponential with infinite radius cannot have a finite imaginary part other than $0$.
+
+\paragraph{Infinitesimal neutral elements.} The families of Theorem~\ref{thm:approx} now have elements at infinitesimal distance from the ideal.
+
+\begin{theorem}\label{thm:Minfinitesimal}
+Let $k\ge1$ be a standard integer, let $w\in\hC$ be infinitesimal and not $0$, with $v=0$, and let $m_2,\ldots,m_k\in\hZ$. Then $Z=\Ll_{k\,|\,0,m_2,\ldots,m_k}(w)$ is an ordinary object, and
+$x\M{b}{-k}Z\approx x$ for every real $x$, where $\approx$ compares the values.
+\end{theorem}
+
+\begin{proof}
+By Proposition~\ref{prop:Minversion}\ref{it:Minv2}, once $Z$ is known to be an ordinary object, $\Pp_k(Z)=w$, with the complete angle in ${}^{*}(-\pi,\pi]$. That of $\Pp_k(x)$ is $0$. The sum has a value infinitely close to $\Pp_k(x)>0$, and by Proposition~\ref{prop:junction} its complete angle is the principal one: if the angle of $w$ is $\pi$,
+the sum is a positive number, and $2\pi$ is not in $S$. So the operation is computed with principal logarithms, as in Theorem~\ref{thm:approx}.
+
+Fix a real $x$ and a real $\eta>0$. Theorem~\ref{thm:approx} holds for any angles of $w$ and any indices, which may depend on $w$. So there is a real $\delta>0$ such that, for all complex $w$ with $0<|w|<\delta$ and all integers $m_j$, all the logarithms in
+$\Ll_{k\,|\,m_1,\ldots,m_k}(w)$ are taken of nonzero numbers, the result is not $0$, and, with principal logarithms, $|x\M{b}{-k}Z-x|<\eta$. If not, there would be a sequence $w\to0$, with suitable indices, against that theorem; the result is not $0$ for small $w$, since $\Pp_k(0)=I_k\neq0$. By transfer, the statement holds for the given $w$ and $m_j$. As $\eta$ is arbitrary, $x\M{b}{-k}Z\approx x$.
+\end{proof}
+
+So $Z$ is an element of the set, and not a limit. For $b>1$ and $k=3$, a hyperreal $w>0$ and indices $0$, the object $Z$ has an infinite real part and an imaginary part infinitely close to $0$ but not equal to $0$; this is what separates it from $+\infty$, which is absorbing. But $x\M{b}{-k}Z$ is not equal to $x$, only infinitely close to it. If the
+first logarithm is taken with an index $m_1\neq0$, then $\Pp_k(Z)$ stores these turns, and the sum with $\Pp_k(x)$ may have additional possible angles. The principal choice still gives the stated approximation. The additional angles need not appear: for $w=-\varepsilon$, with
+$\varepsilon>0$ infinitesimal, and $m_1=-1$, the complete angle of $\Pp_k(Z)$ is $-\pi$, and $0$ is the only element of $S$.
+
+\paragraph{Opposites.} For real $x$, let $V=\Ll_k(-\Pp_k(x))$ be the number of Proposition~\ref{prop:opposite}. Now $x\M{b}{-k}V=\Ll_k(0)$ has at least one outcome. The successive logarithms of the common zero are
+\[
+  \begin{aligned}
+    &-\infty+(u/\lambda)i,\quad +\infty+(\pi/\lambda)i,\quad +\infty,\ \ldots &&\text{if }b>1,\\
+    &+\infty+(u/\lambda)i,\quad -\infty,\quad -\infty+(\pi/\lambda)i,\ \ldots &&\text{if }0<b<1,
+  \end{aligned}
+\]
+where the last one written is repeated from there on. By Theorem~\ref{thm:Mexact}, the operation between a real number and its opposite gives an exact neutral element at each level that has one, and at no other. In particular, level $-1$ behaves as the levels $n\ge0$ do: a number and its opposite give a neutral element.
+
+\subsection{A neutral element at every level: the layered numbers}\label{sec:layered}
+
+The ladder of neutral elements breaks where a logarithm cannot be undone. For $b>1$ and $h=+\infty+(\pi/\lambda)i$, we have $\log_bh=+\infty$, because the direction of $h$ is $0$, and $E(+\infty)=+\infty\neq h$. The imaginary part $\pi/\lambda$ has been lost.
+The remedy is to store it.
+
+\begin{definition}\label{def:layered}
+Fix the base $b$. The set $\MMs$ consists of the elements of $\MM$ with one further datum, the \emph{origin}, which is empty or is another element of $\MMs$. The \emph{layer} of an element is $0$ if its origin is empty, and otherwise it is $1$ plus the layer of its origin. It
+is always finite. The value and the two forms do not depend on the origin, and $=$ compares the origins too. A zero added to an object that is not a zero leaves it unchanged, origin included. All the other sums have an empty origin.
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+  \item The \emph{exponential} of an object with nonempty origin $\omega$ is $\omega$. If the origin is empty, it is the exponential of $\MM$.
+  \item The \emph{layered logarithm} $\Lls_1(w)$ is $\log_bw$, with empty origin, if $E(\log_bw)=w$. Otherwise it has the forms of $\log_bw$ and the origin $w$. If $\log_bw$ has several outcomes, this is done for each of them, and all are kept.
+\end{enumerate}
+We write $\Pp_k$ and $\Lls_k$ for the iterates of these two functions. For $k\ge1$ there are two operations on $\MMs$: $x\M{b}{-k}y=\Ll_k\bigl(\Pp_k(x)+\Pp_k(y)\bigr)$, with the logarithm of $\MM$, and
+$x\Ms{b}{-k}y=\Lls_k\bigl(\Pp_k(x)+\Pp_k(y)\bigr)$, with the layered one.
+\end{definition}
+
+For example, every outcome of $\Lls_1(0)$, where $0$ is the common zero, stores the origin $0$, because the exponential of $\mp\infty+(u/\lambda)i$ is a directed zero and not the common one.
+
+\paragraph{The sum of a real number and an axial infinity.} We have not said which angle and turns are stored in the sum of an ordinary object and an absolute infinity. Only one case is needed here. Let $A=\log_b0_0$, with empty origin, where
+$0_0$ is the directed zero with $\Theta=0$. So $A$ is $-\infty$ if $b>1$ and $+\infty$ if $0<b<1$, in whole form and with complete angle $\pi$ or $0$. For each real $t\neq0$, with $v=0$ and empty origin, so that its complete angle is $0$ if $t>0$ and $\pi$ if $t<0$, we put
+\[
+  t+A=A+t=A ,
+\]
+as an equality of objects: the sum keeps the complete angle, the whole form and the empty origin of $A$. The absorption $\infty+x=\infty$ on the axis gives only the coordinates of the sum, and does not decide the stored angle; for instance, $\langle(-\infty,0);(\infty,\pi,0)\rangle$ and
+$\langle(-\infty,0);(\infty,0,\frac12)\rangle$ have the same coordinates and the same complete angle and are different. The convention agrees with the rule of the set $S$, if that rule is extended to this sum and the result is taken in whole form. For $b>1$ the interval is $(-\pi,2\pi)$ if $t>0$ and $(0,2\pi)$ if $t<0$, and
+the only candidate is $\pi$. For $0<b<1$ it is $(-\pi,\pi)$ if $t>0$ and $(-\pi,2\pi)$ if $t<0$, and the only candidate is $0$.
+
+\begin{proposition}\label{prop:layerinv}
+For every $w\in\MMs$ and $k\ge1$, $\Pp_k(\Lls_k(w))=w$. If $w$ is an ordinary object in whole form with empty origin, then $\Lls_1(w)=\log_bw$. In particular, $\Ms{b}{-k}$ and $\M{b}{-k}$ have the same value for real operands for which the real operation exists.
+\end{proposition}
+
+\begin{proof}
+For $k=1$ the first claim is the definition, in each of the two cases, and it is applied $k$ times. The second claim is Proposition~\ref{prop:Minversion}\ref{it:Minv1}. The logarithms of the real operation are taken of positive numbers with $\Theta=0$.
+\end{proof}
+
+\begin{definition}\label{def:Istar}
+Let $I^{*}_0=0_0$, the directed zero with $\Theta=0$, with empty origin. For $k\ge1$, the \emph{layered neutral elements} are $I^{*}_{-k}=\Lls_k(I^{*}_0)$.
+\end{definition}
+
+This continues the formula $I(b,n)=\Ll_{b,-n}(0)$ of the levels $n\ge0$ to the negative levels, with the directed zero $0_0$ in the place of $0$. The element $I^{*}_0$ only starts the sequence, and we do not call it a neutral element. The neutral element of addition on the reals is the common zero:
+$0+0_0=0_0$, which is not equal to $0$, although $x+0_0=x$ for every real $x\neq0$. If the sequence started from the common zero, it would be another one.
+
+\begin{theorem}\label{thm:layered}
+Let $k\ge1$.
+\begin{enumerate}[label=\textup{(\alph*)},nosep]
+  \item\label{it:lay1} If $o$ is any zero, then $x\M{b}{-k}\Lls_k(o)=x$ and $x\Ms{b}{-k}\Lls_k(o)=x$ for every real $x$. In particular, $I^{*}_{-k}$ is an exact neutral element for the reals at level $-k$.
+  \item\label{it:lay2} $E(I^{*}_{-k})=I^{*}_{-k+1}$, and $I^{*}_{-k}\Ms{b}{-k}I^{*}_{-k}=I^{*}_{-k}$.
+  \item\label{it:lay3} The values of $I^{*}_{-1},I^{*}_{-2},I^{*}_{-3},\ldots$ are
+    \[
+      \begin{aligned}
+        &-\infty,\ \ +\infty+\tfrac{\pi}{\lambda}i,\ \ +\infty,\ \ +\infty,\ \ldots &&\text{if }b>1,\\
+        &+\infty,\ \ -\infty,\ \ -\infty+\tfrac{\pi}{\lambda}i,\ \ -\infty+\tfrac{\pi}{\lambda}i,\ \ldots &&\text{if }0<b<1.
+      \end{aligned}
+    \]
+    The layer of $I^{*}_{-k}$ is $\max(0,k-2)$ if $b>1$ and $\max(0,k-3)$ if $0<b<1$. The elements $I^{*}_{-k}$ are all different.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\ref{it:lay1} By Proposition~\ref{prop:layerinv}, $\Pp_k(\Lls_k(o))=o$. So the sum is $\Pp_k(x)+o=\Pp_k(x)$, and the $k$ logarithms return $x$, with $\Ll_k$ and with $\Lls_k$. \ref{it:lay2} The first claim is $E(\Lls_1(w))=w$ for $w=I^{*}_{-k+1}$. For the second,
+the sum is $0_0+0_0=0_0$, and $\Lls_k$ takes it to $I^{*}_{-k}$.
+
+\ref{it:lay3} Let $b>1$. Then $\log_b0_0=-\infty$ and $E(-\infty)=0_0$, so the origin is empty. Next, $-\infty$ has direction $\pi$, $\log_b(-\infty)=+\infty+(\pi/\lambda)i=h$, and $E(h)$ has infinite radius and complete angle $\pi$, that is, $E(h)=-\infty$. The origin is
+again empty. The direction of $h$ is $0$, so $\log_bh=+\infty$ and $E(+\infty)=+\infty\neq h$. So $I^{*}_{-3}$ has the origin $h$ and layer $1$. From there on, $I^{*}_{-k}$ has the value $+\infty$ and a nonempty origin, while $E(\log_bI^{*}_{-k})=E(+\infty)$ has an empty one. So the next logarithm
+has the origin $I^{*}_{-k}$, and the layer grows by $1$. Let $0<b<1$. Then $\log_b0_0=+\infty$, $\log_b(+\infty)=-\infty$ and $\log_b(-\infty)=-\infty+(\pi/\lambda)i=h$. The exponentials are $E(+\infty)=0_0$, $E(-\infty)=+\infty$ and $E(h)=-\infty$, so
+the three origins are empty. The logarithm of $h$, of direction $\pi$, has again the value of $h$, and $E(\log_bh)=-\infty\neq h$. From there on the origins are nonempty, as before. The elements of layer $0$ have different values, and the others have different layers.
+\end{proof}
+
+So the answer is a set with one more datum. For $b>1$ the element $I^{*}_{-3}$ has the value $+\infty$, and yet it is neutral, while the element $+\infty$ with empty origin is absorbing. The origin keeps the information that separates them.
+
+\begin{theorem}\label{thm:Mstarassoc}
+Let $k\ge1$ and $x,y,z\in\MMs$, and put $X=\Pp_k(x)$, $Y=\Pp_k(y)$, $Z=\Pp_k(z)$. If $(X+Y)+Z=X+(Y+Z)$, then
+\[
+  \bigl(x\Ms{b}{-k}y\bigr)\Ms{b}{-k}z=x\Ms{b}{-k}\bigl(y\Ms{b}{-k}z\bigr) .
+\]
+Moreover, if $x$ is real and $V=\Ll_k(-\Pp_k(x))$, then every outcome of $x\Ms{b}{-k}V=\Lls_k(0)$ is an exact neutral element for the reals at level $-k$, for every $k$.
+\end{theorem}
+
+\begin{proof}
+By Proposition~\ref{prop:layerinv}, $\Pp_k(x\Ms{b}{-k}y)=X+Y$. So the left-hand side is $\Lls_k\bigl((X+Y)+Z\bigr)$, and the right-hand side is $\Lls_k\bigl(X+(Y+Z)\bigr)$. For the second claim, $\Pp_k(V)$ has the value $-\Pp_k(x)$ by Proposition~\ref{prop:opposite}, the sum is the common
+zero, and Theorem~\ref{thm:layered}\ref{it:lay1} applies.
+\end{proof}
+
+The hypothesis is needed. Let $X=1$, $Y=-1$ and let $Z$ be $1$ with one turn. Then $(X+Y)+Z=0+Z=Z$, but $X+(Y+Z)=X+0=X\neq Z$. In the second claim, the outcomes of $\Lls_k(0)$ are neutral, but they are not the element $I^{*}_{-k}=\Lls_k(0_0)$ chosen in
+Definition~\ref{def:Istar}.
+
+At the levels $n\ge0$ the neutral element of each level is the absorbing element of the extended operation of the next one (Theorem~\ref{thm:absorbing}). The layered neutral
+elements continue this rule downwards.
+
+\begin{corollary}\label{cor:layerabs}
+Let $k\ge1$. Then $x\Ms{b}{-k}I^{*}_{-k-1}=I^{*}_{-k-1}$ for every real $x$. So the neutral element $I^{*}_{-k-1}$ of level $-k-1$ is absorbing for the
+reals at level $-k$.
+\end{corollary}
+
+\begin{proof}
+Put $A=I^{*}_{-1}$, which is the object $A$ of the convention above. By Theorem~\ref{thm:layered}\ref{it:lay2}, $\Pp_k(I^{*}_{-k-1})=A$. Since $\Pp_k(x)$ is a positive real number, with $\Theta=0$ and $v=0$, the convention gives $\Pp_k(x)+A=A$.
+Applying $\Lls_k$ gives $\Lls_k(A)=I^{*}_{-k-1}$.
+\end{proof}
+
+For positive $t$ the convention is also necessary: by Proposition~\ref{prop:layerinv}, applying $\Pp_k$ to both sides, $x\Ms{b}{-k}I^{*}_{-k-1}=I^{*}_{-k-1}$ if and only if $\Pp_k(x)+A=A$, and for $k=1$ the numbers $\Pp_1(x)$ are all the positive reals; the equality $A+t=A$ is the same condition for the operands in the other order. The corollary joins the levels
+$-k-1$ and $-k$ with $k\ge1$, and Theorem~\ref{thm:absorbing} joins the levels $n$ and $n+1$ with $n\ge0$. The convention itself gives the step from level $-1$ to level $0$: with $A=I^{*}_{-1}$,
+\[
+  x+I^{*}_{-1}=I^{*}_{-1}+x=I^{*}_{-1}\qquad\text{for every real }x .
+\]
+For $x\neq0$ this is the convention, and for $x=0$ it holds because the common zero is neutral. So $I^{*}_{-1}$ is absorbing for the reals at level $0$, as Remark~\ref{rem:levelzero} asked. At every integer level the neutral element of the level below is then absorbing for
+the reals of the domain of Section~\ref{sec:absorbing}: it is $I_{n-1}$ at the levels $n\ge1$, for the extended operation, and $I^{*}_{n-1}$ at the levels $n\le0$. At level $1$ the absorbing element is the common zero, and not $I^{*}_0=0_0$.
+
+With the logarithm of $\MM$ the proof of Theorem~\ref{thm:Mstarassoc} is not available, because $\Pp_k(\Ll_k(w))$ can be different from $w$. Table~\ref{tab:threeneutrals} sums up the three kinds of neutral elements.
+
+\begin{table}[ht]
+\centering
+\caption{Neutral elements for the reals at the negative levels.}\label{tab:threeneutrals}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Kind & Set & Levels & Relation\\
+\midrule
+exact & $\MM$ & $-1,-2$, and $-3$ if $0<b<1$ & $x\M{b}{-k}h=x$\\
+infinitesimal & $\MM$ & all & $x\M{b}{-k}Z\approx x$\\
+layered & $\MMs$ & all & $x\M{b}{-k}I^{*}_{-k}=x$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{The price.} The layered set has two costs. First, the exponential no longer depends only on the value: $I^{*}_{-3}$ and $I^{*}_{-4}$ have the same value, for every base, and different exponentials, $I^{*}_{-2}$ and $I^{*}_{-3}$ (Theorem~\ref{thm:layered}). At level $-3$ the first is neutral for the reals, and the second is absorbing (Corollary~\ref{cor:layerabs}). So the conclusion of
+Proposition~\ref{prop:Mlevels} for the negative levels does not extend to objects with nonempty origin. Second, the layered logarithm
+undoes the exponential on one side only. We have $E(\Lls_1(w))=w$ for every $w$, but $\Lls_1(E(z))$ can be different from $z$: if $z$ is $1$ with one turn, then $E(z)=b$ and
+$\Lls_1(b)=1$, without the turn.
+
+\begin{remark}[Provenance]
+The ingredients are known. The hyperreal numbers are Robinson's~\cite{Robinson1966}. The ordinary objects with real data in whole form are the points of the Riemann surface of the logarithm; a calculus on that surface, with the product that adds the angles, is in Bashirov and
+Norozpour~\cite{BashirovNorozpour2016}, and Theorem~\ref{thm:Mfield} transports the field structure of $\CC$ to it by the logarithm. Another extension of $\CC$, made for the identities of complex powers and logarithms, is proposed by Tischhauser~\cite{Tischhauser2021}. Signed zeros are used in floating-point
+arithmetic, and a zero with a direction recalls the real oriented blow-up of the origin, which puts the circle of the directions in the place of $0$; see Popescu-Pampu~\cite{PopescuPampu2025} for an introduction. The analogy is only about the direction: a point of a circle does not count the turns, which $0_\Theta$ does, and it defines no topology on $\MM$. Infinities with a direction are in the transcomplex numbers~\cite{ReisAnderson2017}. What we did not find in the literature we consulted is the combination of these data in one set for the study of the operator, the
+layered logarithm, and Theorems~\ref{thm:Mexact}, \ref{thm:layered} and~\ref{thm:Mstarassoc}.
+\end{remark}
+
+\paragraph{Formalization.} The Lean file contains two models of $\MM$ and $\MMs$. In the first the data are real, that is, $\RR$ is in the place of $\hR$. In the second they are hyperreal: $\hR$ is the ultrapower of $\RR$ over the positive integers, and the set $\MM$, the three pieces and
+the operation are the extensions, term by term, of those of the first model. In both, an undetermined result is the set of its outcomes. The sum of an ordinary object and an absolute infinity is taken in whole form, with the angles allowed by the rule of the set $S$, which gives
+the convention used in Corollary~\ref{cor:layerabs}. The file states it for positive $t$ only: the case $t<0$, and with it the step from level $-1$ to level $0$, is not yet a theorem there.
+
+With real data, all the theorems, propositions, lemmas and corollaries of this section have been checked, except Theorem~\ref{thm:Minfinitesimal}, which needs infinitesimals, and so has the paragraph on opposites. With hyperreal data the following have been checked: the first claim of
+Proposition~\ref{prop:ordinary}; Proposition~\ref{prop:Minversion}; the isomorphism with $\hC$ in Theorem~\ref{thm:Mfield}; Theorem~\ref{thm:Mexact}; Theorem~\ref{thm:Minfinitesimal}, with the fact that the value $x\M{b}{-k}Z$ is unique and different from $x$;
+Proposition~\ref{prop:layerinv}; Theorems~\ref{thm:layered} and~\ref{thm:Mstarassoc}; and Corollary~\ref{cor:layerabs}.
+
+In two points the models are narrower than the definitions above. An absolute infinity with only one infinite coordinate has exactly the direction of the half-axis, also when the other coordinate is an infinite hyperreal; the results named depend on the rectangular form of such an element, and
+not on this direction. And the sum of two absolute infinities is defined only if no axis has $\infty-\infty$, a case that is not used here. In the proof of Theorem~\ref{thm:nocontinuous} the file uses the closed path on which $r_2e^{i\Theta_2}=-1-\frac12e^{it}$, so that $s=-\frac12e^{it}$
+exactly, with no error term.

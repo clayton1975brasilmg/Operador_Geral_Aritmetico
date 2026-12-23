@@ -1,0 +1,9 @@
+.lake/
+*.aux
+*.log
+!lean/registro/build.log
+*.blg
+*.fdb_latexmk
+*.fls
+*.out
+*.toc

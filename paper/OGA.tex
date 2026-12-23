@@ -1,5 +1,5 @@
 % OGA.tex -- build with: latexmk -pdf OGA.tex   (pdfLaTeX + BibTeX)
-% For arXiv upload OGA.tex and OGA.bbl (not the PDF).
+% For arXiv upload OGA.tex, sec05.tex, sec06.tex, sec07.tex, sec08.tex, sec09.tex, sec10.tex, sec11.tex, OGA.bbl and domains.pdf (not the PDF of the article).
 \documentclass[11pt,a4paper]{article}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
@@ -8,8 +8,10 @@
 \usepackage[margin=2.5cm]{geometry}
 \usepackage{enumitem}
 \usepackage{booktabs}
+\usepackage{graphicx}
 \usepackage{cite}
 \usepackage[hidelinks]{hyperref}
+\setlength{\belowcaptionskip}{6pt}
 
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{proposition}[theorem]{Proposition}
@@ -26,13 +28,26 @@
 \newcommand{\ZZ}{\mathbb{Z}}
 \newcommand{\CC}{\mathbb{C}}
 \newcommand{\M}[2]{\mathbin{\mathrm{M}(#1,#2)}}
+\newcommand{\hR}{{}^{*}\mathbb{R}}
+\newcommand{\hZ}{{}^{*}\mathbb{Z}}
+\newcommand{\hC}{{}^{*}\mathbb{C}}
+\newcommand{\MM}{\mathbb{M}}
+\newcommand{\MMs}{\mathbb{M}^{*}}
+\newcommand{\Ms}[2]{\mathbin{\mathrm{M}^{*}(#1,#2)}}
+\newcommand{\Lls}{\mathrm{L}^{*}}
 \newcommand{\BigM}[2]{\mathop{\vcenter{\hbox{\Huge\rule[-0.25ex]{0pt}{2.05ex}$\mathrm{M}$}}}\limits_{#1}^{#2}}
+\newcommand{\W}[2]{\mathbin{\mathrm{W}(#1,#2)}}
+\newcommand{\V}[3]{\mathrm{V}(#1,#2;#3)}
 \newcommand{\Dom}{\operatorname{Dom}}
+\newcommand{\Pp}{\mathrm{P}}
+\newcommand{\Ll}{\mathrm{L}}
+\newcommand{\BigP}[2]{\mathop{\vcenter{\hbox{\Huge\rule[-0.25ex]{0pt}{2.05ex}$\mathrm{P}$}}}\limits_{#1}^{#2}}
+\newcommand{\BigL}[2]{\mathop{\vcenter{\hbox{\Huge\rule[-0.25ex]{0pt}{2.05ex}$\mathrm{L}$}}}\limits_{#1}^{#2}}
 
 \title{The General Arithmetic Operator $\mathrm{M}(b,n)$:\\
-commutative operations at every integer level\\ and for every real base}
+commutative operations at every integer level\\ and for every positive real base}
 \author{Clayton Ramos Pereira}
-\date{Working draft, December 22, 2026}
+\date{Working draft, December 23, 2026}
 
 \hypersetup{pdftitle={The General Arithmetic Operator M(b,n)},
   pdfauthor={Clayton Ramos Pereira}}
@@ -49,8 +64,8 @@ $b^{\log_b x\,\log_b y}$, and level $-1$ is $\log_b(b^x+b^y)$, which expresses
 the logarithm of a sum through the logarithms of its terms. For $b=e$, and
 recently for $b>1$, this family is known. We treat all bases, including
 $0<b<1$, in one notation, and prove the following.
-(1) The value in one base determines the value in another base only at the
-levels $0$, $1$ and $2$.
+(1) On open sets of pairs of operands, the value in one base determines the value in
+another base only at the levels $0$, $1$ and, for bases on the same side of $1$, $2$.
 (2) If four consecutive levels exist and give the same value on a pair of real
 numbers, then both numbers are $2$ and $b=\sqrt2$.
 (3) For $b>1$ we determine the limit of the operation as $n\to-\infty$: it is
@@ -62,7 +77,10 @@ negative level if and only if $b\le 1/16$.
 exist down to level $-2$ if $b>1$ and down to level $-3$ if $0<b<1$, and at no
 lower level.
 The last result motivates the Marta complex numbers, which keep the rectangular
-and the polar form of a number together.
+and the polar form of a number together, over the hyperreal numbers. There the
+exact neutral elements stop at the same levels, but neutral elements up to an
+infinitesimal exist at every negative level, and exact ones exist at every
+negative level when the logarithm also stores the object from which it was taken.
 \end{abstract}
 
 \noindent\textbf{MSC 2020:} 39B12 (primary); 26A18, 33B10 (secondary).
@@ -180,10 +198,21 @@ the base.
 \paragraph{Iterated exponentials.}
 The operations of high and low level are built from iterates of $t\mapsto b^t$.
 Their behaviour, with the critical bases $e^{-e}$ and $e^{1/e}$, is classical;
-Knoebel~\cite{Knoebel1981} gives a survey. Iterates of non-integer order, which
+Knoebel~\cite{Knoebel1981} gives a survey. Towers of logarithms with an arbitrary
+starting value were studied by Toledo~\cite{Toledo2022}, whose results we meet in
+Section~\ref{sec:allorders}. Iterates of non-integer order, which
 Bennett had in mind, lead to functional equations such as
 $\varphi(\varphi(x))=e^x$, which Kneser~\cite{Kneser1950} solved with a real
 analytic function. We do not treat non-integer levels here.
+
+\paragraph{Arithmetics carried by a bijection.}
+Any bijection $f$ onto a set of real numbers carries the usual arithmetic to another set,
+with $x\oplus y=f^{-1}(f(x)+f(y))$ and $x\odot y=f^{-1}(f(x)f(y))$. Czachor~\cite{Czachor2016} uses
+such arithmetics in physics, under the name of non-Diophantine arithmetics. By the general
+formula of Section~\ref{sec:general}, two neighbouring levels $n$ and $n+1$ are the operations
+$\oplus$ and $\odot$ of the iterated logarithm $f=\Ll_{b,n}$, for $n\ge0$ and on the domains given there. In that work
+there is one bijection and one pair of operations; here the bijection is iterated, and the
+subject is the whole ladder.
 
 \paragraph{What is not claimed.}
 We claim no originality for the family $\M{b}{n}$ or for its basic properties.
@@ -210,9 +239,10 @@ treated uniformly.
 
 \subsection{Main results}\label{sec:main-results}
 
-The following results were not found in the literature we consulted. At most
-levels, $\M{b}{n}$ is not defined for all real operands, so we call a real pair $(x,y)$ \emph{admissible} for $(b,n)$ if $x\M{b}{n}y$
-exists as a real number.
+The following results were not found in the literature we consulted. At the
+levels $n\ge1$, and for $0<b<1$ also at the levels $n\le-2$, $\M{b}{n}$ is not
+defined for all real operands. So we call a real pair
+$(x,y)$ \emph{admissible} for $(b,n)$ if $x\M{b}{n}y$ exists as a real number.
 
 The first result concerns the change of base. A \emph{conversion} from $b$ to $k$
 at level $n$, on a set of pairs admissible for both bases, is a function $C$ with
@@ -272,6 +302,10 @@ Let $0<b<1$, and let $p$ be the real number with $b^p=p$.
 \end{enumerate}
 \end{maintheorem}
 
+More precisely, for each $k\ge3$ the bases with admissible pairs at level $-k$ form
+an interval $(0,\gamma_k)$, and $\gamma_k$ decreases to $1/16$
+(Theorem~\ref{thm:intervals}).
+
 The fifth result concerns neutral elements. On the real numbers, the operation
 $\M{b}{n}$ has a neutral element for every $n\ge0$ and for no $n<0$. We pass to
 the set $\overline{\CC}$ of the points $a+ci$ with $a,c\in[-\infty,+\infty]$, and
@@ -290,7 +324,12 @@ $-2$; it appears, without a proof of neutrality, in~\cite{Heiber2026b}. What is
 lost below these levels is always an angle: of a zero, of an infinity, or of a
 number of turns that the rectangular form $(a,c)$ does not record. This leads to
 the \emph{Marta complex numbers} of Section~\ref{sec:martacomplex}, which keep
-the rectangular and the polar form together.
+the rectangular and the polar form together. In that set the exact neutral elements
+stop at the same levels (Theorem~\ref{thm:Mexact}), but at every negative level there is an
+element that is neutral up to an infinitesimal (Theorem~\ref{thm:Minfinitesimal}). An exact
+neutral element at every level is obtained when the logarithm also stores the object from which
+it was taken (Theorem~\ref{thm:layered}). For $k\ge1$, the layered neutral element of level $-k-1$ is
+absorbing for the reals at level $-k$, as happens between neighbouring levels $n\ge0$ (Corollary~\ref{cor:layerabs}).
 
 \subsection{Three guiding principles}
 
@@ -317,11 +356,13 @@ level $-1$ and the lower levels for $b>1$, and Section~\ref{sec:fractional} the
 negative levels for $0<b<1$. In Sections~\ref{sec:operator}
 to~\ref{sec:fractional} all operands are real. Section~\ref{sec:extended} passes
 to the extended complex numbers and Section~\ref{sec:martacomplex} to the Marta
-complex numbers. Section~\ref{sec:conclusion} lists open problems.
+complex numbers. Section~\ref{sec:conclusion} sums up the results, lists open
+problems and returns briefly to complex bases.
 
 We write $\ln$ for the natural logarithm and $\log_b x=\ln x/\ln b$. Powers $b^x$
 with real $x$ are the usual real powers, and nested powers are read from the top:
 $b^{b^x}=b^{(b^x)}$.
+
 \section{The operator \texorpdfstring{$\mathrm{M}(b,n)$}{M(b,n)}}\label{sec:operator}
 
 \subsection{Parameters and operands}
@@ -437,10 +478,16 @@ $x\M{b}{n-1}y$. This is \ref{it:rec}.
 
 The proof is constructive but does not describe the domains. This is done in
 Section~\ref{sec:general}, with the iterated logarithm and the iterated
-exponential of Section~\ref{sec:iterated}. A version of
-Theorem~\ref{thm:exists-unique} for an arbitrary pair of mutually inverse
-functions in the place of $b^x$ and $\log_b x$ has been checked in the proof
-assistant Lean~4; the file accompanies this paper.
+exponential of Section~\ref{sec:iterated}.
+
+Theorem~\ref{thm:exists-unique} has been checked in the proof assistant Lean~4; the file
+accompanies this paper. It is proved there for an arbitrary pair of mutually inverse
+functions in the place of $b^x$ and $\log_b x$, and, with the library Mathlib, $b^x$ and
+$\log_b x$ are shown to be such a pair for every base $b$. The file also contains the other
+theorems and propositions of Sections~\ref{sec:intro} and~\ref{sec:operator},
+Theorems~\ref{thm:A} to~\ref{thm:E} among them, and the numbered results of the later
+sections. Each section says what has been checked, and Section~\ref{sec:formalization}
+gives the exceptions.
 
 \subsection{The first levels}
 
@@ -553,40 +600,1020 @@ For this reason we call level $2$ the \emph{symmetric power}. The ordinary power
 is the symmetric power with the second operand replaced by $b^y$, and this
 replacement, made on one side only, is what breaks the symmetry. For example,
 $3^2=3\M{2}{2}2^2=3\M{2}{2}4$.
-% PLACEHOLDERS. Each section will be written in its own file and replace the
-% corresponding entry here. Remove this file before submission.
-\newcommand{\pending}[1]{\noindent\emph{[To be written. #1]}\par}
+
+\subsection{Negative and complex bases}\label{sec:complexbase}
+
+Can the base be a complex number? The recurrence does not forbid it. In this
+subsection only, choose a complex number $\lambda\neq0$ and put
+\[
+  b=e^{\lambda},\qquad b^z=e^{\lambda z},\qquad
+  \log_b w=\frac{\operatorname{Log}w}{\lambda}\quad(w\neq0),
+\]
+where $\operatorname{Log}$ is the principal logarithm. For $b>0$ and
+$\lambda=\ln b$ these are the functions used so far. The number $\lambda$ says more
+than $b$, because $\lambda$ and $\lambda+2\pi i$ give the same $b$ and different
+powers. Negative bases are of this kind: for $b=-\sqrt2$ one can take
+$\lambda=\tfrac12\ln2+\pi i$. Level $1$ is still multiplication, since
+$b^{\log_b x+\log_b y}=xy$ for all nonzero complex $x$ and $y$. At level $-1$, with
+$b=i$ and $\lambda=\pi i/2$,
+\[
+  2\M{i}{-1}2=\log_i\bigl(i^2+i^2\bigr)=\log_i(-2)=2-\frac{2\ln2}{\pi}\,i .
+\]
+
+Two tools of this paper are lost, however. The complex numbers have no order
+compatible with their arithmetic, so the domains are no longer intervals with neutral
+elements as endpoints. Moreover, $\log_b(b^z)$ is equal to $z$ only up to an integer
+multiple of $2\pi i/\lambda$, and the operation depends on the branch chosen for each
+logarithm. With $\lambda=\tfrac12\ln2+\pi i$, for instance, $b^2+b^2=4=b^4$, so $4$ is
+one of the logarithms of $b^2+b^2$ to base $b=-\sqrt2$; but the principal logarithm
+gives $2\M{b}{-1}2=0.0481\ldots-0.4360\ldots\,i$. For these reasons the base is real
+and positive in the rest of the paper. Complex bases are left for further work
+(Section~\ref{sec:conclusion}).
 
 \section{Iterated logarithm and iterated exponential}\label{sec:iterated}
-\pending{Definitions, inversion, monotonicity, integer indices and composition,
-the domains $D(b,n)$ for $b>1$ and for $0<b<1$, critical bases.}
+
+The operator $\M{b}{n}$ is built from repeated logarithms and repeated
+exponentials. This section studies the two functions by themselves: where they
+are defined, how they are composed, and what happens when the number of
+applications grows. The iteration of $t\mapsto b^t$ is classical, and the
+critical bases $e^{-e}$ and $e^{1/e}$, the limits of towers of powers and the
+cycle of order two that appear below can be found, with references, in
+Knoebel~\cite{Knoebel1981}. We give complete proofs, because the later sections
+use the exact form of the domains for every base.
+
+\subsection{Definitions}
+
+\begin{definition}\label{def:LP}
+Let $b$ be a base and $n\ge0$ an integer. The \emph{iterated exponential}
+$\Pp_{b,n}$ is the function on $\RR$ given by
+\[
+  \Pp_{b,0}(x)=x,\qquad \Pp_{b,n+1}(x)=b^{\,\Pp_{b,n}(x)} .
+\]
+The \emph{iterated logarithm} $\Ll_{b,n}$ is given by
+\[
+  \Ll_{b,0}(x)=x,\qquad \Ll_{b,n+1}(x)=\log_b\bigl(\Ll_{b,n}(x)\bigr)
+  \quad\text{when $\Ll_{b,n}(x)$ exists and is positive.}
+\]
+\end{definition}
+
+The number $n$ is the \emph{order}: it counts the applications. In display we
+also write
+\[
+  \Pp_{b,n}(x)=\BigP{b}{n}x ,\qquad \Ll_{b,n}(x)=\BigL{b}{n}x ,
+\]
+with the base below and the order above. The symbols recall $\sum$ and $\prod$,
+but no index runs over a set of values. In Portuguese the two functions are called
+\emph{Potenci\'orio} and \emph{Logaritm\'orio}.
+
+Two warnings are in order. First, $\Ll_{b,2}(x)$ is $\log_b(\log_b x)$ and not
+$(\log_b x)^2$: for $b=2$ and $x=16$ the first is $2$ and the second is $16$.
+Second, in computer science the name \emph{iterated logarithm} is also used for
+the function $\log^*$, which counts applications instead of performing them. The
+relation between the two is given in Section~\ref{sec:order}.
+
+\begin{example}\label{ex:orders}
+Let $b=2$. For $x=0$ the values $\Pp_{2,0}(x),\ldots,\Pp_{2,5}(x)$ are
+$0,1,2,4,16,65536$. For $x=65536$ the values $\Ll_{2,0}(x),\ldots,\Ll_{2,5}(x)$
+are $65536,16,4,2,1,0$, and $\Ll_{2,6}(x)$ does not exist, because $0$ has no
+logarithm.
+\end{example}
+
+We shall often use the images of $0$, and give them a name:
+\begin{equation}\label{eq:I}
+  I(b,n)=\Pp_{b,n}(0),\qquad n\ge0 .
+\end{equation}
+Thus $I(b,0)=0$, $I(b,1)=1$, $I(b,2)=b$ and $I(b,3)=b^b$. By
+Table~\ref{tab:levels} these are the neutral elements of the levels $0$ to $3$;
+Section~\ref{sec:elements} proves that $I(b,n)$ is the neutral element of
+$\M{b}{n}$ for every $n\ge0$. For $n\ge1$, $I(b,n)=\Pp_{b,n-1}(1)$ is the tower
+$b^{b^{\cdot^{\cdot^{b}}}}$ with $n-1$ letters $b$, that is, a value of
+\emph{tetration}. The iterated exponential is more general, since it accepts any
+real operand.
+
+\medskip
+\noindent\textbf{Notation for this section.} The base $b$ is fixed. We write
+\[
+  E(x)=b^x,\quad \lambda=\ln b,\quad \Pp_n=\Pp_{b,n},\quad \Ll_n=\Ll_{b,n},\quad
+  I_n=I(b,n),
+\]
+and $E^2=E\circ E$. The function $E$ maps $\RR$ bijectively onto $(0,\infty)$; it
+is increasing if $b>1$ and decreasing if $0<b<1$. Counting applications gives
+$\Pp_m\circ\Pp_n=\Pp_{m+n}$ for $m,n\ge0$.
+
+\subsection{Inversion and natural domains}
+
+The iterated exponential is defined on the whole line. The iterated logarithm is
+not, and its domain shrinks with each application. For $n\ge0$ put
+\[
+  D(b,n)=\Pp_{b,n}(\RR),\qquad\text{abbreviated } D_n .
+\]
+
+\begin{theorem}[inversion]\label{thm:inversion}
+The largest set of real numbers on which $\Ll_n$ is defined is $D_n$. The
+functions $\Ll_n\colon D_n\to\RR$ and $\Pp_n\colon\RR\to D_n$ are mutually
+inverse bijections. Hence $\Ll_n(\Pp_n(x))=x$ for every real $x$, while
+$\Pp_n(\Ll_n(x))=x$ holds exactly for $x\in D_n$.
+\end{theorem}
+
+\begin{proof}
+We use induction on $n$. For $n=0$ both functions are the identity of $\RR$.
+Suppose that the statement holds for $n$. The value $\Ll_{n+1}(x)$ exists if and
+only if $x\in D_n$ and $t=\Ll_n(x)$ is positive, that is, $t=E(s)$ for some real
+$s$. Since $x=\Pp_n(t)$, this means $x=\Pp_n(E(s))=\Pp_{n+1}(s)$ for some $s$, or
+$x\in D_{n+1}$. In that case $\Ll_{n+1}(x)=\log_b t=s$. So $\Ll_{n+1}$ undoes
+$\Pp_{n+1}$ and takes every real value.
+\end{proof}
+
+\begin{proposition}[nesting]\label{prop:nesting}
+For every $n\ge0$ we have $D_{n+1}=E(D_n)=\Pp_n\bigl((0,\infty)\bigr)$. The set
+$D_{n+1}$ is strictly contained in $D_n$, and
+\[
+  D_n\setminus D_{n+1}=\Pp_n\bigl((-\infty,0]\bigr).
+\]
+\end{proposition}
+
+\begin{proof}
+$D_{n+1}=\Pp_{n+1}(\RR)$ is $E(\Pp_n(\RR))$ and also
+$\Pp_n(E(\RR))=\Pp_n((0,\infty))$. Since $\Pp_n$ is injective, the rest of $D_n$ is
+the image of $(-\infty,0]$, which is not empty.
+\end{proof}
+
+In words, a number admits $n$ logarithms and not one more exactly when the $n$-th
+logarithm is zero or negative.
+
+\subsection{The domains \texorpdfstring{$D(b,n)$}{D(b,n)}}\label{sec:domains}
+
+All the domains are open intervals, and their finite endpoints are the numbers
+$I_n$ of \eqref{eq:I}.
+
+\begin{theorem}\label{thm:domains}
+We have $D_0=\RR$ and $D_1=(0,\infty)$ for every base. Moreover:
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item\label{it:dom-big} if $b>1$, then $D_n=(I_{n-1},\infty)$ for every $n\ge1$;
+  \item\label{it:dom-small} if $0<b<1$ and $n\ge2$, then $D_n$ is the open interval
+    with endpoints $I_{n-2}$ and $I_{n-1}$: it is $(I_{n-2},I_{n-1})$ if $n$ is even
+    and $(I_{n-1},I_{n-2})$ if $n$ is odd.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+We use $D_{n+1}=E(D_n)$ and $E(I_n)=I_{n+1}$. First, $D_1=E(\RR)=(0,\infty)$.
+
+\ref{it:dom-big} For $n=1$ this is $D_1$, because $I_0=0$. If
+$D_n=(I_{n-1},\infty)$, then, $E$ being continuous, increasing and unbounded,
+$D_{n+1}=E(D_n)=(I_n,\infty)$.
+
+\ref{it:dom-small} Now $E$ is decreasing, and
+$D_2=E((0,\infty))=(0,1)=(I_0,I_1)$. If $D_n$ is the open interval with endpoints
+$I_{n-2}$ and $I_{n-1}$, its image is the open interval with endpoints $I_{n-1}$
+and $I_n$. Since $E$ reverses the order, the endpoint that was on the left goes to
+the right, and the parity alternates.
+\end{proof}
+
+The sets $D_2$ and $D_3$ agree with those of Proposition~\ref{prop:first-levels}.
+For $b=2$ the domains $D_1,\ldots,D_6$ are the half-lines to the right of
+$0,1,2,4,16$ and $65536$. For $b=0.4$,
+\[
+  D_2=(0,1),\quad D_3=(0.4,1),\quad D_4=(0.4,\,0.6931\ldots),\quad
+  D_5=(0.5298\ldots,\,0.6931\ldots).
+\]
+Figure~\ref{fig:domains} shows three bases.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{domains.pdf}
+\caption{The domains $D(b,n)$, $1\le n\le 14$, for three bases. For $b=1.3$ the
+domains are half-lines (arrows) that shrink to $[\alpha_b,\infty)$. For $b=0.4$
+they shrink to one point. For $b=0.03$ they shrink to the interval
+$[\alpha,\beta]$. The domain $D(b,1)$ is always a half-line. The dashed lines mark
+the endpoints of the intersection $D(b,\infty)$ of
+Theorem~\ref{thm:Dinf}.}\label{fig:domains}
+\end{figure}
+
+\begin{corollary}[order of the numbers $I_n$]\label{cor:order}
+If $b>1$, the sequence $I_0,I_1,I_2,\ldots$ is strictly increasing. If $0<b<1$,
+the terms of even index increase strictly, those of odd index decrease strictly,
+and every term of even index is smaller than every term of odd index.
+\end{corollary}
+
+\begin{proof}
+If $b>1$, the only finite endpoint of $D_{n+1}$ is $I_n$, and the domains shrink
+strictly. Let $0<b<1$ and $n\ge2$. The intervals $D_n$ and $D_{n+1}$ share the
+endpoint $I_{n-1}$. Since $D_{n+1}$ is strictly contained in $D_n$, its other
+endpoint $I_n$ lies strictly between $I_{n-2}$ and $I_{n-1}$. By
+Theorem~\ref{thm:domains}, the left endpoints are the terms of even index and the
+right endpoints those of odd index. As the intervals are nested, the former
+increase, the latter decrease, and every left endpoint lies below every right one.
+\end{proof}
+
+\begin{remark}
+For $b>1$ the domains, with neutral elements as endpoints, appear in
+Heiber~\cite{Heiber2026b}. We did not find the list of the domains for $0<b<1$ in
+the literature consulted.
+\end{remark}
+
+\subsection{Monotonicity, limits and shape}
+
+\begin{proposition}[derivatives]\label{prop:derivatives}
+For $n\ge1$ the functions $\Pp_n$ and $\Ll_n$ are differentiable on their domains,
+and
+\[
+  \Pp_n'(x)=\lambda^n\prod_{k=1}^{n}\Pp_k(x),\qquad
+  \Ll_n'(x)=\frac{1}{\lambda^n\prod_{k=0}^{n-1}\Ll_k(x)} .
+\]
+Neither derivative vanishes. If $b>1$, both functions are strictly increasing. If
+$0<b<1$, both are strictly increasing for even $n$ and strictly decreasing for odd
+$n$.
+\end{proposition}
+
+\begin{proof}
+From $\Pp_k=E\circ\Pp_{k-1}$ we get $\Pp_k'=\lambda\,\Pp_k\,\Pp_{k-1}'$, and the
+first formula follows by multiplying for $k=1,\ldots,n$. From
+$\Ll_{k+1}=\log_b\circ\Ll_k$ we get $\Ll_{k+1}'=\Ll_k'/(\lambda\,\Ll_k)$, which
+gives the second. For $x\in\RR$ all $\Pp_k(x)$ with $k\ge1$ are positive, and for
+$x\in D_n$ all $\Ll_k(x)$ with $k\le n-1$ are positive. So both derivatives have
+the sign of $\lambda^n$, and $D_n$ is an interval.
+\end{proof}
+
+\begin{corollary}[limits at the ends]\label{cor:limits}
+Let $n\ge1$.
+\begin{enumerate}[label=\textup{(\alph*)},nosep]
+  \item If $b>1$, then $\Pp_n(x)\to I_{n-1}$ as $x\to-\infty$ and
+    $\Pp_n(x)\to+\infty$ as $x\to+\infty$.
+  \item If $0<b<1$, then $\Pp_n(x)\to I_{n-1}$ as $x\to+\infty$. As $x\to-\infty$,
+    $\Pp_n(x)\to I_{n-2}$ if $n\ge2$, and $\Pp_1(x)\to+\infty$.
+\end{enumerate}
+No finite limit is attained.
+\end{corollary}
+
+\begin{proof}
+A strictly monotone continuous function tends, at the two ends of $\RR$, to the two
+ends of its image, which here is the open interval $D_n$ of
+Theorem~\ref{thm:domains}. If $b>1$, $\Pp_n$ is increasing. If $0<b<1$ and $n\ge2$
+is even, $\Pp_n$ is increasing and its left end is $I_{n-2}$; if $n$ is odd, it is
+decreasing and its right end is $I_{n-2}$. In both cases $I_{n-2}$ is the limit at
+$-\infty$ and $I_{n-1}$ the limit at $+\infty$. The case $n=1$ is clear.
+\end{proof}
+
+So the graph of $\Pp_n$ has a horizontal asymptote at each finite endpoint of
+$D_n$, and the graph of $\Ll_n$ has a vertical one there. The speed of approach
+will be needed in Section~\ref{sec:base}.
+
+\begin{proposition}[speed of approach]\label{prop:speed}
+Put $c_0=1$ and $c_m=\Pp_m'(0)=\lambda^m I_1I_2\cdots I_m$ for $m\ge1$, and let
+$n\ge1$. On the side on which $b^x\to0$,
+\[
+  \frac{\Pp_n(x)-I_{n-1}}{b^x}\longrightarrow c_{n-1}\neq0 .
+\]
+If $0<b<1$ and $n\ge2$, then
+$\bigl(\Pp_n(x)-I_{n-2}\bigr)/E^2(x)\to c_{n-2}\neq0$ as $x\to-\infty$.
+\end{proposition}
+
+\begin{proof}
+Write $\Pp_n(x)=\Pp_{n-1}(b^x)$. When $b^x\to0$, the quotient is the difference
+quotient of $\Pp_{n-1}$ at $0$, and it tends to $\Pp_{n-1}'(0)=c_{n-1}$. In the
+second case write $\Pp_n(x)=\Pp_{n-2}(E^2(x))$, where $E^2(x)\to0$ as
+$x\to-\infty$, and argue in the same way. The $c_m$ are not zero by
+Proposition~\ref{prop:derivatives}.
+\end{proof}
+
+\begin{proposition}[convexity]\label{prop:inflection}
+Let $n\ge1$. If $b>1$ or $n=1$, then $\Pp_n$ is strictly convex. If $0<b<1$ and
+$n\ge2$, then $\Pp_n$ has exactly one inflection point. The inflection point of
+$\Pp_2$ is at height $1/e$ for every base $0<b<1$.
+\end{proposition}
+
+\begin{proof}
+By Proposition~\ref{prop:derivatives},
+\begin{equation}\label{eq:second}
+  \frac{\Pp_n''}{\Pp_n'}=\sum_{k=1}^{n}\frac{\Pp_k'}{\Pp_k}
+  =\lambda\sum_{k=0}^{n-1}\Pp_k' .
+\end{equation}
+If $b>1$, every term is positive, so $\Pp_n''>0$. If $n=1$,
+$\Pp_1''=\lambda^2b^x>0$. Let $0<b<1$ and $n\ge2$.
+
+\emph{Existence.} The image of $\Pp_n$ lies in $(0,1)$. A function that is convex,
+or concave, and bounded on the whole line is constant. As $\Pp_n$ is not constant,
+$\Pp_n''$ changes sign.
+
+\emph{Uniqueness.} For a function $f$ with $f'\neq0$, let
+$S(f)=f'''/f'-\tfrac32(f''/f')^2$ be its Schwarzian derivative. Then
+$S(E)=\lambda^2-\tfrac32\lambda^2<0$, and the rule
+$S(f\circ g)=(S(f)\circ g)\,(g')^2+S(g)$ gives $S(\Pp_n)<0$ by induction. Put
+$G=|\Pp_n'|^{-1/2}$. A computation gives $G''=-\tfrac12S(\Pp_n)\,G>0$, so $G'$ is
+strictly increasing and vanishes at most once. Since
+$G'=-\tfrac12(\Pp_n''/\Pp_n')\,G$, the zeros of $G'$ are those of $\Pp_n''$.
+
+\emph{Height for $n=2$.} By \eqref{eq:second}, $\Pp_2''=0$ means
+$1+\lambda b^x=0$, that is, $b^x=-1/\lambda$. Then
+$\Pp_2(x)=b^{-1/\lambda}=e^{-1}$.
+\end{proof}
+
+Since $\Ll_n$ is the inverse of $\Pp_n$, it has an inflection point exactly when
+$\Pp_n$ has one, at the reflected point of the graph. In particular, for
+$0<b<1$ the inflection of $\Ll_2$ is always at $x=1/e$.
+
+\subsection{Integer orders and composition}\label{sec:composition}
+
+Logarithms and exponentials undo each other, and it is convenient to treat them as
+one family.
+
+\begin{definition}\label{def:negative}
+For $n\ge1$ put $\Ll_{b,-n}=\Pp_{b,n}$ and $\Pp_{b,-n}=\Ll_{b,n}$.
+\end{definition}
+
+Then $\Pp_{b,n}=\Ll_{b,-n}$ for every integer $n$. A positive order of $\Ll$ undoes
+exponentials, a negative order applies them. For an integer $n$ write
+$n^+=\max(n,0)$. By Theorem~\ref{thm:inversion}, $\Ll_n$ is a bijection from
+$D_{n^+}$ onto $D_{(-n)^+}$, with inverse $\Ll_{-n}$.
+
+Orders add under composition, but the sum of the orders does not show the domain.
+The two compositions $b^{\log_b x}$ and $\log_b(b^x)$ both have total order $0$;
+the first is defined for $x>0$ and the second for all real $x$.
+
+\begin{theorem}[two orders]\label{thm:two}
+Let $m$ and $n$ be integers and let $k=\max(0,n,m+n)$. For real $x$, the value
+$\Ll_m(\Ll_n(x))$ exists if and only if $x\in D_k$, and then
+$\Ll_m(\Ll_n(x))=\Ll_{m+n}(x)$.
+\end{theorem}
+
+\begin{proof}
+\emph{Case $m,n\ge0$.} These are $m+n$ successive logarithms, and the claim is
+Theorem~\ref{thm:inversion} for the order $m+n=k$.
+
+\emph{Case $m<0\le n$.} The second step always exists, so the condition is
+$x\in D_n$, and $k=n$. Write $x=\Pp_n(t)$. The result is
+$\Pp_{-m}(t)=\Ll_{m+n}(\Pp_n(t))$, because the common exponentials cancel.
+
+\emph{Case $n<0\le m$.} The first step is $\Pp_{-n}(x)$, defined for every real
+$x$. If $m\le-n$, the $m$ logarithms undo $m$ of the $-n$ exponentials; everything
+exists, $k=0$, and the result is $\Pp_{-n-m}(x)=\Ll_{m+n}(x)$. If $m>-n$, there
+remain $m+n$ logarithms of $x$, which exist if and only if $x\in D_{m+n}$, and
+$k=m+n$.
+
+\emph{Case $m,n<0$.} These are $-m-n$ exponentials, defined everywhere, and $k=0$.
+\end{proof}
+
+For several orders the domain depends only on the highest point of the path.
+
+\begin{theorem}[several orders]\label{thm:several}
+Let $n_1,\ldots,n_r$ be integers, let $s_0=0$ and $s_j=n_1+\cdots+n_j$, and let
+$h=\max(s_0,s_1,\ldots,s_r)$. The composition that applies
+$\Ll_{n_1},\Ll_{n_2},\ldots,\Ll_{n_r}$, in this order, exists at a real number $x$
+if and only if $x\in D_h$, and its value is then $\Ll_{s_r}(x)$.
+\end{theorem}
+
+\begin{proof}
+We use induction on $r$. For $r=0$ nothing is applied, $h=0$ and $D_0=\RR$. Let
+$h'$ be the maximum for the first $r-1$ orders. By the induction hypothesis, the
+whole composition exists at $x$ if and only if $x\in D_{h'}$ and
+$\Ll_{n_r}(\Ll_{s_{r-1}}(x))$ exists. By Theorem~\ref{thm:two} the second condition
+is $x\in D_k$ with $k=\max(0,s_{r-1},s_r)$. The domains are nested, so the two
+conditions together say that $x\in D_{\max(h',k)}$. Since $0$ and $s_{r-1}$ already
+enter in $h'$, $\max(h',k)=\max(h',s_r)=h$. The value is
+$\Ll_{n_r}(\Ll_{s_{r-1}}(x))=\Ll_{s_r}(x)$.
+\end{proof}
+
+We call $h$ the \emph{height} of the sequence of orders.
+
+\begin{example}
+Let $b=2$. The orders $2,-3,1$ have partial sums $0,2,-1,0$ and height $2$. The
+composition is the identity, but only on $D(2,2)=(1,\infty)$. The same orders taken
+as $-3,1,2$ have partial sums $0,-3,-2,0$ and height $0$, and give the identity of
+the whole line. At $x=1/2$ the second composition returns $1/2$, and the first one
+stops, because $\log_2(1/2)=-1$ has no real logarithm.
+\end{example}
+
+\begin{corollary}[changing the order]\label{cor:reorder}
+Let $s$ be the sum of the orders $n_1,\ldots,n_r$ and $p$ the sum of the positive
+ones. Permuting the orders does not change the value where both compositions exist.
+The domain is largest, equal to $D_{s^+}$, when the negative orders are applied
+first, and smallest, equal to $D_p$, when the positive orders are applied first.
+\end{corollary}
+
+\begin{proof}
+The value is $\Ll_s(x)$ in every case. The height is at least $s^+$, because $0$ and
+$s$ are partial sums, and at most $p$. With the negative orders first the partial
+sums go down from $0$ and then up to $s$, so $h=s^+$. With the positive orders first
+they go up to $p$ and then down, so $h=p$.
+\end{proof}
+
+\subsection{Fixed points, the cycle of order two, and the behaviour of the
+iterates}\label{sec:dynamics}
+
+A real number $p$ is a \emph{fixed point} of $E$ if $b^p=p$. Then $p>0$, and the
+equation is equivalent to $\ln b=(\ln p)/p$. The function $(\ln p)/p$ increases from
+$-\infty$ to $1/e$ on $(0,e]$ and decreases to $0$ on $[e,\infty)$, with positive
+values there. Hence $E$ has:
+\begin{itemize}[nosep]
+  \item one fixed point $p$, with $0<p<1$, if $0<b<1$;
+  \item two fixed points $\alpha_b<e<\beta_b$, with $\alpha_b>1$, if $1<b<e^{1/e}$;
+  \item one fixed point, equal to $e$, if $b=e^{1/e}$;
+  \item no fixed point if $b>e^{1/e}$.
+\end{itemize}
+At a fixed point, $E'(p)=\lambda p=\ln p$.
+
+For $0<b<1$ the function $E$ is decreasing, and it can also exchange two points.
+
+\begin{lemma}[the cycle of order two]\label{lem:cycle}
+Let $0<b<1$. There are real numbers $\alpha<\beta$ with $E(\alpha)=\beta$ and
+$E(\beta)=\alpha$ if and only if $b<e^{-e}$. In that case the pair $(\alpha,\beta)$
+is unique and $\alpha<p<\beta$. With $\zeta=\beta/\alpha>1$,
+\begin{equation}\label{eq:cycle}
+  \beta=\zeta^{-1/(\zeta-1)},\qquad \alpha=\zeta^{-\zeta/(\zeta-1)},\qquad
+  -\ln b=\frac{\ln\zeta}{\zeta-1}\,\zeta^{\zeta/(\zeta-1)} ,
+\end{equation}
+and $b$ is a strictly decreasing function of $\zeta$.
+\end{lemma}
+
+\begin{proof}
+Put $\kappa=-\ln b>0$. As values of $E$, $\alpha$ and $\beta$ are positive, and the
+two equations are $\ln\beta=-\kappa\alpha$ and $\ln\alpha=-\kappa\beta$. Subtracting,
+$\kappa(\beta-\alpha)=\ln\zeta$. Since $\beta-\alpha=\alpha(\zeta-1)$, we get
+$\kappa\alpha=\ln\zeta/(\zeta-1)$, hence $\ln\beta=-\ln\zeta/(\zeta-1)$, and
+\eqref{eq:cycle} follows. Conversely, for each $\zeta>1$ the formulas
+\eqref{eq:cycle} define a cycle.
+
+It remains to see which $\kappa$ occur. Differentiating \eqref{eq:cycle},
+\[
+  \frac{d}{d\zeta}\ln\kappa
+  =\frac{1}{\zeta\ln\zeta}-\frac{\ln\zeta}{(\zeta-1)^2},
+\]
+which is positive if and only if $\zeta-1>\sqrt\zeta\,\ln\zeta$. With
+$\zeta=e^{2s}$, $s>0$, this is $\sinh s>s$, which is true. Moreover $\kappa\to e$ as
+$\zeta\to1$ and $\kappa\to\infty$ as $\zeta\to\infty$. So $\zeta\mapsto\kappa$ is an
+increasing bijection from $(1,\infty)$ onto $(e,\infty)$, and $\kappa>e$ means
+$b<e^{-e}$. This gives existence, uniqueness and the last statement.
+
+Finally, $E(x)-x$ is strictly decreasing and vanishes only at $p$. It is
+$\beta-\alpha>0$ at $\alpha$ and $\alpha-\beta<0$ at $\beta$. Hence $\alpha<p<\beta$.
+\end{proof}
+
+For $\zeta=2$ the lemma gives $b=1/16$, $\alpha=1/4$ and $\beta=1/2$: indeed
+$(1/16)^{1/4}=1/2$ and $(1/16)^{1/2}=1/4$. This base plays a special role in
+Section~\ref{sec:fractional}.
+
+\begin{corollary}\label{cor:E2}
+Let $0<b<1$. The fixed points of $E^2$ are $\alpha$, $p$ and $\beta$ if $b<e^{-e}$,
+and only $p$ if $b\ge e^{-e}$.
+\end{corollary}
+
+\begin{proof}
+If $E^2(t)=t$ and $E(t)\neq t$, then $t$ and $E(t)$ form a cycle of order two, and
+Lemma~\ref{lem:cycle} applies.
+\end{proof}
+
+\begin{theorem}[behaviour of the iterates]\label{thm:iterates}
+Let $x$ be real. As $n\to\infty$:
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item\label{it:it1} if $0<b<e^{-e}$ and $x\neq p$, the subsequences of
+    $\Pp_n(x)$ with $n$ even and with $n$ odd converge, one to $\alpha$ and the other
+    to $\beta$; the even one tends to $\alpha$ if $x<p$ and to $\beta$ if $x>p$;
+  \item\label{it:it2} if $e^{-e}\le b<1$, then $\Pp_n(x)\to p$;
+  \item\label{it:it3} if $1<b<e^{1/e}$, then $\Pp_n(x)\to\alpha_b$ for $x<\beta_b$ and
+    $\Pp_n(x)\to+\infty$ for $x>\beta_b$;
+  \item\label{it:it4} if $b=e^{1/e}$, then $\Pp_n(x)\to e$ for $x\le e$ and
+    $\Pp_n(x)\to+\infty$ for $x>e$;
+  \item\label{it:it5} if $b>e^{1/e}$, then $\Pp_n(x)\to+\infty$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For an increasing continuous function $f$, the sequence of iterates of $x$ is
+monotone, does not cross a fixed point, and, if bounded, converges to a fixed point.
+It increases when $f(x)>x$ and decreases when $f(x)<x$.
+
+\ref{it:it1} Apply this to $f=E^2$, whose fixed points are $\alpha<p<\beta$. For
+$t\le0$ we have $E^2(t)>0\ge t$, so $E^2(t)>t$ for all $t<\alpha$. For $t\ge1$ we
+have $E^2(t)<1\le t$, so $E^2(t)<t$ for all $t>\beta$. Since $\ln p/p=\ln b<-e$,
+we have $p<1/e$, and $(E^2)'(p)=(\ln p)^2>1$. Therefore $E^2(t)-t$ is positive on
+$(p,\beta)$ and negative on $(\alpha,p)$. The iterates of $E^2$ converge to $\alpha$
+if $x<p$ and to $\beta$ if $x>p$. The odd terms are the images by $E$ of the even
+ones and converge to the other number.
+
+\ref{it:it2} Put $\kappa=-\ln b\in(0,e]$ and $w=\kappa b^x$. Then
+$(E^2)'(x)=\kappa\,we^{-w}\le\kappa/e\le1$, with equality for at most one $x$. So
+$E^2(x)-x$ is strictly decreasing, and it vanishes only at $p$. The iterates of $E^2$
+converge to $p$ from every $x$, and by continuity the odd terms converge to
+$E(p)=p$.
+
+\ref{it:it3} The function $E(x)-x$ is strictly convex and vanishes at $\alpha_b$ and
+$\beta_b$. It is negative between them and positive outside. Now $f=E$ is increasing,
+and the claim follows; for $x>\beta_b$ the sequence increases and has no fixed point
+to converge to.
+
+\ref{it:it4} Here $E(x)=e^{x/e}$ is strictly convex and its tangent at $x=e$ is
+the line $y=x$. So $E(x)>x$ for $x\neq e$. For $x<e$ the sequence increases and stays
+below $e$, and for $x>e$ it increases without a fixed point to converge to.
+
+\ref{it:it5} $E(x)-x$ has no zero and is positive, so the sequence increases without a
+fixed point to converge to.
+\end{proof}
+
+At the critical bases the convergence is slow.
+
+\begin{proposition}\label{prop:slow}
+If $b=e^{1/e}$ and $x<e$, then $n\bigl(e-\Pp_n(x)\bigr)\to2e$. If $b=e^{-e}$ and
+$x\neq1/e$, then $\sqrt n\,\bigl|\Pp_n(x)-1/e\bigr|\to\sqrt6/e$.
+\end{proposition}
+
+\begin{proof}
+In the first case put $u=e-x$. Then $E(x)=e\cdot e^{-u/e}$, and one step takes $u$ to
+$u-u^2/(2e)+O(u^3)$. Hence $1/u$ increases by $1/(2e)+O(u)$ at each step. Since
+$u\to0$, the average increase tends to $1/(2e)$, and $1/(nu_n)\to1/(2e)$. In the
+second case put $h=x-1/e$. Then $E^2(x)=\exp(-e^{-eh})$, and expanding,
+$E^2$ takes $h$ to $h-(e^2/6)h^3+O(h^4)$. Hence $1/h^2$ increases by $e^2/3+O(h)$ at
+each double step, and $1/(n h_n^2)\to e^2/6$ along the even $n$. Since
+$E'(1/e)=-1$, the same limit holds along the odd $n$.
+\end{proof}
+
+\subsection{The domain of all orders}\label{sec:allorders}
+
+Which real numbers admit any number of logarithms?
+
+\begin{definition}\label{def:Dinf}
+$D(b,\infty)$ is the intersection of all the domains $D(b,n)$ with $n\ge0$.
+\end{definition}
+
+The symbol $\infty$ stands here for the intersection; it is not a level of the
+operator. For $0<b<1$ and $n\ge2$ write $D_n=(u_n,v_n)$.
+
+\begin{lemma}[limits of the endpoints]\label{lem:endpoints}
+Let $0<b<1$. If $b<e^{-e}$, then $u_n\to\alpha$, $v_n\to\beta$ and
+$u_n<\alpha<\beta<v_n$ for every $n\ge2$. If $b\ge e^{-e}$, then $u_n\to p$,
+$v_n\to p$ and $u_n<p<v_n$ for every $n\ge2$.
+\end{lemma}
+
+\begin{proof}
+By nesting, $u_n$ does not decrease, $v_n$ does not increase and $u_n<v_n$. So they
+converge to numbers $u\le v$. From $D_{n+1}=E(D_n)$ we have $u_{n+1}=E(v_n)$ and
+$v_{n+1}=E(u_n)$, and by continuity $E(v)=u$ and $E(u)=v$.
+
+If $b\ge e^{-e}$, Lemma~\ref{lem:cycle} excludes $u<v$. So $u=v$ is a fixed point of
+$E$, that is, $p$. If $b<e^{-e}$, the function $E$ maps $[\alpha,\beta]$ onto itself,
+so $[\alpha,\beta]=\Pp_n([\alpha,\beta])\subset D_n$ for all $n$, and
+$u\le\alpha<\beta\le v$. By the uniqueness in Lemma~\ref{lem:cycle}, $u=\alpha$ and
+$v=\beta$. The inequalities are strict because $D_n$ is open and contains $\alpha$ and
+$\beta$ in the first case and $p=\Pp_n(p)$ in the second.
+\end{proof}
+
+\begin{theorem}\label{thm:Dinf}
+The set $D(b,\infty)$ is as follows.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Base & $D(b,\infty)$\\
+\midrule
+$0<b<e^{-e}$ & $[\alpha,\beta]$, the interval of the cycle of order two\\
+$e^{-e}\le b<1$ & $\{p\}$, the fixed point of $t\mapsto b^t$\\
+$1<b<e^{1/e}$ & $[\alpha_b,\infty)$, from the smaller fixed point on\\
+$b=e^{1/e}$ & $[e,\infty)$\\
+$b>e^{1/e}$ & empty\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{theorem}
+
+\begin{proof}
+Let $0<b<1$. A real $x$ is in $D(b,\infty)$ if and only if $u_n<x<v_n$ for all
+$n\ge2$. By Lemma~\ref{lem:endpoints} this means $\alpha\le x\le\beta$ in the first
+range and $x=p$ in the second.
+
+Let $b>1$. By Theorem~\ref{thm:domains}, $x\in D(b,\infty)$ if and only if $x>I_n$ for
+all $n\ge0$. The numbers $I_n=\Pp_n(0)$ increase strictly
+(Corollary~\ref{cor:order}). By Theorem~\ref{thm:iterates} with $x=0$, they tend to
+$\alpha_b$ if $b<e^{1/e}$, to $e$ if $b=e^{1/e}$ and to $+\infty$ if $b>e^{1/e}$. In
+the first two cases $x>I_n$ for all $n$ if and only if $x$ is at least the limit. In
+the last case no $x$ is above all $I_n$.
+\end{proof}
+
+For example, $D(1/16,\infty)=[1/4,1/2]$, $D(0.4,\infty)=\{0.5850\ldots\}$,
+$D(\sqrt2,\infty)=[2,\infty)$, and $D(2,\infty)$ is empty. As $b$ increases to
+$e^{-e}$, the ratio $\zeta$ of \eqref{eq:cycle} tends to $1$, both $\alpha$ and $\beta$
+tend to $1/e$, and the interval $[\alpha,\beta]$ closes continuously to a point. At the base
+$e^{1/e}$ the change is a jump, from $[e,\infty)$ to the empty set.
+
+\paragraph{Provenance.}
+For $b\le e^{1/e}$ the content of Theorem~\ref{thm:Dinf} is known. Toledo~\cite{Toledo2022}
+determined for which starting values the infinite tower of logarithms
+$\cdots\log_b\log_b\log_bx$ converges, and for which ones a term is not positive and the tower
+stops. The sets that he finds are those of the table. The proof above was written without
+knowledge of that paper. We keep it because the endpoints of the domains are used in
+Section~\ref{sec:fractional}.
+
+\begin{corollary}[invariance]\label{cor:invariance}
+$E(D(b,\infty))=D(b,\infty)$, and $D(b,\infty)$ is the largest set $S$ of real
+numbers with $E(S)=S$. On $D(b,\infty)$ every $\Ll_n$, $n\in\ZZ$, is a bijection of
+the set onto itself, and $\Ll_m(\Ll_n(x))=\Ll_{m+n}(x)$ holds for all integers $m$ and
+$n$ without restriction.
+\end{corollary}
+
+\begin{proof}
+Since $E$ is injective, the image of the intersection is the intersection of the
+images $E(D_n)=D_{n+1}$, $n\ge0$, which is $D(b,\infty)$, because $D_0=\RR$ adds no
+condition. If $E(S)=S$, then $S=\Pp_n(S)\subset D_n$ for all $n$. The rest follows
+from Theorem~\ref{thm:two}.
+\end{proof}
+
+The set $D(b,n)$ will be, for $n\ge0$, the set of admissible operands of $\M{b}{n}$
+(Section~\ref{sec:general}). For a fixed level it is never empty. The critical bases
+appear when the same operand is wanted at every level $n\ge0$: this is possible for no
+real number if $b>e^{1/e}$, and only for $p$ if $e^{-e}\le b<1$.
+
+\begin{corollary}[uniform convergence]\label{cor:uniform}
+Let $0<b<1$. The functions $\Pp_n$ converge uniformly on $\RR$ if and only if
+$b\ge e^{-e}$. The limit is then the constant $p$, and
+$|\Pp_n(x)-p|<|I_{n-1}-I_{n-2}|$ for all real $x$ and all $n\ge2$.
+\end{corollary}
+
+\begin{proof}
+For $n\ge2$, both $\Pp_n(x)$ and $p=\Pp_n(p)$ lie in the open interval $D_n$, whose
+length is $|I_{n-1}-I_{n-2}|=v_n-u_n$. If $b\ge e^{-e}$, this length tends to $0$ by
+Lemma~\ref{lem:endpoints}. If $b<e^{-e}$ and $x\neq p$, the sequence $\Pp_n(x)$ does
+not converge, by Theorem~\ref{thm:iterates}.
+\end{proof}
+
+\subsection{How many logarithms a number admits}\label{sec:order}
+
+\begin{definition}\label{def:nu}
+For real $x$, the \emph{maximal order} $\nu_b(x)$ is the largest $n\ge0$ for which
+$\Ll_{b,n}(x)$ exists, and $\nu_b(x)=\infty$ if $x\in D(b,\infty)$.
+\end{definition}
+
+By Proposition~\ref{prop:nesting}, $\nu_b(x)=n$ if and only if $\Ll_n(x)$ exists and is
+$\le0$, that is, $x\in\Pp_n((-\infty,0])$. For $b>1$ this gives $\nu_b(x)=0$ for
+$x\le0$ and
+\[
+  \nu_b(x)=n\ge1\quad\Longleftrightarrow\quad I_{n-1}<x\le I_n .
+\]
+In these terms, Theorem~\ref{thm:several} says that a composition of height $h$ exists
+at $x$ if and only if $h\le\nu_b(x)$.
+
+For $b>1$, the function $\log^*_b(x)$ of computer science is the smallest $n\ge0$ for
+which $\Ll_n(x)$ exists and is at most $1$, with the value $\infty$ if there is none.
+
+\begin{proposition}\label{prop:logstar}
+Let $b>1$. If $x>0$, then $\nu_b(x)=\log^*_b(x)+1$, with $\infty+1=\infty$. If
+$x\le0$, both numbers are $0$.
+\end{proposition}
+
+\begin{proof}
+The case $x\le0$ is immediate. Let $x>0$ and suppose that $\log^*_b(x)=k$ is finite.
+Then $\Ll_k(x)\le1$, and this value is positive: it is $x$ if $k=0$, and the logarithm
+of $\Ll_{k-1}(x)>1$ if $k\ge1$. So one more logarithm exists and its value is $\le0$.
+It is the last one, and $\nu_b(x)=k+1$. If $\log^*_b(x)=\infty$, every logarithm that
+exists is greater than $1$, so the next one exists, and $\nu_b(x)=\infty$.
+\end{proof}
+
+For example, with $b=2$ and $x=16$ the successive values are $16,4,2,1,0$, so
+$\log^*_2(16)=3$ and $\nu_2(16)=4$. With $b=\sqrt2$ and $x=2$ every value is $2$, and
+both numbers are infinite. For $0<b<1$ the stopping rule of $\log^*$ has no such
+meaning, since $\log_b x<0$ for $x>1$, and $\nu_b$ is the natural count.
+
+All the theorems, propositions, lemmas and corollaries of this section have been checked in
+Lean~4 with Mathlib, for the real numbers. Theorem~\ref{thm:inversion},
+Proposition~\ref{prop:nesting}, Theorem~\ref{thm:several} and the invariance and maximality
+of $D(b,\infty)$ in Corollary~\ref{cor:invariance} are proved there also in the abstract
+setting of Theorem~\ref{thm:exists-unique}.
+
+Some proofs in the file are different from the ones above. In
+Theorem~\ref{thm:iterates}\ref{it:it2}, $\Pp_{n+2}(x)$ lies between the endpoints of
+$D_{n+2}$, and both tend to $p$. In Lemma~\ref{lem:cycle}, a cycle of order two gives $E^2$
+three fixed points, and so two points where its derivative is $1$; with $\kappa=-\ln b$ and
+$w=\kappa b^x$ this derivative is $\kappa\,we^{-w}\le\kappa/e$, and if $\kappa\le e$ it is
+equal to $1$ for at most one $x$. That $b$ decreases with $\zeta$ follows from a comparison
+of the domains in two bases (Section~\ref{sec:lastlevel}). In
+Proposition~\ref{prop:inflection}, the Schwarzian derivative is found at once, by induction
+on $n$:
+\[
+  S(\Pp_n)=-\frac{\lambda^2}2\sum_{k=0}^{n-1}\bigl(\Pp_k'\bigr)^2 .
+\]
 
 \section{General formula and algebraic properties}\label{sec:general}
-\pending{One formula for all integer levels, domains, descent by $k$ levels,
-commutativity, associativity, distributivity.}
 
-\section{Neutral element, inverse operation, absorbing element}\label{sec:elements}
-\pending{The neutral element $I(b,n)$, the inverse operation $W(b,n)$, the
-extension of the natural domain.}
+The recurrence of Definition~\ref{def:family} joins neighbouring levels. To compute
+$x\M{b}{5}y$ from it alone, one has to pass through the levels $4$, $3$, $2$ and
+$1$. The general formula makes the whole way at once: it goes to level $0$ with an
+iterated logarithm, adds, and comes back with an iterated exponential. From it we
+obtain the exact domain of every level and the algebraic laws.
 
-\section{Change of base}\label{sec:base}
-\pending{Proof of Theorem~\ref{thm:A}.}
+As in Section~\ref{sec:iterated}, the base $b$ is fixed, and we write
+$\Pp_n=\Pp_{b,n}$, $\Ll_n=\Ll_{b,n}$, $D_n=D(b,n)$, $I_n=I(b,n)$ and
+$n^+=\max(n,0)$. Orders of $\Pp$ and $\Ll$ may be negative
+(Definition~\ref{def:negative}).
 
-\section{Level \texorpdfstring{$-1$}{-1} and the lower levels for
-\texorpdfstring{$b>1$}{b>1}}\label{sec:marta}
-\pending{The Marta operation; proofs of Theorems~\ref{thm:B} and~\ref{thm:C}.}
+\subsection{One formula for all integer levels}
 
-\section{Negative levels for \texorpdfstring{$0<b<1$}{0<b<1}}\label{sec:fractional}
-\pending{Proof of Theorem~\ref{thm:D}; the deep levels in base $1/16$.}
+\begin{theorem}[general formula]\label{thm:general}
+Let $n$ be an integer, and let $x$ and $y$ be real. Then $x\M{b}{n}y$ exists if and
+only if $x$ and $y$ are in $D_{n^+}$ and the sum $\Ll_n(x)+\Ll_n(y)$ is in
+$D_{(-n)^+}$. In that case
+\begin{equation}\label{eq:general}
+  x\M{b}{n}y=\Ll_{-n}\bigl(\Ll_n(x)+\Ll_n(y)\bigr) .
+\end{equation}
+\end{theorem}
 
-\section{The operator on the extended complex numbers}\label{sec:extended}
-\pending{Proof of Theorem~\ref{thm:E}.}
+\begin{proof}
+For each integer $n$ let $\circ_n$ be the partial operation given by the right-hand
+side of \eqref{eq:general}, defined exactly when it makes sense: $\Ll_n(x)$ and
+$\Ll_n(y)$ exist when $x,y\in D_{n^+}$, and $\Ll_{-n}$ is defined on $D_{(-n)^+}$. We
+show that the family $\circ_n$ satisfies Definition~\ref{def:family}. By the
+uniqueness in Theorem~\ref{thm:exists-unique}, it is then the family $\M{b}{n}$.
 
-\section{The operator on the Marta complex numbers}\label{sec:martacomplex}
-\pending{Definition, zeros and infinities, neutral elements at all levels.}
+Condition \ref{it:zero} is clear, because $\Ll_0$ is the identity. For $n\ge1$ the
+operands are in $D_n$ and the value is in $\Pp_n(\RR)=D_n$, and
+$D_n\subset(0,\infty)$. This is condition \ref{it:pos}.
 
-\section{Conclusion and further work}\label{sec:conclusion}
-\pending{Open problems.}
+For condition \ref{it:rec}, let $n$ be an integer and let $x$ and $y$ be real. By
+Theorem~\ref{thm:two}, applied to $\Ll_n\circ\Ll_{-1}$, the number $b^x$ is in
+$D_{n^+}$ if and only if $x\in D_{(n-1)^+}$, and then $\Ll_n(b^x)=\Ll_{n-1}(x)$. The
+same holds for $y$. So the operands $b^x,b^y$ at level $n$ and the operands $x,y$ at
+level $n-1$ satisfy the same condition and give the same sum
+\[
+  s=\Ll_n(b^x)+\Ll_n(b^y)=\Ll_{n-1}(x)+\Ll_{n-1}(y) .
+\]
+The value $b^x\circ_n b^y=\Ll_{-n}(s)$ exists and is positive if and only if
+$\Ll_1(\Ll_{-n}(s))$ exists. By Theorem~\ref{thm:two}, this happens if and only if
+$s\in D_k$ with $k=\max(0,-n,1-n)=(1-n)^+$, and then
+$\log_b\bigl(b^x\circ_n b^y\bigr)=\Ll_{1-n}(s)$. But $s\in D_{(1-n)^+}$ is the
+condition for the existence of $x\circ_{n-1}y$, and $\Ll_{1-n}(s)$ is its value. This
+is condition \ref{it:rec}.
+\end{proof}
+
+Theorem~\ref{thm:general} uses one operation only, addition. The level says how many
+logarithms are taken before the sum and how many exponentials after it; at the
+negative levels the two exchange places. Written out, it says the following.
+
+\begin{corollary}[domains]\label{cor:domains}
+\begin{enumerate}[label=\textup{(\alph*)},nosep]
+  \item\label{it:nonneg} If $n\ge0$, then $x\M{b}{n}y$ exists if and only if
+    $x,y\in D_n$. Then
+    \[
+      x\M{b}{n}y=\Pp_n\bigl(\Ll_n(x)+\Ll_n(y)\bigr),
+    \]
+    the value is in $D_n$, and $\Ll_n\bigl(x\M{b}{n}y\bigr)=\Ll_n(x)+\Ll_n(y)$.
+  \item\label{it:neg} If $k\ge1$, then $x\M{b}{-k}y$ exists if and only if
+    $\Pp_k(x)+\Pp_k(y)\in D_k$, and then
+    \[
+      x\M{b}{-k}y=\Ll_k\bigl(\Pp_k(x)+\Pp_k(y)\bigr) .
+    \]
+  \item\label{it:always} The operation $\M{b}{-k}$, $k\ge1$, is defined for all real
+    $x$ and $y$ if $b>1$ or $k=1$, and is not defined for all real $x$ and $y$ if
+    $0<b<1$ and $k\ge2$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+Parts \ref{it:nonneg} and \ref{it:neg} are Theorem~\ref{thm:general} for $n\ge0$ and
+for $n=-k$. For \ref{it:always}, let $s=\Pp_k(x)+\Pp_k(y)$. If $b>1$, then
+$D_k=(I_{k-1},\infty)$ with $I_{k-1}\ge0$ (Theorem~\ref{thm:domains}), and
+$s>\Pp_k(x)>I_{k-1}$. If $k=1$, then $D_1=(0,\infty)$ and $s>0$. If $0<b<1$ and
+$k\ge2$, then $D_k=(u_k,v_k)$ is bounded, with $0\le u_k<v_k$. Choose $t\in D_k$ with
+$t>v_k/2$ and put $x=y=\Ll_k(t)$. Then $s=2t>v_k$, and $s\notin D_k$.
+\end{proof}
+
+So the restriction changes sides with the sign of the level. At the levels $n\ge1$
+the operands are restricted, and the value always exists. At the negative levels the
+operands are free, and it is the sum that must admit enough logarithms.
+Section~\ref{sec:fractional} studies this condition for $0<b<1$.
+
+\begin{corollary}[product form]\label{cor:product}
+Let $n\ge1$ and $x,y\in D_n$. Then
+\[
+  x\M{b}{n}y=\Pp_{n-1}\bigl(\Ll_{n-1}(x)\cdot\Ll_{n-1}(y)\bigr) .
+\]
+\end{corollary}
+
+\begin{proof}
+The numbers $X=\Ll_{n-1}(x)$ and $Y=\Ll_{n-1}(y)$ are positive, because they have
+logarithms. By Corollary~\ref{cor:domains}, the value is
+$\Pp_{n-1}\bigl(b^{\log_bX+\log_bY}\bigr)=\Pp_{n-1}(XY)$.
+\end{proof}
+
+The form with a sum uses $n$ applications and the form with a product uses $n-1$.
+Seen from level $n\ge0$ through the coordinate $\Ll_n$, therefore, $\M{b}{n}$ is
+addition and $\M{b}{n+1}$ is multiplication of positive numbers.
+
+\begin{example}
+For $4\M{2}{2}16$ we have $\Ll_{2,2}(4)=1$ and $\Ll_{2,2}(16)=2$. The sum is $3$ and
+the value is $\Pp_{2,2}(3)=2^{2^3}=256$. For $b=1/2$ and the operands $1/4$ and
+$1/16$, the coordinates are $-1$ and $-2$, and
+$\tfrac14\M{\tfrac12}{2}\tfrac1{16}=\Pp_{1/2,2}(-3)=(1/2)^8=1/256$.
+\end{example}
+
+\begin{remark}[Provenance]
+Formula \eqref{eq:general} is in Carroll~\cite{Carroll2001} for base $e$ and in
+Heiber~\cite{Heiber2026a} for $b>1$. The statement above adds the exact condition of
+existence on the real numbers, for every base.
+\end{remark}
+
+\subsection{Going down several levels}
+
+The general formula goes from level $n$ to level $0$. One can also stop on the way,
+or go beyond level $0$.
+
+\begin{theorem}[descent by $k$ levels]\label{thm:descent}
+Let $n$ be an integer, $k\ge0$ and $x,y\in D_k$. The value
+$\Ll_k(x)\M{b}{n-k}\Ll_k(y)$ exists if and only if $x\M{b}{n}y$ exists and is in
+$D_k$. In that case
+\begin{equation}\label{eq:descent}
+  \Ll_k\bigl(x\M{b}{n}y\bigr)=\Ll_k(x)\M{b}{n-k}\Ll_k(y) .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+We use induction on $k$. For $k=0$ there is nothing to prove. Suppose that the
+statement holds for $k$, and let $x,y\in D_{k+1}$. Put $x'=\Ll_k(x)$ and
+$y'=\Ll_k(y)$, which are positive, and $m=n-k$. By condition \ref{it:rec} of
+Definition~\ref{def:family}, $\log_bx'\M{b}{m-1}\log_by'$ exists if and only if
+$x'\M{b}{m}y'$ exists and is positive, and then it is the logarithm of
+$x'\M{b}{m}y'$. By the induction hypothesis, $x'\M{b}{m}y'$ exists if and only if
+$z=x\M{b}{n}y$ exists and is in $D_k$, and then it is equal to $\Ll_k(z)$. The number
+$\Ll_k(z)$ is positive if and only if $z\in D_{k+1}$, and its logarithm is
+$\Ll_{k+1}(z)$.
+\end{proof}
+
+Read in the other direction, the theorem goes up: if $x\M{b}{n}y$ exists, then for
+every $k\ge0$
+\begin{equation}\label{eq:climb}
+  \Pp_k(x)\M{b}{n+k}\Pp_k(y)=\Pp_k\bigl(x\M{b}{n}y\bigr) .
+\end{equation}
+Indeed, $\Pp_k(x)$ and $\Pp_k(y)$ are in $D_k$, and \eqref{eq:descent} applies to them
+at level $n+k$. The case $k=n\ge0$ of \eqref{eq:descent} is
+Corollary~\ref{cor:domains}\ref{it:nonneg}, the case $k=1$ is the recurrence, and
+$n=0$, $k=1$ is the logarithm of a sum, \eqref{eq:answer}.
+
+\begin{example}
+Let $b=2$. Then $16\M{2}{3}256=2^{64}$. Two logarithms take the operands to $2$ and
+$3$ and the level to $1$, and in fact $\Ll_{2,2}(2^{64})=6=2\cdot3$.
+
+The condition that the value be in $D_k$ cannot be dropped. Let $b=1/2$, $n=0$ and
+$k=2$. The operands $x=y=0.9$ are in $D(\tfrac12,2)=(0,1)$, but the sum $1.8$ is not.
+So $\Ll_{1/2,2}(1.8)$ does not exist, and neither does the operation of level $-2$ on
+the right-hand side of \eqref{eq:descent}.
+\end{example}
+
+With $n$ logarithms the operation of level $n$ becomes addition. With one more
+logarithm it becomes the Marta operation.
+
+\begin{corollary}\label{cor:marta-everywhere}
+Let $n\ge0$ and $x,y\in D_{n+1}$. For every base,
+\[
+  \Ll_{n+1}\bigl(x\M{b}{n}y\bigr)=\Ll_{n+1}(x)\M{b}{-1}\Ll_{n+1}(y) .
+\]
+\end{corollary}
+
+\begin{proof}
+This is Theorem~\ref{thm:descent} with $k=n+1$. The right-hand side exists, because
+level $-1$ is defined for all real operands
+(Corollary~\ref{cor:domains}\ref{it:always}).
+\end{proof}
+
+For $n=0$ this is \eqref{eq:answer}. For $n=1$ it gives the double logarithm of a
+product, $\log_b\log_b(xy)=\log_b\log_bx\M{b}{-1}\log_b\log_by$, for $x,y\in D_2$.
+
+\subsection{Algebraic laws}
+
+For $n\ge0$ and $x\in D_n$ we call $X=\Ll_n(x)$ the \emph{coordinate} of $x$ at level
+$n$. By Corollary~\ref{cor:domains}\ref{it:nonneg}, the coordinate of $x\M{b}{n}y$ is
+$X+Y$. Since $\Ll_n$ is injective, laws can be checked on the coordinates.
+
+\begin{theorem}\label{thm:laws}
+Let $n\ge0$ and $x,y,z\in D_n$.
+\begin{enumerate}[label=\textup{(\alph*)},nosep]
+  \item\label{it:comm} $x\M{b}{n}y=y\M{b}{n}x$.
+  \item\label{it:assoc} $\bigl(x\M{b}{n}y\bigr)\M{b}{n}z=x\M{b}{n}\bigl(y\M{b}{n}z\bigr)$.
+  \item\label{it:cancel} If $x\M{b}{n}z=y\M{b}{n}z$, then $x=y$.
+  \item\label{it:mono} $x\M{b}{n}y$ is continuous and strictly increasing in each
+    operand.
+  \item\label{it:idem} $x\M{b}{n}x=x$ if and only if $x=I_n$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Parts \ref{it:comm} to \ref{it:cancel} are $X+Y=Y+X$, $(X+Y)+Z=X+(Y+Z)$ and the
+cancellation law of addition. For \ref{it:mono}, $\Ll_n$ and $\Pp_n$ are continuous,
+and either both are increasing or both are decreasing
+(Proposition~\ref{prop:derivatives}). For \ref{it:idem}, $X+X=X$ means $X=0$, that is,
+$x=\Pp_n(0)=I_n$.
+\end{proof}
+
+The ordinary power has neither of the first two properties: $2^3\neq3^2$, and
+$(2^2)^3=64$ while $2^{(2^3)}=256$. Level $2$ has both. By
+Proposition~\ref{prop:power}, what destroys them is the replacement of one of the two
+operands by $b^y$.
+
+\begin{theorem}[group structure]\label{thm:group}
+For every $n\ge0$, the set $D_n$ with the operation $\M{b}{n}$ is an abelian group,
+and $\Ll_n$ is an isomorphism onto $(\RR,+)$. The neutral element is $I_n$, and the
+inverse of $x$ is $\Pp_n\bigl(-\Ll_n(x)\bigr)$.
+\end{theorem}
+
+\begin{proof}
+By Theorem~\ref{thm:inversion}, $\Ll_n$ is a bijection from $D_n$ onto $\RR$, and it
+carries $\M{b}{n}$ to addition. The neutral element corresponds to $0$ and the inverse
+of $x$ to $-\Ll_n(x)$.
+\end{proof}
+
+Taken alone, then, no level has an algebra of its own: all the groups
+$\bigl(D(b,n),\M{b}{n}\bigr)$, for all bases and all $n\ge0$, are isomorphic. What the
+family adds is the relation between levels.
+
+\begin{theorem}[distributivity]\label{thm:distributive}
+Let $n\ge0$ and $x,y,z\in D_{n+1}$. Then
+\[
+  x\M{b}{n+1}\bigl(y\M{b}{n}z\bigr)
+  =\bigl(x\M{b}{n+1}y\bigr)\M{b}{n}\bigl(x\M{b}{n+1}z\bigr) ,
+\]
+and all the operations in this formula exist.
+\end{theorem}
+
+\begin{proof}
+Let $X$, $Y$ and $Z$ be the coordinates at level $n$. They are positive, because
+$x,y,z\in D_{n+1}$. An element of $D_n$ is in $D_{n+1}$ exactly when its coordinate at
+level $n$ is positive. As $Y+Z$, $XY$ and $XZ$ are positive, all the operations exist.
+By Corollary~\ref{cor:product}, the operation $\M{b}{n+1}$ multiplies the coordinates
+at level $n$, and the formula is $X(Y+Z)=XY+XZ$.
+\end{proof}
+
+For $n=0$ this is the usual distributive law $x(y+z)=xy+xz$. For $n=1$ it is
+$x\M{b}{2}(yz)=\bigl(x\M{b}{2}y\bigr)\bigl(x\M{b}{2}z\bigr)$ or, in ordinary powers,
+$(yz)^w=y^wz^w$ with $w=\log_bx$.
+
+\begin{example}
+Let $b=2$. At the levels $2$ and $1$, $8\M{2}{2}(4\cdot16)=2^{3\cdot6}=262144$, and
+$\bigl(8\M{2}{2}4\bigr)\bigl(8\M{2}{2}16\bigr)=64\cdot4096=262144$. At the levels $3$
+and $2$, $16\M{2}{3}\bigl(4\M{2}{2}16\bigr)=16\M{2}{3}256=2^{64}$, and
+$\bigl(16\M{2}{3}4\bigr)\M{2}{2}\bigl(16\M{2}{3}16\bigr)=16\M{2}{2}65536
+=2^{4\cdot16}=2^{64}$.
+\end{example}
+
+The group of level $n$ lives on $D_n$ and that of level $n+1$ on the smaller set
+$D_{n+1}$. This is not a defect of the choice of the domains.
+
+\begin{theorem}\label{thm:nogroup}
+Let $n>m\ge0$. No set of real numbers is a group both for $\M{b}{m}$ and for
+$\M{b}{n}$, taken on their natural domains.
+\end{theorem}
+
+\begin{proof}
+Suppose that $S$ is a group for both operations. The neutral element of $S$ for
+$\M{b}{m}$ is idempotent, so it is $I_m$ by
+Theorem~\ref{thm:laws}\ref{it:idem}. Since $\M{b}{n}$ is defined on all of $S$, we have
+$S\subset D_n\subset D_{m+1}$. But $\Ll_m(I_m)=0$ has no logarithm, so
+$I_m\notin D_{m+1}$, a contradiction.
+\end{proof}
+
+For $m=0$ and $n=1$, the theorem says that $0$, the neutral element of addition, is
+outside the multiplicative group. Section~\ref{sec:elements} extends the operation of
+level $n+1$ to $D_n$, where $I_n$ becomes an absorbing element.
+
+\begin{remark}[Negative levels]\label{rem:neglaws}
+The laws pass to the negative levels, with care for existence. Let $k\ge1$ and let
+$x$, $y$ and $z$ be real. The function $\Pp_k$ carries $\M{b}{-k}$ to addition and
+$\M{b}{-k+1}$ to multiplication, whenever the values exist. Hence $\M{b}{-k}$ is
+commutative and has the cancellation property. It is also associative in a strong
+sense: $\bigl(x\M{b}{-k}y\bigr)\M{b}{-k}z$ exists if and only if
+$x\M{b}{-k}\bigl(y\M{b}{-k}z\bigr)$ exists, and then they are equal. Indeed, both exist
+exactly when $\Pp_k(x)+\Pp_k(y)+\Pp_k(z)\in D_k$, because the three terms are positive
+and $D_k$ is an interval. The distributive law
+\[
+  x\M{b}{-k+1}\bigl(y\M{b}{-k}z\bigr)
+  =\bigl(x\M{b}{-k+1}y\bigr)\M{b}{-k}\bigl(x\M{b}{-k+1}z\bigr)
+\]
+holds whenever both sides exist, which is always the case if $b>1$. If $0<b<1$, one
+side can exist without the other: for $b=1/2$, $k=2$, $x=0$ and $y=z=1$, the right-hand
+side is $1$ and the left-hand side does not exist.
+\end{remark}
+
+\begin{remark}[Provenance]
+For base $e$, associativity, commutativity and the distributivity between adjacent
+levels are in Carroll~\cite{Carroll2001}; for $b>1$ see also
+Heiber~\cite{Heiber2026a}. Heiber~\cite{Heiber2026b} proves that the direct
+distributive law fails between levels at distance two or more.
+\end{remark}
+
+All the theorems and corollaries of this section have been checked in Lean~4 with Mathlib,
+for the real numbers. Theorems~\ref{thm:general}, \ref{thm:descent}
+and~\ref{thm:distributive}, Corollary~\ref{cor:product} and parts \ref{it:comm},
+\ref{it:assoc}, \ref{it:cancel} and~\ref{it:idem} of Theorem~\ref{thm:laws} are proved there
+in the abstract setting described after Theorem~\ref{thm:exists-unique}. The laws of the
+negative levels in Remark~\ref{rem:neglaws} have been checked too, with the example in which
+only one side of the distributive law exists.
+
+\input{sec05}
+
+\input{sec06}
+
+\input{sec07}
+
+\input{sec08}
+
+\input{sec09}
+
+\input{sec10}
+
+\input{sec11}
 
 \section*{Use of AI tools}
 Generative AI assistants, among them Claude (Anthropic) and ChatGPT (OpenAI),

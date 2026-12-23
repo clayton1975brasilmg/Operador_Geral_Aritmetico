@@ -1,0 +1,324 @@
+\section{Neutral element, inverse operation, absorbing element}\label{sec:elements}
+
+Addition has the neutral element $0$ and is undone by subtraction. Multiplication has
+the neutral element $1$, is undone by division, and has the absorbing element $0$. This
+section finds the corresponding objects at every level. The base $b$ is fixed, and the
+notation of Section~\ref{sec:general} is kept.
+
+\subsection{The ladder of neutral elements}
+
+A number $w$ of $D_n$ is \emph{neutral} for $\M{b}{n}$ if $x\M{b}{n}w=x$ for every
+$x\in D_n$.
+
+\begin{theorem}\label{thm:neutral}
+Let $n\ge0$.
+\begin{enumerate}[label=\textup{(\alph*)},nosep]
+  \item\label{it:neu1} $I_n=\Pp_n(0)$ is the only neutral element of $\M{b}{n}$.
+  \item\label{it:neu2} $I_0=0$ and $I_{n+1}=b^{I_n}$.
+  \item\label{it:neu3} Different levels have different neutral elements: if
+    $n>m\ge0$, then $I_n\neq I_m$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\ref{it:neu1} By Theorem~\ref{thm:group}, $I_n$ is the neutral element of the group
+$D_n$, and a group has only one. \ref{it:neu2} This is the definition of $\Pp_{n+1}$.
+\ref{it:neu3} If $\Pp_n(0)=\Pp_m(0)$, then $\Pp_{n-m}(0)=0$, because
+$\Pp_n=\Pp_m\circ\Pp_{n-m}$ and $\Pp_m$ is injective. But $n-m\ge1$, and
+$\Pp_{n-m}(0)$ is a power of $b$, which is positive.
+\end{proof}
+
+The neutral elements form a ladder, in which each step is one exponential:
+\[
+  0,\quad 1,\quad b,\quad b^b,\quad b^{b^b},\ \ldots
+\]
+For $b=2$ they are $0,1,2,4,16,65536,\ldots$, and for $b=0.4$ they are
+$0$, $1$, $0.4$, $0.6931\ldots$, $0.5298\ldots$, $0.6153\ldots$ By
+Corollary~\ref{cor:order} the ladder is increasing if $b>1$ and alternating if
+$0<b<1$. By Theorem~\ref{thm:iterates} with $x=0$, it converges if and only if
+$e^{-e}\le b\le e^{1/e}$. By Theorem~\ref{thm:domains}, for $n\ge1$ the neutral element
+$I_{n-1}$ of one level is an endpoint of the domain $D_n$ of the next level. It is
+therefore the first point that is met when the domain is enlarged; we return to it in
+Section~\ref{sec:absorbing}.
+
+\begin{remark}
+Part \ref{it:neu3} is a property of this family and not of all operations. On $\RR$,
+$x+y$ and $\sqrt[3]{x^3+y^3}$ are different operations with the same neutral
+element~$0$.
+\end{remark}
+
+Read downwards, the ladder is $I_{n-1}=\log_bI_n$, and it stops at $I_0=0$, which has no
+real logarithm. This is not an accident of the formula.
+
+\begin{proposition}\label{prop:noneutral}
+Let $k\ge1$. For no real numbers $x$ and $w$ is $x\M{b}{-k}w$ equal to $x$ or to $w$.
+In particular, no real number is neutral, and none is absorbing, at a negative level.
+\end{proposition}
+
+\begin{proof}
+By Corollary~\ref{cor:domains}\ref{it:neg}, $x\M{b}{-k}w=x$ would give
+$\Pp_k(x)+\Pp_k(w)=\Pp_k(x)$, that is, $\Pp_k(w)=0$. But $\Pp_k$ takes only positive
+values, because $k\ge1$. The other case is the same, by commutativity.
+\end{proof}
+
+So the search for neutral elements at the negative levels has to leave the real
+numbers. It is the subject of Sections~\ref{sec:extended} and~\ref{sec:martacomplex}.
+
+\subsection{The inverse operation}
+
+\begin{definition}\label{def:W}
+Let $n$ be an integer, and let $x$ and $y$ be real. We write $x\W{b}{n}y$ for the real
+number $z$ such that
+\[
+  z\M{b}{n}y=x ,
+\]
+if there is exactly one.
+\end{definition}
+
+Since $\M{b}{n}$ is commutative, one inverse operation is enough for each level. Its
+formula is that of $\M{b}{n}$ with a minus sign.
+
+\begin{theorem}\label{thm:W}
+Let $n$ be an integer, and let $x$ and $y$ be real. The equation $z\M{b}{n}y=x$ has at
+most one real solution $z$. It has one if and only if $x$ and $y$ are in $D_{n^+}$ and
+the difference $\Ll_n(x)-\Ll_n(y)$ is in $D_{(-n)^+}$. In that case
+\begin{equation}\label{eq:W}
+  x\W{b}{n}y=\Ll_{-n}\bigl(\Ll_n(x)-\Ll_n(y)\bigr) .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+By Theorem~\ref{thm:general}, the equation says that $z,y\in D_{n^+}$, that
+$s=\Ll_n(z)+\Ll_n(y)$ is in $D_{(-n)^+}$ and that $\Ll_{-n}(s)=x$. Since $\Ll_{-n}$ is a
+bijection from $D_{(-n)^+}$ onto $D_{n^+}$ with inverse $\Ll_n$, the last two conditions
+together say that $x\in D_{n^+}$ and $s=\Ll_n(x)$. So the equation is equivalent to
+$x,y,z\in D_{n^+}$ and $\Ll_n(z)=\Ll_n(x)-\Ll_n(y)$. As $\Ll_n$ maps $D_{n^+}$ bijectively
+onto $D_{(-n)^+}$, there is such a $z$ if and only if the difference is in
+$D_{(-n)^+}$, and then it is unique and given by \eqref{eq:W}.
+\end{proof}
+
+If $n\ge0$, the condition on the difference is empty, and $x\W{b}{n}y$ exists for all $x$
+and $y$ in $D_n$. If $n=-k<0$, the operands are free and the condition is
+$\Pp_k(x)-\Pp_k(y)\in D_k$. This can fail also for $b>1$. At level $-1$,
+\[
+  x\W{b}{-1}y=\log_b(b^x-b^y)\qquad\text{exists if and only if } b^x>b^y .
+\]
+At level $-2$ with $b=2$, $1\W{2}{-2}0=\log_2\log_2(4-2)=0$, while $0\W{2}{-2}1$ does not
+exist.
+
+\begin{corollary}[recurrence]\label{cor:Wrec}
+Let $n\ge0$ and $x,y\in D_n$. Then $b^x\W{b}{n+1}b^y=b^{\,x\W{b}{n}y}$.
+\end{corollary}
+
+\begin{proof}
+$\Ll_{n+1}(b^x)=\Ll_n(x)$, the same holds for $y$, and $\Pp_{n+1}(t)=b^{\Pp_n(t)}$.
+\end{proof}
+
+Thus $\W{b}{n}$ satisfies the recurrence of $\M{b}{n}$. Starting from subtraction, it gives
+division at level $1$.
+
+\begin{proposition}[laws of the inverse operation]\label{prop:Wlaws}
+Let $n\ge0$ and $x,y,z\in D_n$.
+\begin{enumerate}[label=\textup{(\alph*)},nosep]
+  \item\label{it:W1} $\bigl(x\M{b}{n}y\bigr)\W{b}{n}y=x$ and
+    $\bigl(x\W{b}{n}y\bigr)\M{b}{n}y=x$.
+  \item\label{it:W2} $x\W{b}{n}x=I_n$ and $x\W{b}{n}I_n=x$.
+  \item\label{it:W3} $\bigl(x\W{b}{n}y\bigr)\W{b}{n}z=x\W{b}{n}\bigl(y\M{b}{n}z\bigr)$.
+  \item\label{it:W4} $x\W{b}{n}y=y\W{b}{n}x$ if and only if $x=y$.
+  \item\label{it:W5} $\bigl(x\W{b}{n}y\bigr)\W{b}{n}z=x\W{b}{n}\bigl(y\W{b}{n}z\bigr)$ if and
+    only if $z=I_n$.
+  \item\label{it:W6} $x\W{b}{n}y$ is strictly increasing in $x$ and strictly decreasing in
+    $y$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Let $X$, $Y$ and $Z$ be the coordinates at level $n$. Parts \ref{it:W1} to \ref{it:W3} are
+$X+Y-Y=X$, $X-Y+Y=X$, $X-X=0$, $X-0=X$ and $(X-Y)-Z=X-(Y+Z)$. In \ref{it:W4}, $X-Y=Y-X$
+means $X=Y$. In \ref{it:W5}, $X-Y-Z=X-Y+Z$ means $Z=0$. In \ref{it:W6}, $\Ll_n$ and
+$\Pp_n$ are both increasing or both decreasing (Proposition~\ref{prop:derivatives}), and
+$X-Y$ increases with $X$ and decreases with $Y$.
+\end{proof}
+
+So $\W{b}{n}$ is neither commutative nor associative, and $I_n$ is neutral for it only on
+the right.
+
+\subsection{Inverse elements}
+
+For $n\ge0$ and $x\in D_n$, the \emph{inverse} of $x$ at level $n$ is
+\[
+  \V{b}{n}{x}=I_n\W{b}{n}x=\Pp_n\bigl(-\Ll_n(x)\bigr) .
+\]
+It is the inverse of $x$ in the group of Theorem~\ref{thm:group}: the only $w\in D_n$ with
+$x\M{b}{n}w=I_n$.
+
+\begin{corollary}\label{cor:V}
+Let $n\ge0$ and $x,y\in D_n$.
+\begin{enumerate}[label=\textup{(\alph*)},nosep]
+  \item\label{it:V1} $x\W{b}{n}y=x\M{b}{n}\V{b}{n}{y}$.
+  \item\label{it:V2} $\V{b}{n}{\V{b}{n}{x}}=x$.
+  \item\label{it:V3} $\V{b}{n}{x\M{b}{n}y}=\V{b}{n}{x}\M{b}{n}\V{b}{n}{y}$.
+  \item\label{it:V4} $\V{b}{n}{x}=x$ if and only if $x=I_n$.
+  \item\label{it:V5} $\V{b}{n+1}{b^x}=b^{\,\V{b}{n}{x}}$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+In coordinates, the first four are $X-Y=X+(-Y)$, $-(-X)=X$, $-(X+Y)=(-X)+(-Y)$, and the
+fact that $-X=X$ only for $X=0$. The last is Corollary~\ref{cor:Wrec} with $b^{I_n}=I_{n+1}$.
+\end{proof}
+
+Table~\ref{tab:inverse} gives the first levels. At level $1$ the base disappears, as in
+multiplication. For $0<b<1$ nothing changes: with $b=1/2$,
+$\tfrac14\W{\tfrac12}{2}\tfrac18=(\tfrac12)^{2/3}=0.6299\ldots$, which is in
+$D(\tfrac12,2)=(0,1)$.
+
+\begin{table}[t]
+\centering
+\caption{The inverse operation and the inverse element at the levels $0$ to $3$. The last
+two columns have $b=2$.}\label{tab:inverse}
+\begin{tabular}{@{}clccc@{}}
+\toprule
+Level & $x\W{b}{n}y$ & $\V{b}{n}{x}$ & $256\W{2}{n}16$ & $\V{2}{n}{16}$\\
+\midrule
+$0$ & $x-y$ & $-x$ & $240$ & $-16$\\
+$1$ & $x/y$ & $1/x$ & $16$ & $1/16$\\
+$2$ & $b^{\log_bx/\log_by}$ & $b^{1/\log_bx}$ & $4$ & $1.1892\ldots$\\
+$3$ & $\Pp_2\bigl(\Ll_2(x)/\Ll_2(y)\bigr)$ & $\Pp_2\bigl(1/\Ll_2(x)\bigr)$ & $7.1029\ldots$ &
+  $2.6651\ldots$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{The root and the logarithm}
+
+The ordinary power is not commutative, and so it has two inverse operations: the root,
+which recovers the base of the power, and the logarithm, which recovers the exponent. Both
+come from the single operation $\W{b}{2}$.
+
+\begin{proposition}\label{prop:rootlog}
+Let $x,w\in D_2$ and $y>0$. Then
+\[
+  x\W{b}{2}b^y=x^{1/y}\qquad\text{and}\qquad \log_b\bigl(x\W{b}{2}w\bigr)=\log_wx .
+\]
+\end{proposition}
+
+\begin{proof}
+As $b^y\in D_2$, the first value is $b^{\log_bx/y}=x^{1/y}$. The second is
+$\log_bx/\log_bw=\log_wx$.
+\end{proof}
+
+For example, $8\W{2}{2}2^3=2$ is the cube root of $8$, and $8\W{2}{2}4=2^{3/2}$, where
+$3/2=\log_48$.
+
+\subsection{Extension of the domain and the absorbing element}\label{sec:absorbing}
+
+On a set $S$ on which $\M{b}{n}$ is defined for all pairs, an element $A$ is
+\emph{absorbing} if $x\M{b}{n}A=A$ for every $x\in S$. There is at most one: if $A$ and
+$A'$ are absorbing, then $A\M{b}{n}A'$ is equal to both.
+
+\begin{proposition}\label{prop:noabs}
+For $n\ge0$, $\M{b}{n}$ has no absorbing element on its natural domain $D_n$.
+\end{proposition}
+
+\begin{proof}
+If $x\M{b}{n}A=A$ for one $x\in D_n$, then $\Ll_n(x)+\Ll_n(A)=\Ll_n(A)$, so
+$\Ll_n(x)=0$ and $x=I_n$. But $D_n$ has other elements.
+\end{proof}
+
+At level $1$ this is no contradiction with $x\cdot0=0$, since $0$ is not in
+$D_1=(0,\infty)$. To find the absorbing element, one has to enlarge the domain. For
+$n\ge1$, Corollary~\ref{cor:product} gives
+\begin{equation}\label{eq:extension}
+  x\M{b}{n}y=\Pp_{n-1}\bigl(\Ll_{n-1}(x)\cdot\Ll_{n-1}(y)\bigr)\qquad(x,y\in D_n),
+\end{equation}
+where both factors are positive. The right-hand side makes sense for factors of any sign,
+that is, for all $x$ and $y$ in the larger set $D_{n-1}$. We call it the \emph{extended
+operation} of level $n$. In the rest of this subsection, $\M{b}{n}$ with $n\ge1$ also denotes
+the extended operation, which agrees with the former one on $D_n$; in the other sections the
+natural domain is kept. At level
+$1$ the extended operation is the multiplication of all real numbers. At level $2$ it is
+$b^{\log_bx\,\log_by}$ for all $x,y>0$.
+
+\begin{theorem}[absorbing element]\label{thm:absorbing}
+Let $n\ge1$. The extended operation of level $n$ has exactly one absorbing element, and it is
+$I_{n-1}$, the neutral element of the previous level.
+\end{theorem}
+
+\begin{proof}
+$I_{n-1}$ is in $D_{n-1}$, and $\Ll_{n-1}(I_{n-1})=0$. Hence, for every $x\in D_{n-1}$,
+$x\M{b}{n}I_{n-1}=\Pp_{n-1}\bigl(\Ll_{n-1}(x)\cdot0\bigr)=\Pp_{n-1}(0)=I_{n-1}$. We have seen
+that there is at most one.
+\end{proof}
+
+The absorbing elements of the levels $1$, $2$, $3$ and $4$ are thus $0$, $1$, $b$ and $b^b$.
+For instance, $16\M{2}{3}2=\Pp_{2,2}(2\cdot0)=2$. The extension also puts two neighbouring
+levels on the same set.
+
+\begin{theorem}\label{thm:field}
+Let $n\ge0$. The set $D_n$, with $\M{b}{n}$ as addition and the extended operation
+$\M{b}{n+1}$ as multiplication, is a field, and $\Ll_n$ is an isomorphism from it onto the
+field $\RR$. Its zero is $I_n$ and its unit is $I_{n+1}$.
+\end{theorem}
+
+\begin{proof}
+$\Ll_n$ is a bijection from $D_n$ onto $\RR$. It carries $\M{b}{n}$ to addition
+(Theorem~\ref{thm:group}) and, by \eqref{eq:extension} with $n+1$ in the place of $n$, it
+carries the extended $\M{b}{n+1}$ to multiplication. The numbers $0$ and $1$ correspond to
+$\Pp_n(0)=I_n$ and $\Pp_n(1)=\Pp_n(b^0)=I_{n+1}$.
+\end{proof}
+
+This does not contradict Theorem~\ref{thm:nogroup}. In a field, too, the zero has to be
+removed before multiplication gives a group.
+
+\begin{corollary}\label{cor:fieldlaws}
+Let $n\ge1$. On $D_{n-1}$, with the extended operation $\M{b}{n}$:
+\begin{enumerate}[label=\textup{(\alph*)},nosep]
+  \item\label{it:F1} if $y\neq I_{n-1}$, the only solution of $z\M{b}{n}y=x$ is
+    $z=\Pp_{n-1}\bigl(\Ll_{n-1}(x)/\Ll_{n-1}(y)\bigr)$;
+  \item\label{it:F2} if $y=I_{n-1}$, every $z$ is a solution when $x=I_{n-1}$, and no $z$ is a
+    solution when $x\neq I_{n-1}$;
+  \item\label{it:F3} exactly two elements are equal to their own inverse at level $n$, namely $I_n$ and
+    $\Pp_{n-1}(-1)$;
+  \item\label{it:F4} $\V{b}{n-1}{x}\M{b}{n}\V{b}{n-1}{y}=x\M{b}{n}y$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+By Theorem~\ref{thm:field} with $n-1$ in the place of $n$, these are statements about real
+numbers $X$, $Y$ and $Z$: the equation $ZY=X$ with $Y\neq0$; the equation $Z\cdot0=X$; the
+solutions of $1/X=X$; and the rule $(-X)(-Y)=XY$.
+\end{proof}
+
+At level $1$, \ref{it:F1} is the division of real numbers, \ref{it:F2} describes $0/0$ and
+$x/0$, \ref{it:F3} gives $1$ and $-1$, and \ref{it:F4} is the rule of signs. At level $2$,
+\ref{it:F3} gives $b$ and $1/b$, and \ref{it:F4} says that the value does not change when both
+operands are replaced by their reciprocals.
+
+Part \ref{it:F2} shows the cost of the absorbing element. From the value
+$x\M{b}{n}I_{n-1}=I_{n-1}$ the operand $x$ cannot be recovered. This loss of information is what
+the Marta complex numbers are meant to avoid.
+
+\begin{remark}[Level $0$]\label{rem:levelzero}
+Addition has no absorbing element on $\RR$. It has one after a single infinity is added:
+$x+(-\infty)=-\infty$ on $\RR\cup\{-\infty\}$, and likewise with $+\infty$. Addition does not
+say which of the two should be chosen, but the ladder does. If the rule of
+Theorem~\ref{thm:absorbing} is to hold at level $0$, the absorbing element must be the neutral
+element of level $-1$, that is, $\log_b0$, which as a limit is $-\infty$ if $b>1$ and $+\infty$ if
+$0<b<1$. Section~\ref{sec:extended} makes this precise.
+\end{remark}
+
+\begin{remark}[Provenance]
+Carroll~\cite{Carroll2001} gives the neutral elements of the levels $-1$ to $3$ for base $e$.
+For $b>1$, the neutral and the absorbing elements of the first levels, and the fact that the
+neutral element of one level is the absorbing element of the next, are in
+Heiber~\cite{Heiber2026a}. The formula of $\W{b}{n}$ follows directly
+from the general formula. We claim no originality for this section.
+\end{remark}
+
+All the theorems, propositions and corollaries of this section have been checked in Lean~4
+with Mathlib, for the real numbers. Theorem~\ref{thm:neutral},
+Proposition~\ref{prop:noneutral}, the case $n\ge0$ of Theorem~\ref{thm:W},
+Proposition~\ref{prop:noabs}, the absorbing property in Theorem~\ref{thm:absorbing} and the
+distributive law in Theorem~\ref{thm:field} are proved there in the abstract setting
+described after Theorem~\ref{thm:exists-unique}.

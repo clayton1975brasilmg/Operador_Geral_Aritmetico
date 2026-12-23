@@ -14,9 +14,28 @@ ORCID: https://orcid.org/0009-0006-3719-4867
 - Final mathematical and editorial review.
 - Independent verification of selected proofs.
 - Bibliographic verification.
-- Reproducible Lean 4 environment.
-- Final LaTeX compilation.
 - Preparation for Zenodo and arXiv submission.
+
+## [v12] - 2026-12-23 (draft)
+
+### Manuscript
+
+- 63-page English manuscript.
+- Paragraphs on the Lean formalization added to Sections 2 to 8, 10 and 11.
+- Section 10: the axial convention holds for every nonzero real number, and
+  the step from level -1 to level 0 was added.
+- Section 10, "The price": the example now holds for every base. It compares
+  the layered neutral elements of levels -3 and -4.
+- Notation: the letter q no longer appears in Section 6 (now eta), in the proof
+  of Theorem B (now 1 - p) or in the proof of Theorem 8.12 (now rho^m).
+
+### Formalization
+
+- Lean 4 source containing 680 theorem declarations.
+- All numbered results of the paper are formalized, with the exceptions listed
+  in README.md and in Section 11.5 of the paper.
+- Lake project with fixed versions of Lean and Mathlib, an axiom audit
+  (lean/Audit.lean) and the record of a build from source (lean/registro).
 
 ## [v11] - 2026-12-22
 

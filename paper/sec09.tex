@@ -1,0 +1,366 @@
+\section{The operator on the extended complex numbers}\label{sec:extended}
+
+On the real numbers the operation $\M{b}{n}$ has exactly one neutral element for each $n\ge0$ and none for $n<0$
+(Theorem~\ref{thm:neutral} and Proposition~\ref{prop:noneutral}). The neutral elements form a ladder: $I_0=0$ and
+$I_{n+1}=b^{I_n}$. To go down the ladder one has to compute $\log_b0$, then $\log_b\log_b0$, and so on, and the first step already
+fails. This section asks how far one can go down when infinite and complex numbers are allowed. The answer is
+Theorem~\ref{thm:E}: two or three levels, and no more.
+
+The base is still real, $b>0$ and $b\neq1$, and we write $\lambda=\ln b$ and $E(z)=b^z$.
+
+\subsection{The set and the three pieces}
+
+\begin{definition}\label{def:CCbar}
+$\overline{\CC}$ is the set of the points $z=a+ci$ with $a,c\in[-\infty,+\infty]$.
+\end{definition}
+
+It contains $\CC$, the four infinities of the axes $\pm\infty$ and $\pm i\infty$, the points with one finite and one infinite
+coordinate, and the four \emph{corners} $\pm\infty\pm i\infty$. Only the rectangular form $(a,c)$ is kept. A computation whose
+result is not a single point of $\overline{\CC}$ has no value. To define $\M{b}{n}$ we need an addition, an exponential and a
+logarithm.
+
+\begin{itemize}[nosep]
+  \item \emph{Addition.} It is made on each axis separately. An infinite coordinate absorbs a finite one, and $\infty-\infty$ has no
+    value.
+  \item \emph{Exponential.} $b^{a+ci}$ has radius $b^a$ and angle $\lambda c$. If the radius is $0$, the value is $0$ for every $c$,
+    finite or infinite. If the radius is infinite and $c$ is finite, the value is the limit with $c$ fixed: the real part is $+\infty$,
+    $-\infty$ or $0$ according to the sign of $\cos(\lambda c)$, and the imaginary part according to the sign of $\sin(\lambda c)$. If
+    $c=\pm\infty$ and the radius is not $0$, the angle is unknown and there is no value.
+  \item \emph{Logarithm.} $\log_bz=\log_b|z|+i\theta/\lambda$, where $\theta\in(-\pi,\pi]$ is the angle of $z$. For $c$ finite, the angle
+    of $+\infty+ci$ is $0$ and that of $-\infty+ci$ is $\pi$. For $a$ finite, the angle of $a\pm i\infty$ is $\pm\pi/2$. The number $0$ and
+    the corners have no logarithm, because their direction is unknown.
+\end{itemize}
+
+The radius $b^a$ is $0$ when $a=-\infty$ and $b>1$, or $a=+\infty$ and $0<b<1$, and it is infinite in the two opposite cases. The
+logarithm of an infinite point, when it exists, has an infinite real part and a finite imaginary part.
+
+\begin{definition}\label{def:extop}
+In $\overline{\CC}$, level $0$ is the addition. For $n\ge1$, $u\M{b}{n}v=b^{\,\log_bu\M{b}{n-1}\log_bv}$. For $n\le-1$,
+$x\M{b}{n}y=\log_b\bigl(b^x\M{b}{n+1}b^y\bigr)$. The operation exists when all the steps have a value.
+\end{definition}
+
+Here the ascent and the descent are the definition, and not the short recurrence \eqref{eq:rec}, because $\log_b(b^x)=x$ can fail:
+with $b=e$ and $x=1+2\pi i$, $\log_b(b^x)=1$. For real operands for which the real operation exists, all the steps stay in the real
+numbers, and the value is that of the previous sections.
+
+We write $\Pp_k(z)$ for $E$ applied $k$ times and $\Ll_k(z)$ for the logarithm applied $k$ times, when the steps have values. Then,
+for $k\ge1$,
+\begin{equation}\label{eq:extneg}
+  x\M{b}{-k}y=\Ll_k\bigl(\Pp_k(x)+\Pp_k(y)\bigr) .
+\end{equation}
+
+\paragraph{Turns.} The logarithm can also be taken with an integer $m$ of additional turns: $\log_bz+2\pi mi/\lambda$. We write
+$\Ll_{k\,|\,m_1,\ldots,m_k}$ for the iterated logarithm with $m_j$ turns at the $j$-th application, and omit the indices when they
+are all $0$. The exponential has no such index here, because $\overline{\CC}$ has no place to keep the turns of a value.
+
+\begin{proposition}[inversion]\label{prop:extinv}
+Let $k\ge1$.
+\begin{enumerate}[label=\textup{(\alph*)},nosep]
+  \item\label{it:extinv1} If $w$ is a nonzero complex number and $z=\Ll_{k\,|\,m_1,\ldots,m_k}(w)$ exists, then $\Pp_k(z)=w$, whatever
+    the indices are.
+  \item\label{it:extinv2} If $z$ is a complex number, then $\Ll_k(\Pp_k(z))=z$ if and only if at each of the $k$ steps the angle
+    $\lambda\operatorname{Im}(\cdot)$ of the exponential is in $(-\pi,\pi]$. For every $z$ there are indices with
+    $\Ll_{k\,|\,m_1,\ldots,m_k}(\Pp_k(z))=z$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\ref{it:extinv1} The exponential undoes every branch of the logarithm. \ref{it:extinv2} The exponential of a complex number is not
+$0$, so all the steps exist. For complex $u$, the principal logarithm of $b^u$ is $u+2\pi ji/\lambda$, where $j$ is the integer that
+brings $\lambda\operatorname{Im}(u)+2\pi j$ into $(-\pi,\pi]$, the unwinding number of Corless and Jeffrey~\cite{CorlessJeffrey1996} up to
+notation. If $j=0$ at each step, the logarithms return $z$. If not, take the first logarithm, in the order in which they are applied, with
+$j\neq0$, and let $u$ be the number that it should return. It returns $u+2\pi ji/\lambda\neq u$. If the remaining logarithms led to $z$ after
+all, applying $E$ to $z$ as many times as there are remaining logarithms would give $u+2\pi ji/\lambda$, by \ref{it:extinv1}, and also $u$, a
+contradiction. With the index $-j$ at each step, the logarithms return $z$.
+\end{proof}
+
+\subsection{Neutral elements}\label{sec:extneutral}
+
+A \emph{neutral element for the reals} at level $n$ is a point $w$ of $\overline{\CC}$ with $x\M{b}{n}w=x$ for every real $x$.
+
+\begin{lemma}\label{lem:root}
+Let $k\ge1$ and $w\in\overline{\CC}$. Then $w$ is neutral for the reals at level $-k$ if and only if $\Pp_k(w)=0$.
+\end{lemma}
+
+\begin{proof}
+If $\Pp_k(w)=0$, the sum in \eqref{eq:extneg} is $\Pp_k(x)$, and $k$ real logarithms return $x$. Conversely, let $x$ be real and let
+$x\M{b}{-k}w=x$. Put $S=\Pp_k(x)+\Pp_k(w)$. The logarithm of an infinite point is infinite when it exists. As $x$ is finite, $S$ and all the
+intermediate values are finite, and they are not $0$, since $0$ has no logarithm. By
+Proposition~\ref{prop:extinv}\ref{it:extinv1}, $S=\Pp_k(x)$. As $\Pp_k(x)$ is finite, $\Pp_k(w)=0$.
+\end{proof}
+
+So a neutral element is a point that $k$ exponentials take to $0$. No complex number is such a point, because $b^z\neq0$ for $z\in\CC$.
+Neutral elements at the negative levels must be infinite.
+
+\begin{theorem}\label{thm:extneutral}
+The points of $\overline{\CC}$ that are neutral for the reals at level $-k$, $k\ge1$, are exactly those of Table~\ref{tab:extneutral}.
+\end{theorem}
+
+\begin{table}[ht]
+\centering
+\caption{All the neutral elements for the reals at the negative levels in $\overline{\CC}$.}\label{tab:extneutral}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Base & Level & Neutral elements\\
+\midrule
+$b>1$ & $-1$ & $-\infty+ci$, with any $c\in[-\infty,+\infty]$\\
+& $-2$ & $+\infty+ci$, with $c$ finite and $\cos(\lambda c)<0$\\
+& $-3,-4,\ldots$ & none\\
+\midrule
+$0<b<1$ & $-1$ & $+\infty+ci$, with any $c\in[-\infty,+\infty]$\\
+& $-2$ & $-\infty+ci$, with $c$ finite and $\cos(\lambda c)>0$\\
+& $-3$ & $-\infty+ci$, with $\lambda c$ an odd multiple of $\pi$\\
+& $-4,-5,\ldots$ & none\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proof}
+Let $N_k$ be the set of the points $w$ with $\Pp_k(w)=0$. By Lemma~\ref{lem:root}, these are the neutral elements of level $-k$. Then
+$N_1$ is the set of the points with $E(w)=0$, and $w\in N_{k+1}$ if and only if $E(w)\in N_k$. From the rules of the exponential we
+use two facts:
+\begin{enumerate}[label=\textup{(\roman*)},nosep]
+  \item $E(w)=0$ if and only if the radius is $0$;
+  \item if $E(w)$ is infinite, then the radius is infinite, $c$ is finite, the real part of $E(w)$ has the sign of $\cos(\lambda c)$, and its
+    imaginary part is $0$ or $\pm\infty$.
+\end{enumerate}
+
+\emph{The case $b>1$.} By (i), $N_1$ is the set of the $-\infty+ci$. The points of $N_1$ are infinite, so $E(w)\in N_1$ means that $w=+\infty+ci$
+with $c$ finite and $\cos(\lambda c)<0$. This is $N_2$. If $w\in N_3$, then $E(w)=+\infty+c'i$ with $c'$ finite and $\cos(\lambda c')<0$. By (ii),
+$c'=0$, and $\cos0=1$, a contradiction. So $N_3$ is empty, and then so are all the following ones.
+
+\emph{The case $0<b<1$.} Now $N_1$ is the set of the $+\infty+ci$, and the radius is infinite when the real part is $-\infty$. So
+$E(w)\in N_1$ means that $w=-\infty+ci$ with $c$ finite and $\cos(\lambda c)>0$. This is $N_2$. Next, $E(w)\in N_2$ means that
+$E(w)=-\infty+c'i$ with $c'$ finite and $\cos(\lambda c')>0$. By (ii), $c'=0$, which satisfies the condition, and $w=-\infty+ci$ with
+$\sin(\lambda c)=0$ and $\cos(\lambda c)<0$. This is $N_3$. If $w\in N_4$, then $E(w)=-\infty+c'i$ with $\lambda c'$ an odd multiple of $\pi$, so
+$c'$ is finite and not $0$, against (ii). So $N_4$ is empty, and so are the following ones.
+\end{proof}
+
+This proves Theorem~\ref{thm:E}. For example, with $b=2$ and $w=+\infty+(\pi/\ln2)i$ we have $2^w=-\infty$ and $2^{-\infty}=0$, so that
+$x\M{2}{-2}w=\log_2\log_2\bigl(2^{2^x}+0\bigr)=x$ for every real $x$.
+
+\begin{corollary}[extended real line]\label{cor:extreal}
+Among the points of $[-\infty,+\infty]$, the neutral elements for the reals at the negative levels are $-\infty$ at level $-1$ if $b>1$, and
+$+\infty$ at level $-1$ and $-\infty$ at level $-2$ if $0<b<1$. The points $A\in[-\infty,+\infty]$ with $x\M{b}{-k}A=A$ for every real $x$ are $+\infty$,
+at every level $-k$, if $b>1$, and $-\infty$, at level $-1$ only, if $0<b<1$.
+\end{corollary}
+
+\begin{proof}
+For the neutral elements, take $c=0$ in Table~\ref{tab:extneutral}. Now let $x\M{b}{-k}A=A$ for every real $x$. If $A$ is real,
+Proposition~\ref{prop:extinv}\ref{it:extinv1} gives $\Pp_k(x)+\Pp_k(A)=\Pp_k(A)$, which is false, because $\Pp_k(x)>0$. So $A$ is
+infinite. The logarithms of a complex number, when they exist, are complex numbers. Hence the sum, and with it $\Pp_k(A)$, is infinite. For
+$b>1$, $E(-\infty)=0$ and $E(+\infty)=+\infty$. So $A=+\infty$, which satisfies the condition, because the logarithm of $+\infty$ is $+\infty$. For
+$0<b<1$, $E(-\infty)=+\infty$ and $E(+\infty)=0$, and the next values are finite. So $k=1$ and $A=-\infty$, which satisfies the condition,
+because the logarithm of $+\infty$ is now $-\infty$.
+\end{proof}
+
+\paragraph{The ladder.} Choosing one neutral element at each level, the ladder continues to go up: for $b>1$,
+\[
+  +\infty+\frac{\pi}{\lambda}\,i\ \longmapsto\ -\infty\ \longmapsto\ 0\ \longmapsto\ 1\ \longmapsto\ b\ \longmapsto\ \cdots
+\]
+under $E$, and for $0<b<1$,
+\[
+  -\infty+\frac{\pi}{\lambda}\,i\ \longmapsto\ -\infty\ \longmapsto\ +\infty\ \longmapsto\ 0\ \longmapsto\ 1\ \longmapsto\ \cdots
+\]
+In any set to which $E$ extends, such a ladder has distinct steps.
+
+\begin{proposition}\label{prop:ladder}
+Let $E$ be extended to a set that contains $\RR$, let $K\ge0$, and let $(I_n)_{n\ge-K}$ be elements of this set with $I_0=0$ and
+$E(I_n)=I_{n+1}$ for all $n\geq-K$. Then $I_m\neq I_n$ for $m\neq n$.
+\end{proposition}
+
+\begin{proof}
+Let $m<n$ and $I_m=I_n$. If $m\ge0$, this contradicts Theorem~\ref{thm:neutral}. If $m<0$, we apply $E$ to both sides $-m$ times and get
+$I_0=I_{n-m}$. But $I_0=0$, and $I_{n-m}=\Pp_{n-m}(0)$ is a positive number, because $n-m\ge1$.
+\end{proof}
+
+So, when the same point is proposed as the neutral element of two levels, no ladder passes through it. This is what happens for $b>1$ with
+$+\infty$ below level $-2$, as we shall see in Section~\ref{sec:approx}.
+
+\paragraph{Neutral for which numbers?} The points of Table~\ref{tab:extneutral} are neutral for the real numbers. For a complex number $z$ and
+$w\in N_k$, $z\M{b}{-k}w=\Ll_k(\Pp_k(z))$, and this is $z$ exactly under the condition of
+Proposition~\ref{prop:extinv}\ref{it:extinv2}. At level $-1$ the condition is $\lambda\operatorname{Im}(z)\in(-\pi,\pi]$. At level $-2$ this is not enough: with $b=e$,
+$w=+\infty+\pi i$ and $z=\ln\frac{5\pi}2+\frac\pi2i$, we have $e^z=\frac{5\pi}2i$ and $e^{e^z}=i$, and the value is $z-\ln5$.
+
+Two neutral elements cannot be combined: the sum in \eqref{eq:extneg} is $0+0=0$, which has no logarithm. For this reason there is no
+contradiction in having many of them at one level.
+
+\subsection{Absorbing elements}
+
+\begin{theorem}\label{thm:fourabsorbing}
+Let $b>1$. The points $A$ of $\overline{\CC}$ with $x\M{b}{-1}A=A$ for every real $x$ are exactly the four points
+\[
+  +\infty,\qquad +\infty+\frac{\pi}{2\lambda}\,i,\qquad +\infty+\frac{\pi}{\lambda}\,i,\qquad +\infty-\frac{\pi}{2\lambda}\,i .
+\]
+For $0<b<1$ they are the same with $-\infty$ in the place of $+\infty$.
+\end{theorem}
+
+\begin{proof}
+Let $A=a+ci$. If $A$ is a complex number, then $x\M{b}{-1}A=A$ would give $b^x+b^A=b^A$, which is false. If the radius of $b^A$ is $0$, the
+value is $x$, and not $A$. If $c=\pm\infty$ and the radius is not $0$, $b^A$ has no value. There remain the points with infinite radius and $c$
+finite. If $\lambda c$ is not a multiple of $\pi/2$, then $b^A$ is a corner, the sum with $b^x$ is a corner, and it has no logarithm. If
+$\lambda c$ is a multiple of $\pi/2$, then $b^A$ is one of the four infinities of the axes. The sum with the real number $b^x$ has the same angle
+$\theta_0\in\{0,\pi/2,\pi,-\pi/2\}$, and its logarithm is $a+(\theta_0/\lambda)i$, with $a=+\infty$ if $b>1$ and $a=-\infty$ if $0<b<1$. It is equal
+to $A$ if and only if $\lambda c=\theta_0$.
+\end{proof}
+
+These are the logarithms of the four infinities of the axes. Usually an absorbing element is unique, because two of them would have to
+absorb each other. Here the operation between two of the four need not exist: for $+\infty$ and $+\infty+(\pi/\lambda)i$, with $b>1$, the sum is
+$(+\infty)+(-\infty)$.
+
+\subsection{Approximate neutral elements at every level}\label{sec:approx}
+
+Below the levels of Table~\ref{tab:extneutral} there is no exact neutral element in $\overline{\CC}$. There are, however, families of complex
+numbers that become neutral in the limit, at every negative level.
+
+\begin{theorem}\label{thm:approx}
+Let $k\ge1$, and let $w$ tend to $0$ through nonzero complex numbers, with any angles. Let $Z(w)=\Ll_{k\,|\,m_1,\ldots,m_k}(w)$, where the integers
+$m_j$ may depend on $w$. Then $Z(w)$ exists for all small $w$, and for every real $x$
+\[
+  x\M{b}{-k}Z(w)\longrightarrow x\qquad(w\to0) .
+\]
+\end{theorem}
+
+\begin{proof}
+Let $Z_j$ be the value after the $j$-th logarithm. The construction stops only if $Z_j=0$ for some $j$ with $1\le j<k$. Then
+$Z_1=\Pp_{j-1}(0)$, by Proposition~\ref{prop:extinv}\ref{it:extinv1}, which is one of finitely many fixed numbers. But
+$|Z_1|\ge\bigl|\log_b|w|\bigr|\to\infty$. So $Z(w)$ exists for small $w$, and $\Pp_k(Z(w))=w$. The sum in
+\eqref{eq:extneg} is $\Pp_k(x)+w$. At the point $\Pp_k(x)$ of $D(b,k)$ the successive real logarithms are $\Pp_{k-1}(x),\ldots,\Pp_0(x)$, and
+all but the last are positive, so $\Ll_k$ is continuous in a complex neighbourhood of it. Hence the value tends to $\Ll_k(\Pp_k(x))=x$.
+\end{proof}
+
+A family is not a point. If $w$ is real and positive and all the indices are $0$, the limits of $Z(w)$ in $\overline{\CC}$ are, for the levels
+$-1$, $-2$, $-3$,
+\[
+  -\infty,\quad +\infty+\tfrac\pi\lambda i,\quad +\infty\qquad(b>1),\qquad\qquad
+  +\infty,\quad -\infty,\quad -\infty+\tfrac\pi\lambda i\qquad(0<b<1) .
+\]
+Each of them is the exact neutral element of its level, with one exception. For $b>1$, the limit at level $-3$, and at every level below it, is
+$+\infty$, which by Corollary~\ref{cor:extreal} is the absorbing element. The family is neutral in the limit, but its limit point absorbs. What
+separates the two is the ratio between the finite imaginary part and the infinite real part of $Z(w)$, an angle that tends to $0$, and
+$\overline{\CC}$ does not record it.
+
+\subsection{Opposites, complex values and complex operands}
+
+With complex numbers, the equation that fails on the real line at the negative levels gets a half answer.
+
+\begin{proposition}[opposites]\label{prop:opposite}
+Let $k\ge1$ and let $x$ be real. The number $V=\Ll_k\bigl(-\Pp_k(x)\bigr)$ exists. It is a complex number, it is not real, and
+$\Pp_k(V)=-\Pp_k(x)$. At level $-1$, $V=x+(\pi/\lambda)i$.
+\end{proposition}
+
+\begin{proof}
+Suppose that one of the successive logarithms of $-\Pp_k(x)$ is real. Applying $E$ to it, once or more times, gives a positive number, and by
+Proposition~\ref{prop:extinv}\ref{it:extinv1} it gives $-\Pp_k(x)<0$ in the end. This is a contradiction. So no logarithm is real, none
+is $0$, and all exist. For $k=1$, $\log_b(-b^x)=x+(\pi/\lambda)i$.
+\end{proof}
+
+Thus $V$ cancels the sum: $\Pp_k(x)+\Pp_k(V)=0$. But $x\M{b}{-k}V$ would be a logarithm of $0$, and it has no value in $\overline{\CC}$.
+The opposite exists and does not lead to the neutral element.
+
+We now return to the bases of Section~\ref{sec:fractional}, where many real pairs are not admissible. In $\overline{\CC}$ the value nearly always exists.
+
+\begin{theorem}\label{thm:complexvalues}
+Let $b$ be a base, $k\ge1$, $x$ and $y$ real, and $s=\Pp_k(x)+\Pp_k(y)$.
+\begin{enumerate}[label=\textup{(\alph*)},nosep]
+  \item\label{it:cv1} $x\M{b}{-k}y$ has a value in $\overline{\CC}$ if and only if $s$ is none of the numbers $I_1,\ldots,I_{k-1}$. The value is a
+    complex number.
+  \item\label{it:cv2} The value is real if and only if $s\in D(b,k)$, and then it is the value of the real operation.
+  \item\label{it:cv3} If the first logarithm is taken with an index $m\neq0$, the value exists for all real $x$ and $y$ and is never real.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+A logarithm, in any branch, of a complex number that is not a positive real number is not real, because its exponential would be positive. The
+same holds for the logarithm of a positive number with index $m\neq0$. So, once one of the successive logarithms of $s$ is not real, none of the
+following ones is real or $0$, and all exist. This proves \ref{it:cv3}. For \ref{it:cv1}, a step fails only if the $j$-th logarithm is
+$0$ for some $j<k$, and then $s=\Pp_j(0)=I_j$ by Proposition~\ref{prop:extinv}\ref{it:extinv1}. Here $j\ge1$, because $s>0$. Conversely, if
+$s=I_j$ with $1\le j<k$, the $j$-th logarithm is $0$. For \ref{it:cv2}, if the value is a real number $r$, then $s=\Pp_k(r)\in D(b,k)$, and if
+$s\in D(b,k)$, all the logarithms are real.
+\end{proof}
+
+For example, $1\M{\tfrac12}{-2}1$, which does not exist on the real numbers (Example~\ref{ex:values}), has the value $1-(\pi/\ln2)i$. For real
+operands, the number $1/16$ of Theorem~\ref{thm:threshold} is therefore the border of the real values, and not of the existence of the operation: for
+$b>1/16$, no real pair has a real value from level $-K(b)$ on, but nearly every pair has a complex value.
+
+With complex operands, this border disappears.
+
+\begin{theorem}\label{thm:complexoperands}
+Let $b$ be a base, $k\ge1$ and $r$ a real number. There are complex numbers $x$ and $y$ with $x\M{b}{-k}y=r$. With $s=\Pp_k(r)$, one can take
+\[
+  x=\Ll_k(w)\qquad\text{and}\qquad y=\Ll_k(s-w)
+\]
+for every complex $w$ such that neither $w$ nor $s-w$ is one of the numbers $0,I_1,\ldots,I_{k-1}$.
+\end{theorem}
+
+\begin{proof}
+As in the previous proof, $\Ll_k(w)$ exists for every complex $w$ that is not $0$ or some $I_j$ with $1\le j<k$. By
+Proposition~\ref{prop:extinv}\ref{it:extinv1}, $\Pp_k(x)=w$ and $\Pp_k(y)=s-w$. The sum is $s=\Pp_k(r)$, and $k$ real logarithms return $r$.
+\end{proof}
+
+In particular, $x=y=\Ll_k(s/2)$ serves when $s/2$ is not one of the excluded numbers. For instance, in base $1/2$ no real pair is admissible at
+level $-3$. But with $r=0$ we have $s=I_3=1/\sqrt2$, and $x=y=\Ll_3(s/2)=0.7735\ldots-4.5323\ldots\,i$ gives $x\M{\tfrac12}{-3}x=0$. So
+Theorem~\ref{thm:threshold} does not say that real values disappear below some level. It says that real operands no longer reach them.
+
+\subsection{What the principal logarithm loses}\label{sec:principal}
+
+On the positive levels the extension to complex numbers also has a price. Take the extended operation of level $2$ of
+Section~\ref{sec:absorbing}, now with the principal logarithm:
+\[
+  x\circ y=b^{\,\log_bx\,\log_by},\qquad x,y\in\CC\setminus\{0\} .
+\]
+It is commutative, $b$ is neutral, $1$ is absorbing, and $x\circ b^m=x^m$ for every integer $m$, also when $x$ is negative or complex. But it is no
+longer associative. With $b=2$,
+\[
+  \bigl((-1)\circ4\bigr)\circ\sqrt2=1\circ\sqrt2=1,\qquad (-1)\circ\bigl(4\circ\sqrt2\bigr)=(-1)\circ2=-1 .
+\]
+Nor does it distribute over multiplication: $(-1)\circ\bigl((-1)(-1)\bigr)=(-1)\circ1=1$, but
+$\bigl((-1)\circ(-1)\bigr)^2=e^{-2\pi^2/\ln2}$, about $4.29\cdot10^{-13}$. The cause is the same in both cases: the exponential forgets the turns of
+the angle, and the principal logarithm cannot recover them. In the last example, $\log_b\bigl((-1)(-1)\bigr)=\log_b1=0$, and not $2\pi i/\lambda$.
+
+At level $-1$ the same loss is visible in the simplest computation. For a complex $z$ we have
+$z\M{b}{-1}z=\log_b2+\log_b(b^z)$. By Proposition~\ref{prop:extinv}, the value is $z+\log_b2$ if $\lambda\operatorname{Im}(z)\in(-\pi,\pi]$, and differs from it by a nonzero multiple of $2\pi i/\lambda$ if not.
+
+\subsection{What is still missing}\label{sec:missing}
+
+Table~\ref{tab:sets} compares $\overline{\CC}$ with the usual sets. On the Riemann sphere there is a single infinite point, $b^z$ has no limit
+when $z$ tends to it, and $b^\infty$ has no value. So the sphere does not help here, although it is the usual completion of $\CC$.
+
+\begin{table}[ht]
+\centering
+\caption{Neutral elements and opposites at the negative levels, in five sets.}\label{tab:sets}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Set & Exact neutral elements for the reals & Opposite of a real number\\
+\midrule
+$\RR$ & none & none\\
+$[-\infty,+\infty]$ & level $-1$, and level $-2$ if $0<b<1$ & none\\
+$\CC$ & none & a complex number\\
+$\CC\cup\{\infty\}$ & none & a complex number\\
+$\overline{\CC}$ & levels $-1,-2$, and level $-3$ if $0<b<1$ & a complex number\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The set $\overline{\CC}$ goes further than the others, but it loses information in four places.
+\begin{enumerate}[label=(\alph*),nosep]
+  \item \emph{The angle of zero.} For $b>1$, all the points $-\infty+ci$ have the exponential $0$, and $c$ does not come back.
+  \item \emph{The angle of the corners.} For $b>1$, $+\infty+\frac{\pi}{6\lambda}i$ and $+\infty+\frac{\pi}{3\lambda}i$ have the same exponential, the corner
+    $+\infty+i\infty$. The angles were $30^\circ$ and $60^\circ$.
+  \item \emph{The turns}, which the exponential forgets (Section~\ref{sec:principal}).
+  \item \emph{The infinitesimal angles}, which separate a neutral family from an absorbing point (Section~\ref{sec:approx}).
+\end{enumerate}
+What disappears is always an angle. The rectangular form $(a,c)$ cannot keep the angle of a number whose radius is $0$ or infinite, and it never
+keeps the turns. The polar form can. This is the reason for the Marta complex numbers of the next section, which keep the two forms together.
+
+\begin{remark}[Provenance]
+Level $-1$ on the extended real line is that of tropical algebra~\cite{Litvinov2007}. The point $+\infty+(\pi/\ln b)i$ at level $-2$ appears, without a proof
+of neutrality, in Heiber~\cite{Heiber2026b}. The transcomplex numbers of dos Reis and Anderson~\cite{ReisAnderson2017} also contain infinite numbers with a direction, given
+in polar form, with other rules for the exponential and the logarithm. The unwinding number is due to Corless and
+Jeffrey~\cite{CorlessJeffrey1996}. Theorems~\ref{thm:extneutral}, \ref{thm:fourabsorbing}, \ref{thm:approx} and~\ref{thm:complexoperands}
+were not found in the literature we consulted.
+\end{remark}
+
+All the numbered propositions, theorems and corollaries of this section, Theorem~\ref{thm:E} among them, have been checked in Lean~4 with Mathlib, with the set, the three pieces and
+the operation defined as above. So has the fact that the operation has the value of the real one wherever the latter exists. In the proof of Theorem~\ref{thm:approx}, the file uses that the iterated logarithm of
+$w$ stops only if $w$ is one of the numbers $0,I_1,\ldots,I_{k-1}$, and not the growth of $|\log_b|w||$. The remarks and the numerical examples of the text are not in the file.

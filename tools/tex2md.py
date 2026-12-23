@@ -16,14 +16,14 @@ cite = dict(re.findall(r'\\bibcite\{([^}]+)\}\{([^}]+)\}', aux))
 def load(name):
     s = (P/(name if name.endswith(".tex") else name+".tex")).read_text()
     s = re.sub(r'(?<!\\)%.*', '', s)
+    s = s.replace(r'\protect', '')
     return re.sub(r'\\input\{([^}]+)\}', lambda m: load(m[1]), s)
 src = load("OGA")
-title = "The General Arithmetic Operator $\\mathrm{M}(b,n)$: commutative operations at every integer level and for every real base"
+title = "The General Arithmetic Operator $\\mathrm{M}(b,n)$: commutative operations at every integer level and for every positive real base"
 date = re.search(r'\\date\{([^}]*)\}', src)[1]
 body = src[src.index(r'\maketitle')+10: src.index(r'\bibliographystyle')]
-body = body.replace(r'\tableofcontents', '')
-body = re.sub(r'\\newcommand\{\\pending\}.*\n', '', body)
-body = re.sub(r'\\pending\{', r'\\emph{[To be written.] ', body)
+body = body.replace(r'\tableofcontents', '').replace(r'\medskip', '')
+body = body.replace('domains.pdf', 'domains.png')
 body = re.sub(r'\\texorpdfstring\{((?:[^{}]|\{[^{}]*\})*)\}\s*\{((?:[^{}]|\{[^{}]*\})*)\}', r'\1', body)
 body = body.replace(r'\begin{abstract}', r'\section*{Abstract}').replace(r'\end{abstract}', '')
 # numbered sections
@@ -48,8 +48,11 @@ body = re.sub(r'\\begin\{gather\*\}(.*?)\\end\{gather\*\}', r'\\[\n\\begin{gathe
 def enum(m):
     st = 'roman' if 'roman' in m[1] else 'alph'
     names = ['i','ii','iii','iv','v','vi'] if st == 'roman' else list('abcdefgh')
+    names = [f"({x})" for x in names]
+    if 'arabic' in m[1]:
+        start = int((re.search(r'start=(\d+)', m[1]) or [0, 1])[1]); names = [f"({x})" for x in range(start, start+20)]
     it = iter(names)
-    b = re.sub(r'\\item\s*(\\label\{[^}]+\})?', lambda k: f"\\item ({next(it)}) ", m[2])
+    b = re.sub(r'\\item\s*(\\label\{[^}]+\})?', lambda k: f"\\item {next(it)} ", m[2])
     return r'\begin{itemize}' + b + r'\end{itemize}'
 body = re.sub(r'\\begin\{enumerate\}\[(.*?)\]\s*?\n(.*?)\\end\{enumerate\}', enum, body, flags=re.S)
 body = body.replace(r'\begin{itemize}[nosep]', r'\begin{itemize}')
@@ -70,18 +73,30 @@ def walk(s):
     return ''.join(out)
 body = walk(body)
 body = re.sub(r'\\end\{(%s)\}' % '|'.join(names), '\n\n', body)
+body = re.sub(r'\\begin\{proof\}\[([^\]]*)\]', lambda m: f"\n\n\\emph{{{m[1]}.}} ", body)
 body = body.replace(r'\begin{proof}', '\n\n\\emph{Proof.} ').replace(r'\end{proof}', ' $\\square$\n\n')
 # table caption, references, citations
-body = re.sub(r'\\caption\{(.*?)\}\\label\{(tab:[^}]+)\}', lambda m: f"\\caption{{Table {num[m[2]]}. {m[1]}}}", body, flags=re.S)
+body = re.sub(r'\\caption\{((?:[^{}]|\{[^{}]*\})*)\}\\label\{(tab:[^}]+)\}', lambda m: f"\\caption{{Table {num[m[2]]}. {m[1]}}}", body, flags=re.S)
+body = re.sub(r'\\caption\{((?:[^{}]|\{[^{}]*\})*)\}\\label\{(fig:[^}]+)\}', lambda m: f"\\caption{{Figure {num[m[2]]}. {m[1]}}}", body, flags=re.S)
 body = re.sub(r'\\eqref\{([^}]+)\}', lambda m: f"({num[m[1]]})", body)
 body = re.sub(r'\\ref\{([^}]+)\}', lambda m: num[m[1]], body)
 body = re.sub(r'\\label\{[^}]+\}', '', body)
-body = re.sub(r'\\cite\{([^}]+)\}', lambda m: '[' + ', '.join(sorted((cite[k.strip()] for k in m[1].split(',')), key=int)) + ']', body)
+body = re.sub(r'\\cite(?:\[([^\]]*)\])?\{([^}]+)\}', lambda m: '[' + ', '.join(sorted((cite[k.strip()] for k in m[2].split(',')), key=int)) + (', ' + m[1] if m[1] else '') + ']', body)
 # macros
-for a, b in {r'\RR': r'\mathbb{R}', r'\ZZ': r'\mathbb{Z}', r'\CC': r'\mathbb{C}', r'\Dom': r'\operatorname{Dom}'}.items():
+for a, b in {r'\RR': r'\mathbb{R}', r'\ZZ': r'\mathbb{Z}', r'\CC': r'\mathbb{C}', r'\Dom': r'\operatorname{Dom}', r'\Pp': r'\mathrm{P}', r'\Ll': r'\mathrm{L}', r'\hR': r'{}^{*}\mathbb{R}', r'\hZ': r'{}^{*}\mathbb{Z}', r'\hC': r'{}^{*}\mathbb{C}', r'\MMs': r'\mathbb{M}^{*}', r'\MM': r'\mathbb{M}', r'\Lls': r'\mathrm{L}^{*}'}.items():
     body = re.sub(re.escape(a) + r'(?![A-Za-z])', lambda m: b, body)
+def expand(s, name, n, out):          # \name{..}{..} with nested braces
+    while (i := s.find(name + '{')) >= 0:
+        j, a = i + len(name), []
+        for _ in range(n):
+            a.append(group(s, j)); j += len(a[-1]) + 2
+        s = s[:i] + out.format(*a) + s[j:]
+    return s
+body = expand(body, r'\W', 2, r'\mathbin{{\mathrm{{W}}({},{})}}')
+body = expand(body, r'\Ms', 2, r'\mathbin{{\mathrm{{M}}^{{*}}({},{})}}')
+body = expand(body, r'\V', 3, r'\mathrm{{V}}({},{};{})')
 body = re.sub(r'\\M\{([^{}]*(?:\{[^{}]*\})?)\}\{([^{}]*)\}', r'\\mathbin{\\mathrm{M}(\1,\2)}', body)
-body = re.sub(r'\\BigM\{([^}]*)\}\{([^}]*)\}', r'\\underset{\1}{\\overset{\2}{\\mathbf{M}}}\\,', body)
+body = re.sub(r'\\Big([MPL])\{([^}]*)\}\{([^}]*)\}', r'\\underset{\2}{\\overset{\3}{\\mathbf{\1}}}\\,', body)
 bbl = (P/"OGA.bbl").read_text()
 items = re.split(r'\\bibitem\{[^}]+\}', bbl)[1:]
 refs = "\\section*{References}\n" + "\n\n".join(
@@ -91,6 +106,14 @@ r = subprocess.run(["pandoc", "-f", "latex", "-t", "gfm+tex_math_gfm" if "--gfm"
                     "--wrap=none"], input=tex, text=True, capture_output=True)
 if r.stderr: print(r.stderr, file=sys.stderr)
 md = r.stdout
+# figures as plain Markdown images
+def fig(m):
+    src = re.search(r'src="([^"]+)"', m[0])[1]
+    cap = re.search(r'<figcaption[^>]*>(.*?)</figcaption>', m[0], re.S)[1]
+    cap = re.sub(r'</?(p|span|em|strong)[^>]*>', '', cap)
+    return f"![{cap.split('.')[0]}]({src})\n\n{cap}"
+md = re.sub(r'</?div[^>]*>', '', md)
+md = re.sub(r'<figure.*?</figure>', fig, md, flags=re.S)
 # GitHub math syntax that Markdown escapes cannot damage
 hold = []
 def keep(t): hold.append(t); return f"\x00{len(hold)-1}\x00"

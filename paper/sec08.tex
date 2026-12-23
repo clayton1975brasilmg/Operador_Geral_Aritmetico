@@ -1,0 +1,451 @@
+\section{Negative levels for \texorpdfstring{$0<b<1$}{0<b<1}}\label{sec:fractional}
+
+In this section $0<b<1$ and $k\ge1$. We keep the notation of Section~\ref{sec:iterated}: $E(x)=b^x$, the domains
+$D_k=(u_k,v_k)$ for $k\ge2$, the fixed point $p$ of $E$ and, when $b<e^{-e}$, the cycle $E(\alpha)=\beta$,
+$E(\beta)=\alpha$ with $\alpha<p<\beta$. By Corollary~\ref{cor:domains}\ref{it:neg},
+\[
+  x\M{b}{-k}y=\Ll_k\bigl(\Pp_k(x)+\Pp_k(y)\bigr) ,
+\]
+and a real pair $(x,y)$ is admissible at level $-k$ if and only if
+\begin{equation}\label{eq:adm}
+  \Pp_k(x)+\Pp_k(y)\in D_k .
+\end{equation}
+For $b>1$ this always holds. For $0<b<1$ the domains are bounded from level $-2$ on, and the sum can leave them. We ask
+at which levels there are admissible pairs, for which bases they exist at every level, and whether one pair can serve
+for all levels.
+
+\subsection{When are there admissible pairs?}
+
+At level $-1$ every real pair is admissible, because $D_1=(0,\infty)$.
+
+\begin{proposition}\label{prop:existence}
+Let $k\ge2$. There are admissible real pairs at level $-k$ if and only if $2u_k<v_k$. If there are none at level $-k$,
+there are none at the levels below it.
+\end{proposition}
+
+\begin{proof}
+When $x$ and $y$ run through $\RR$, the numbers $\Pp_k(x)$ and $\Pp_k(y)$ run through $D_k=(u_k,v_k)$, and their sum
+through $(2u_k,2v_k)$. As $u_k\ge0$ and $v_k>0$, this interval meets $D_k$ if and only if $2u_k<v_k$. The domains are
+nested, so $u_k$ does not decrease and $v_k$ does not increase. If $2u_k\ge v_k$, then
+$2u_{k+1}\ge2u_k\ge v_k\ge v_{k+1}$.
+\end{proof}
+
+A given operand $x$ has a partner $y$ at level $-k$ if and only if $\Pp_k(x)<v_k-u_k$, because $\Pp_k(y)$ can be taken as
+close to $u_k$ as we wish. At level $-2$ every real number has a partner, since $u_2=0$ and $\Pp_2(x)<1=v_2$. For
+$k\ge3$ we have $u_k>0$, and there are always numbers without a partner.
+
+By Theorem~\ref{thm:domains}, $D_2=(0,1)$, $D_3=(b,1)$ and $D_4=(b,b^b)$. This settles the first levels.
+
+\begin{proposition}\label{prop:firstneg}
+There are admissible real pairs at level $-2$ for every $0<b<1$, at level $-3$ if and only if $b<1/2$, and at level
+$-4$ if and only if $b<c$, where $c=0.3463\ldots$ is the solution in $(0,1)$ of $c^{\,c}=2c$.
+\end{proposition}
+
+\begin{proof}
+The conditions $2u_k<v_k$ are $0<1$, $2b<1$ and $2b<b^b$. For $0<t<1$, taking logarithms,
+\begin{equation}\label{eq:tt}
+  t^{\,t}>2t\quad\Longleftrightarrow\quad(1-t)(-\ln t)>\ln2 .
+\end{equation}
+The left-hand side of the second inequality is a product of two positive decreasing functions. It decreases strictly
+from $+\infty$ to $0$ on $(0,1)$, so it is equal to $\ln2$ at exactly one point $c$, and $t^{\,t}>2t$ if and only if
+$t<c$.
+\end{proof}
+
+For $b=0.4$, for example, there are admissible pairs at level $-3$ but none from level $-4$ on. For
+$\frac12\le b<1$ the last level with admissible pairs is $-2$.
+
+\subsection{The threshold \texorpdfstring{$1/16$}{1/16}}\label{sec:threshold}
+
+For which bases are there admissible pairs at every negative level? The pair may change from one level to another. As
+$u_k$ and $v_k$ have limits, the question becomes one about the ratio $\beta/\alpha$ of the cycle of order two.
+
+\begin{theorem}[threshold]\label{thm:threshold}
+There are admissible real pairs at every negative level if and only if $b\le1/16$.
+\end{theorem}
+
+\begin{proof}
+Let $b<e^{-e}$ and $\zeta=\beta/\alpha$. By Lemma~\ref{lem:cycle}, $b$ is a strictly decreasing function of $\zeta$, and
+$\zeta=2$ corresponds to $b=1/16$, with $\alpha=1/4$ and $\beta=1/2$. As $1/16<e^{-e}=0.0659\ldots$, we have $\zeta\ge2$
+if $b\le1/16$, and $1<\zeta<2$ if $1/16<b<e^{-e}$.
+
+If $b\le1/16$, then $2\alpha\le\beta$. By Lemma~\ref{lem:endpoints}, $2u_k<2\alpha\le\beta<v_k$ for every $k\ge2$, and
+Proposition~\ref{prop:existence} gives admissible pairs at every level.
+
+If $1/16<b<e^{-e}$, then $v_k-2u_k\to\beta-2\alpha=\alpha(\zeta-2)<0$. If $b\ge e^{-e}$, then
+$v_k-2u_k\to p-2p=-p<0$. In both cases $2u_k>v_k$ for all large $k$, and there are no admissible pairs at those levels.
+\end{proof}
+
+This is part (i) of Theorem~\ref{thm:D}. The base $1/16$ itself is included: there $v_k-2u_k$ tends to $0$, but it is
+positive at every level, because $u_k<1/4$ and $v_k>1/2$.
+
+\begin{example}\label{ex:sixteenth}
+Let $b=1/16$. The function $E$ exchanges $1/4$ and $1/2$, and $\frac14+\frac14=\frac12$. Hence, for every integer
+$m\ge1$,
+\[
+  \tfrac14\M{\tfrac1{16}}{-2m}\tfrac14=\tfrac12\qquad\text{and}\qquad
+  \tfrac12\M{\tfrac1{16}}{-(2m-1)}\tfrac12=\tfrac14 .
+\]
+In both cases $\Pp_k$ takes the operand to $1/4$, and the sum is $1/2$, which belongs to all the domains. Then
+$\Ll_k(1/2)$ is $1/2$ if $k$ is even and $1/4$ if $k$ is odd.
+\end{example}
+
+\begin{remark}[An explicit pair]\label{rem:explicit}
+For $b\le1/16$ a pair for each level can be written down without the cycle. Let $a>0$ be the solution of $b^a=2a$. Since
+$b^{1/4}\le1/2$, we have $a\le1/4$, and $b^{2a}=(2a)^2\le a$. So $E$ takes $[a,2a]$ onto an interval that contains
+$[a,2a]$. By induction $[a,2a]\subset D_k$ for every $k$, and $x=y=\Ll_k(a)$ is admissible at level $-k$, because the sum
+is $2a$. This is the argument used in the Lean file.
+\end{remark}
+
+The same reasoning works for more operands.
+
+\begin{corollary}[$N$ operands]\label{cor:bN}
+Let $N\ge2$ be an integer. At every negative level there are $N$ real operands for which the operation is defined if and
+only if $b\le b_N$, where
+\[
+  b_N=N^{-N^{N/(N-1)}/(N-1)} .
+\]
+\end{corollary}
+
+\begin{proof}
+By induction, the operation with $N$ operands exists at level $-k$ if and only if the sum of the $\Pp_k(x_j)$ is in
+$D_k$. The partial sums add no condition, because the terms are positive and each partial sum lies between one of its
+terms and the total. The total runs through $(Nu_k,Nv_k)$, and the condition of Proposition~\ref{prop:existence} becomes
+$Nu_k<v_k$. The proof of Theorem~\ref{thm:threshold} applies with $N$ in the place of $2$, since $\beta=N\alpha$ means
+$\zeta=N$, and \eqref{eq:cycle} gives $-\ln b_N=\frac{\ln N}{N-1}N^{N/(N-1)}$. For $b\ge e^{-e}$ the limit of
+$v_k-Nu_k$ is $(1-N)p<0$.
+\end{proof}
+
+The first values are $b_2=1/16$, $b_3=0.0575\ldots$ and $b_4=0.0531\ldots$
+
+\begin{remark}[Real and complex operands]
+Theorem~\ref{thm:threshold} is a statement about real operands. The barrier $2u_k<v_k$ exists only because
+$\Pp_k(x)$ stays in $D_k$ when $x$ is real. Section~\ref{sec:extended} returns to the question with complex operands and
+complex values.
+\end{remark}
+
+\subsection{\texorpdfstring{The last level when $b>1/16$}{The last level when b > 1/16}}\label{sec:lastlevel}
+
+For $1/16<b<1$ let $K(b)$ be the smallest $k\ge2$ with $2u_k\ge v_k$. By Proposition~\ref{prop:existence} and
+Theorem~\ref{thm:threshold}, $K(b)$ exists, and there are admissible pairs exactly at the levels
+$-1,-2,\ldots,-(K(b)-1)$. The computation is short: start with $(u,v)=(0,1)$ at $k=2$, replace $(u,v)$ by $(b^v,b^u)$ at
+each step, and stop when $2u\ge v$. Table~\ref{tab:lastlevel} gives some values.
+
+\begin{table}[ht]
+\centering
+\caption{The last level with admissible real pairs, $-(K(b)-1)$.}\label{tab:lastlevel}
+\begin{tabular}{@{}lccccccccc@{}}
+\toprule
+$b$ & $0.5$ & $0.4$ & $0.3$ & $0.2$ & $0.1$ & $0.07$ & $0.063$ & $0.0626$ & $\le0.0625$\\
+\midrule
+last level & $-2$ & $-3$ & $-4$ & $-5$ & $-12$ & $-32$ & $-111$ & $-180$ & none\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{theorem}\label{thm:intervals}
+For every $k\ge3$ there is a number $\gamma_k$ such that, for $0<b<1$, there are admissible real pairs at level $-k$ if and only if
+$b<\gamma_k$. The sequence $\gamma_3,\gamma_4,\ldots$ is strictly decreasing and tends to $1/16$.
+\end{theorem}
+
+\begin{proof}
+\emph{The condition.} For $k\ge3$ the endpoints of $D_k$ are the positive numbers $I_{k-1}$ and $I_{k-2}$. Put $\mu=-\ln b$ and $J_j=\mu I_j$. Then
+\[
+  J_0=0,\qquad J_1=\mu,\qquad J_{j+1}=\mu e^{-J_j},\qquad \ln I_{j+1}=-J_j .
+\]
+So $2u_k<v_k$ means $w_{k-2}>\ln2$, where $w_j=|J_j-J_{j-1}|$. By Corollary~\ref{cor:order}, a term $J_j$ with odd $j$ is larger than its
+neighbours. Let $S_k$ be the set of the $\mu>0$ with $w_{k-2}>\ln2$. It is open, and $S_{k+1}\subset S_k$ by Proposition~\ref{prop:existence}.
+
+\emph{The derivative of $w_{k-2}$ with respect to $\mu$ is positive on $S_k$.} For $k=3$, $w_1=\mu$. Let $k\ge4$ and $\mu\in S_k$. As $\mu\in S_4$, we have
+$\mu(1-e^{-\mu})>\ln2$. The left-hand side increases with $\mu$, and at $\mu=1$ it is $1-1/e<\ln2$. So $\mu>1$. Let $j\le k-3$ be odd. As $\mu\in S_{j+3}$,
+\[
+  \ln2<J_j-J_{j+1}=J_j-\mu e^{-J_j}<J_j-e^{-J_j} ,
+\]
+and the last expression is at most $1-1/e$ if $J_j\le1$. So $J_j>1$. Now write $J_j'$ for $\mu\,dJ_j/d\mu$. Then $J_1'=J_1$ and
+$J_{j+1}'=J_{j+1}(1-J_j')$. By induction, for odd $j\le k-3$,
+\[
+  J_j'\ge J_j>1\qquad\text{and}\qquad J_{j+1}'<0 .
+\]
+The first inequality gives the second, and $J_{j+1}'<0$ gives $J_{j+2}'>J_{j+2}$. If $k$ is even, then
+$w_{k-2}=J_{k-3}-J_{k-2}$, with $J_{k-3}'>1$ and $J_{k-2}'<0$. If $k\ge5$ is odd, then $w_{k-2}=J_{k-2}-J_{k-3}$. The induction for the odd index
+$j=k-4$ gives $J_{k-3}'<0$, and so $J_{k-2}'=J_{k-2}(1-J_{k-3}')>0$. In both cases the derivative is positive.
+
+\emph{The interval.} If a component of $S_k$ had a finite right end $\mu_0$, then $w_{k-2}$ would increase along it from values greater than $\ln2$, and
+$w_{k-2}(\mu_0)>\ln2$, which would put $\mu_0$ in $S_k$. So $S_k$ has only one component, of the form $(\mu_k,\infty)$. It is not empty, by
+Theorem~\ref{thm:threshold}, and $\mu_k\ge\ln2$, because $S_k\subset S_3$. We put $\gamma_k=e^{-\mu_k}$.
+
+\emph{The sequence.} At $b=\gamma_k$ we have $2u_k=v_k$. In the passage to $D_{k+1}$ one endpoint moves strictly inwards (Corollary~\ref{cor:order}), so $2u_{k+1}>v_{k+1}$, and this remains true near
+$\gamma_k$. Hence $\gamma_{k+1}<\gamma_k$. By Theorem~\ref{thm:threshold}, $\gamma_k>1/16$ for all $k$, and if $b>1/16$, then $b\ge\gamma_k$ for all large $k$. So the limit is
+$1/16$.
+\end{proof}
+
+By Proposition~\ref{prop:firstneg}, $\gamma_3=1/2$ and $\gamma_4=0.3463\ldots$. The next values are $\gamma_5=0.2342\ldots$, $\gamma_6=0.1944\ldots$ and
+$\gamma_7=0.1581\ldots$, and $\gamma_{30}=0.0710\ldots$. With $\gamma_2=1$, we have $K(b)=k$ exactly when $\gamma_k\le b<\gamma_{k-1}$. In particular, $K(b)$ does not decrease when $b$
+decreases, and $K(b)\to\infty$ as $b\to1/16$ from the right.
+
+\subsection{One pair for all negative levels}\label{sec:samepair}
+
+In Theorem~\ref{thm:threshold} the pair may depend on the level. It is much more to ask for a single pair that serves at
+all of them.
+
+\begin{theorem}\label{thm:samepair}
+Let $c$ be the number of Proposition~\ref{prop:firstneg} and let
+\[
+  b^*=c^{1/c}=0.0468\ldots
+\]
+A real pair $(x,y)$ is admissible at all negative levels if and only if $x=y=p$ and $b\le b^*$.
+\end{theorem}
+
+\begin{proof}
+If $b>1/16$, no pair serves, by Theorem~\ref{thm:threshold}, and $b>b^*$. Let $b\le1/16$. Then $b<e^{-e}$, and
+$u_k\to\alpha$, $v_k\to\beta$.
+
+\emph{Only $(p,p)$ can serve.} Suppose that $x\neq p$. By Theorem~\ref{thm:iterates}\ref{it:it1}, $\Pp_k(x)\to\beta$
+along the even $k$ or along the odd $k$. Along the same $k$, $\Pp_k(y)$ tends to $\alpha$, to $\beta$ or, if $y=p$, to
+$p$. In any case the sum tends to a number not smaller than $\beta+\alpha$. If the pair were admissible at all levels, the sum
+would be less than $v_k$, and its limit would be at most $\beta$, a contradiction. The case $y\neq p$ is the same.
+
+\emph{When $(p,p)$ serves.} The sum is $2p$ at every level. So $(p,p)$ serves if and only if $2p$ is in every $D_k$, that is,
+$2p\in D(b,\infty)=[\alpha,\beta]$ (Theorem~\ref{thm:Dinf}). As $2p>p>\alpha$, this means $2p\le\beta$. In the proof
+of Theorem~\ref{thm:iterates} we saw that $E^2(t)>t$ for $p<t<\beta$ and $E^2(t)<t$ for $t>\beta$. Hence $2p\le\beta$ if and
+only if $E^2(2p)\ge2p$. From $b^p=p$ we get
+\[
+  E(2p)=p^2,\qquad E^2(2p)=b^{\,p\cdot p}=p^{\,p} .
+\]
+So the condition is $p^{\,p}\ge2p$, which means $p\le c$ by \eqref{eq:tt}. Finally, $b=p^{1/p}$, and $(\ln t)/t$ is
+strictly increasing on $(0,1)$. So $p\le c$ if and only if $b\le c^{1/c}=b^*$.
+\end{proof}
+
+This is part (ii) of Theorem~\ref{thm:D}. The bases between $0$ and $1$ are thus divided into three ranges:
+\begin{itemize}[nosep]
+  \item for $0<b\le b^*$, there are admissible pairs at every negative level, and $(p,p)$ serves for all levels;
+  \item for $b^*<b\le1/16$, there are admissible pairs at every negative level, but no pair serves for all;
+  \item for $1/16<b<1$, there are no admissible pairs below level $-(K(b)-1)$.
+\end{itemize}
+
+\subsection{\texorpdfstring{The deep levels in base $1/16$}{The deep levels in base 1/16}}\label{sec:deep}
+
+So far we asked whether the operation exists. We now ask what happens to its value when the level goes down without
+bound, as Theorem~\ref{thm:C} did for $b>1$. We put
+\[
+  F=E\circ E .
+\]
+It is an increasing function, with fixed points $\alpha<p<\beta$ if $b<e^{-e}$ (Corollary~\ref{cor:E2}). By
+Theorem~\ref{thm:iterates}, its iterates $F^m$ tend to $\alpha$ on $(-\infty,p)$ and to $\beta$ on $(p,\infty)$. At the even
+levels, $\Pp_{2m}=F^m$.
+
+First, the bases below $1/16$ forget the operands.
+
+\begin{proposition}\label{prop:forget}
+Let $0<b<1/16$ and let $x$ and $y$ be real numbers smaller than $p$. For all large $m$ the pair $(x,y)$ is admissible at
+level $-2m$, and $x\M{b}{-2m}y\to p$ as $m\to\infty$.
+\end{proposition}
+
+\begin{proof}
+The sum $s_m=F^m(x)+F^m(y)$ tends to $2\alpha$, and $\alpha<2\alpha<\beta$, because $\zeta>2$. So, for large $m$, $s_m$
+lies in a closed interval $[r,t]\subset(\alpha,\beta)$, which is contained in $D(b,\infty)$, and the pair is admissible.
+The value is $\Ll_{2m}(s_m)$, and $\Ll_{2m}$ is the inverse of $F^m$. The inverse of $F$ takes $(\alpha,\beta)$ onto itself
+and moves each point towards $p$, since $F(t)<t$ on $(\alpha,p)$ and $F(t)>t$ on $(p,\beta)$. So $\Ll_{2m}(r)\to p$ and
+$\Ll_{2m}(t)\to p$. As $\Ll_{2m}$ is increasing, $\Ll_{2m}(s_m)$ lies between these two numbers.
+\end{proof}
+
+For $b>1/16$ there are no values at all at the deep levels. In the base $1/16$ itself the limit exists, is real for many pairs,
+and depends on the operands. To describe it we need a classical tool.
+
+Let $b=1/16$, so that $\alpha=1/4$, $\beta=1/2$ and $p=0.3642\ldots$ At both $\alpha$ and $\beta$ the derivative of $F$ is
+\[
+  \rho=E'(\alpha)E'(\beta)=\lambda^2\alpha\beta=2(\ln2)^2=0.9609\ldots ,
+\]
+which is between $0$ and $1$. By the linearization theorem of Koenigs~\cite{Koenigs1884}, the limits
+\[
+  \Psi_\alpha(t)=\lim_{m\to\infty}\frac{F^m(t)-\alpha}{\rho^m}\quad(t<p),\qquad
+  \Psi_\beta(t)=\lim_{m\to\infty}\frac{F^m(t)-\beta}{\rho^m}\quad(t>p)
+\]
+exist and define real analytic functions with
+\begin{equation}\label{eq:koenigs}
+  \Psi_\alpha\circ F=\rho\,\Psi_\alpha,\quad \Psi_\alpha(\alpha)=0,\quad \Psi_\alpha'(\alpha)=1,\qquad
+  \Psi_\beta\circ F=\rho\,\Psi_\beta,\quad \Psi_\beta(\beta)=0,\quad \Psi_\beta'(\beta)=1 .
+\end{equation}
+Koenigs' theorem gives them near the fixed points, and the equations extend them to the whole half-lines, because every
+orbit enters the neighbourhood. They are strictly increasing, since $F$ is and their derivatives at the fixed points are
+positive.
+
+\begin{lemma}\label{lem:PsiRange}
+$\Psi_\beta$ is an increasing bijection from $(p,\infty)$ onto $(-\infty,B)$, where
+$B=\Psi_\beta(1)/\rho=0.0690\ldots$ Moreover, $\Psi_\alpha(t)\to+\infty$ as $t\to p$ from the left.
+\end{lemma}
+
+\begin{proof}
+As $t\to\infty$, $F(t)\to E(0)=1$, so $\Psi_\beta(t)=\Psi_\beta(F(t))/\rho\to\Psi_\beta(1)/\rho$. Take $t_0$ in
+$(p,\beta)$, so that $\Psi_\beta(t_0)<0$, and let $t_j$ be the point of $(p,\beta)$ with $F^j(t_j)=t_0$. Then $t_j\to p$
+and $\Psi_\beta(t_j)=\rho^{-j}\Psi_\beta(t_0)\to-\infty$. For $\Psi_\alpha$ the argument is the same with $t_0$ in $(\alpha,p)$, where
+$\Psi_\alpha(t_0)>0$.
+\end{proof}
+
+\begin{theorem}[deep levels in base $1/16$]\label{thm:deep}
+Let $b=1/16$ and let $x$ and $y$ be real.
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item\label{it:deep1} Let $x,y<p$ and $\sigma=\Psi_\alpha(x)+\Psi_\alpha(y)$. If $\sigma<B$, the pair is admissible at
+    level $-2m$ for all large $m$, and
+    \[
+      \lim_{m\to\infty}x\M{\tfrac1{16}}{-2m}y=\Psi_\beta^{-1}(\sigma) ,
+    \]
+    a number greater than $p$. If $\sigma>B$, the pair is not admissible at level $-2m$ for any large $m$.
+  \item\label{it:deep2} If $x\ge p$ or $y\ge p$, the pair is not admissible at level $-2m$ for any large $m$.
+  \item\label{it:deep3} If $x,y<p$ and $\sigma=B$, the pair is admissible at level $-2m$ for all large $m$, and $x\M{\frac1{16}}{-2m}y\to+\infty$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\ref{it:deep1} By \eqref{eq:koenigs}, $\Psi_\alpha(F^m(x))=\rho^m\Psi_\alpha(x)$, which tends to $0$. Near $\alpha$ we have
+$\Psi_\alpha(t)=(t-\alpha)(1+o(1))$, so $F^m(x)=\alpha+\rho^m\bigl(\Psi_\alpha(x)+o(1)\bigr)$. The same holds for $y$. As
+$2\alpha=\beta$, the sum of the two is
+\[
+  s_m=\beta+\rho^m\bigl(\sigma+o(1)\bigr) .
+\]
+This is where the base $1/16$ enters: the sum of two numbers near the lower point of the cycle falls near the upper one. Hence
+$\Psi_\beta(s_m)=\rho^m(\sigma+o(1))$, that is,
+\[
+  \sigma_m:=\rho^{-m}\Psi_\beta(s_m)\longrightarrow\sigma .
+\]
+For large $m$ we have $s_m>p$. The pair is admissible if and only if $s_m=F^m(t)$ for some real $t$, and then $t$ is the
+value. As $F^m$ is increasing and fixes $p$, such a $t$ is greater than $p$. By \eqref{eq:koenigs} and the injectivity of
+$\Psi_\beta$, for $t>p$ the equation $s_m=F^m(t)$ is equivalent to $\Psi_\beta(t)=\sigma_m$. By Lemma~\ref{lem:PsiRange}, it
+has a solution if and only if $\sigma_m<B$. If $\sigma<B$, this holds for all large $m$, and the value
+$\Psi_\beta^{-1}(\sigma_m)$ tends to $\Psi_\beta^{-1}(\sigma)$. If $\sigma>B$, it fails for all large $m$.
+
+\ref{it:deep2} Let $x\ge p$. Then $\Pp_{2m}(x)$ tends to $\beta$ or is equal to $p$, and $\Pp_{2m}(y)$ tends to a number not
+smaller than $\alpha$. The limit of the sum is at least $p+\alpha>2\alpha=\beta$, while $v_{2m}\to\beta$. So the sum leaves
+$D_{2m}$.
+
+\ref{it:deep3} The first-order terms of $s_m$ and of the endpoint $v_{2m}$ are now equal, and we compare the second-order ones. Put $\mu=\ln16$. For
+$a\in\{\alpha,\beta\}$ let $H_a(t)=a+t+C_at^2+O(t^3)$ be the inverse of $\Psi_a$ near $0$. The terms in $t^2$ of the equation $F(H_a(t))=H_a(\rho t)$ give
+\[
+  C_a=\frac{F''(a)}{2\rho(\rho-1)},\qquad F''(a)=\mu^3E(a)\,a\,\bigl(\mu E(a)-1\bigr) .
+\]
+Since $\mu E(\alpha)=\mu/2=2\ln2>1$, $\mu E(\beta)=\mu/4=\ln2<1$ and $\rho<1$, we have $C_\alpha<0<C_\beta$. Let $U=\Psi_\alpha(x)$ and $V=\Psi_\alpha(y)$, so that $U+V=B$. Then
+\[
+  s_m=H_\alpha(\rho^mU)+H_\alpha(\rho^mV)=\beta+\rho^mB+C_\alpha\rho^{2m}(U^2+V^2)+O(\rho^{3m}) .
+\]
+The right endpoint of $D_{2m}$ is $v_{2m}=F^{m-1}(1)$, and $\Psi_\beta(v_{2m})=\rho^{m-1}\Psi_\beta(1)=\rho^mB$. So
+\[
+  v_{2m}-s_m=\rho^{2m}\bigl(C_\beta B^2-C_\alpha(U^2+V^2)\bigr)+O(\rho^{3m}) ,
+\]
+which is positive for large $m$. As $u_{2m}<\alpha<s_m$, the pair is admissible. Its value $t_m$ is greater than $p$, and $\Psi_\beta(t_m)=\sigma_m\to B$. By
+Lemma~\ref{lem:PsiRange}, $t_m\to+\infty$.
+\end{proof}
+
+In the coordinates of Koenigs, the limit is an addition once more: the coordinate $\Psi_\beta$ of the value is the sum
+of the coordinates $\Psi_\alpha$ of the operands. In particular, it is strictly increasing in each operand. It tends to $+\infty$ as
+$\sigma$ increases to $B$, in agreement with part~\ref{it:deep3}.
+
+\begin{corollary}[odd levels]\label{cor:odd}
+Let $b=1/16$, let $x,y>p$ and let $\tau=\Psi_\alpha(b^x)+\Psi_\alpha(b^y)$. If $\tau<B$, then
+$x\M{\tfrac1{16}}{-(2m+1)}y$ exists for all large $m$ and tends to $\log_b\Psi_\beta^{-1}(\tau)$, a number smaller than $p$. If $\tau=B$, it exists for all large $m$ and tends to $-\infty$.
+\end{corollary}
+
+\begin{proof}
+By the recurrence, $x\M{b}{-(2m+1)}y=\log_b\bigl(b^x\M{b}{-2m}b^y\bigr)$. As $E$ is decreasing and $E(p)=p$, the numbers
+$b^x$ and $b^y$ are smaller than $p$, and the theorem applies to them. The value inside the logarithm tends to a number greater than
+$p$ if $\tau<B$, and to $+\infty$ if $\tau=B$, and $\log_b$ is continuous and decreasing, with limit $-\infty$ at $+\infty$.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\caption{Values of $x\protect\M{b}{-k}y$ at deep even levels, rounded. A dash means that the pair is not admissible. The
+limit is that of Theorem~\ref{thm:deep} for $b=1/16$ and $p$ for $b=0.06$.}\label{tab:deep}
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+$b$ & $(x,y)$ & $k=100$ & $k=400$ & $k=1600$ & limit\\
+\midrule
+$1/16$ & $(0,0)$ & $0.444625$ & $0.451418$ & $0.451433$ & $0.451432\ldots$\\
+$1/16$ & $(-1,0.2)$ & $0.450929$ & $0.456427$ & $0.456439$ & $0.456439\ldots$\\
+$1/16$ & $(1/4,1/4)$ & $0.5$ & $0.5$ & $0.5$ & $1/2$\\
+$1/16$ & $(0.26,0.26)$ & $0.528994$ & $0.531194$ & $0.531200$ & $0.531199\ldots$\\
+$1/16$ & $(0.28,0.28)$ & --- & --- & --- & none, $\sigma>B$\\
+$0.06$ & $(-1,0.2)$ & $0.374848$ & $0.361660$ & $0.361580$ & $0.361579\ldots$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:deep} shows the two behaviours. Below $1/16$ the deep levels tend to $p$ whatever the operands are. Above
+$1/16$ they do not exist. Only at $1/16$ do they keep the information about the operands. Compare with
+Theorem~\ref{thm:C}, where for $b>1$ the limit keeps at most the larger operand.
+
+\subsection{How fast the last level goes down}\label{sec:growth}
+
+As $b\to1/16$ from the right, the last level with admissible pairs goes to $-\infty$. It does so logarithmically.
+
+\begin{proposition}\label{prop:growth}
+Let $\rho_0=2(\ln2)^2$. As $b$ decreases to $1/16$,
+\[
+  K(b)=\frac2{-\ln\rho_0}\,\ln\frac1{b-1/16}+O(1),\qquad \frac2{-\ln\rho_0}=50.1521\ldots
+\]
+\end{proposition}
+
+\begin{proof}
+We consider $b$ in a small interval $[\frac1{16},\frac1{16}+\eta]\subset(0,e^{-e})$, and put $\delta=b-\frac1{16}$, $F=E\circ E$ and $\rho_b=F'(\alpha)=F'(\beta)=(\ln b)^2\alpha\beta$. In the notation of
+\eqref{eq:cycle}, the derivative of $\ln(-\ln b)$ with respect to $\zeta$ at $\zeta=2$ is $\frac1{2\ln2}-\ln2>0$. So $db/d\zeta=-\frac{1-\rho_0}8\neq0$ there. By the inverse function theorem $\zeta$, $\alpha$, $\beta$ and $\rho_b$ are smooth
+functions of $b$, and, as $\alpha=1/4$ at $b=1/16$,
+\[
+  2\alpha-\beta=\alpha(2-\zeta)=\frac2{1-\rho_0}\,\delta+O(\delta^2),\qquad \rho_b=\rho_0+O(\delta) .
+\]
+
+\emph{The endpoints.} The endpoints of $D_{2n+2}$ are $F^n(0)$ and $F^n(1)$. The distances $a_n=\alpha-F^n(0)$ and $d_n=F^n(1)-\beta$ are positive. We show that both lie between two constant multiples
+of $\rho_b^n$, with constants that do not depend on $b$ or $n$. Choose neighbourhoods of the two points of the cycle in which $0<r\le F'\le R<1$ and $|F''|$ is bounded, for all $b$ in the interval. For $b=1/16$ the
+two sequences enter them, so, if $\eta$ is small, by continuity they enter at a common index $N$ for all $b$, and there the distances have a positive minimum. From then on let $e_n$ be one of the two
+distances, and put $w_n=e_{n+1}/(\rho_be_n)$. By the mean value theorem and Taylor's formula,
+\[
+  \frac rR\le w_n\le\frac Rr,\qquad |w_n-1|\le Ce_n,\qquad e_n\le e_NR^{\,n-N},
+\]
+with $C$ independent of $b$ and $n$. The logarithm has a bounded derivative on $[r/R,R/r]$. So $\sum_{n\ge N}|\ln w_n|\le C'e_N/(1-R)$, uniformly in $b$, and the product of the $w_n$ stays between two positive constants. As $e_N$ also does, the claim follows for $n\ge N$. The
+finitely many indices $n<N$ only change the constants.
+
+\emph{The first failure.} We have
+\[
+  v_{2n+2}-2u_{2n+2}=-(2\alpha-\beta)+d_n+2a_n .
+\]
+Let $n$ be the first index at which this is not positive, and put $Q_n=d_n+2a_n$. Then $Q_n\le2\alpha-\beta<Q_{n-1}$. As $\rho_b\ge r$, $\rho_b^n$ lies between two constant multiples of $\delta$. So $n=\ln(1/\delta)/(-\ln\rho_b)+O(1)$, and to replace $\rho_b$ by $\rho_0$ changes
+this by $O(\delta\ln(1/\delta))$. By Proposition~\ref{prop:existence}, $K(b)$ is $2n+2$ or $2n+1$.
+\end{proof}
+
+For $b=\frac1{16}+10^{-j}$ with $j=6,8,10,12,16,20$, the computation gives $K(b)=407$, $638$, $869$, $1099$, $1561$ and $2023$. The difference between $K(b)$ and the main term is between $-287$ and $-285$ in all
+these cases.
+
+\begin{remark}[Provenance]
+The cycle of order two and the limits of the towers are classical~\cite{Knoebel1981}, and so is the theorem of Koenigs.
+Theorem~\ref{thm:D}, the bases $b_N$, the last level $K(b)$, Theorem~\ref{thm:deep} and Proposition~\ref{prop:growth} were not found in the literature we
+consulted. For $0<b<1$ we found no earlier study of the negative levels.
+\end{remark}
+
+All the theorems, propositions, lemmas and corollaries of this section have been checked in
+Lean~4 with Mathlib, for the real numbers, except that the functions $\Psi_\alpha$ and
+$\Psi_\beta$ are real analytic. For these functions the file proves that the limits exist,
+that they are continuous and strictly increasing, \eqref{eq:koenigs} and
+Lemma~\ref{lem:PsiRange}; the part of the theorem of Koenigs that is needed is proved there
+too. The decimal values were computed separately.
+
+Many proofs in the file are different from the ones above. Part (i) of Theorem~\ref{thm:D}
+is proved through Remark~\ref{rem:explicit} and an estimate for $b>1/16$, and part (ii)
+through a convexity argument in the place of the list of the fixed points of $E^2$. The other
+differences are the following.
+\begin{itemize}[nosep]
+  \item \emph{Theorem~\ref{thm:intervals}} is proved without derivatives, by comparing two
+    bases. Let $b<c<1$, let $r=\ln b/\ln c>1$, and write $D(b,k)=(u_k(b),v_k(b))$. Let $k$ be
+    even and $2u_k(c)\le v_k(c)$. Then induction and the inequality $r\le e^{r-1}$ give
+    \begin{equation}\label{eq:compare}
+      r\,u_k(b)\le u_k(c)\qquad\text{and}\qquad v_k(c)\le v_k(b) ,
+    \end{equation}
+    and so $2u_k(b)<v_k(b)$. The odd levels follow with one more exponential.
+  \item \emph{Corollary~\ref{cor:bN}.} In base $b_N$ the cycle of order two is $(u,Nu)$ with
+    $u=N^{-N/(N-1)}$. For the other bases, the
+    comparison of two bases behind \eqref{eq:compare} is enough.
+  \item \emph{Proposition~\ref{prop:forget}.} If $z_m$ is the value at level $-2m$, then
+    $F^m(z_m)\to2\alpha$, while $F^m(p-\varepsilon)\to\alpha$ and
+    $F^m(p+\varepsilon)\to\beta$. So $p-\varepsilon<z_m<p+\varepsilon$ for large $m$.
+  \item \emph{Theorem~\ref{thm:deep}\ref{it:deep3}} is proved without expansions of second
+    order. For small $d\neq0$, $\Psi_\beta(\tfrac12+d)<d<\Psi_\alpha(\tfrac14+d)$. If
+    $\sigma=B$, this gives $\Psi_\beta(s_m)<\rho^mB$ for large $m$, which is the condition for
+    the pair to be admissible.
+  \item \emph{Proposition~\ref{prop:growth}} is proved by comparing the domains in base $b$ with
+    those in base $1/16$, without the cycle of base $b$.
+\end{itemize}

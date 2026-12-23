@@ -1,0 +1,96 @@
+\section{Conclusion and further work}\label{sec:conclusion}
+
+\subsection{The question and the answer}
+
+The question of 2002 was whether $\log_b(x+y)$ can be computed from $\log_bx$ and $\log_by$ alone. It can, if the base is part of the operation:
+\[
+  \log_b(x+y)=\log_bx\M{b}{-1}\log_by ,\qquad u\M{b}{-1}v=\log_b\bigl(b^u+b^v\bigr) .
+\]
+No single operation does this for two different bases (Theorem~\ref{thm:no-common}). The same step, repeated upwards and downwards, gives one commutative and
+associative operation for each integer level (partial, in general, and associative at the negative levels in the sense of Remark~\ref{rem:neglaws}), and one formula contains them all:
+\[
+  x\M{b}{n}y=\Ll_{-n}\bigl(\Ll_n(x)+\Ll_n(y)\bigr) .
+\]
+
+Four statements describe the family on the real numbers. On an open set of pairs admissible for both bases, the value in one base determines the value in another only at the levels $0$, $1$ and, for bases on the same side of $1$, $2$
+(Theorem~\ref{thm:A}). A real pair for which the operation exists at four consecutive levels, with the same value, is the pair $(2,2)$, and the base is $\sqrt2$ (Theorem~\ref{thm:B}). For $b>1$ and $m=\max(x,y)$, the limit as $n\to-\infty$ is $m$ if $b>e^{1/e}$ and
+$\max(m,\beta_b)$ if $1<b\le e^{1/e}$ (Theorem~\ref{thm:C}). For $0<b<1$, every negative level admits some real pair exactly when $b\le1/16$. A single pair serves at every negative level exactly when $b\le b^*=c^{1/c}$, where $c^{\,c}=2c$ and $0<c<1$, and the pair is then
+$(p,p)$, with $b^p=p$ (Theorem~\ref{thm:D}).
+
+The negative levels have no neutral element on the real numbers. We looked for one in larger sets, and the search gave three answers, which we keep under three names.
+The \emph{exact} neutral element exists down to level $-2$ or $-3$, in $\overline{\CC}$ and also in $\MM$ (Theorems~\ref{thm:E} and~\ref{thm:Mexact}). The \emph{infinitesimal} one exists at every negative level of $\MM$,
+but it returns each operand only up to an infinitesimal (Theorem~\ref{thm:Minfinitesimal}). The \emph{layered} one exists at every negative level and returns each real operand exactly, at the cost
+of a logarithm that stores the object from which it was taken (Theorem~\ref{thm:layered}).
+
+\subsection{Open problems on the real numbers}
+
+\begin{enumerate}[label=\textup{\arabic*.},ref=\arabic*]
+  \item\label{op:two} \emph{Two bases.} At the levels $-1$ and $3$, the values in two different bases together determine the pair of operands, up to its order
+    (Proposition~\ref{prop:twobases} and Corollary~\ref{cor:level3}). At the levels $4$ and $-2$ this is false for some bases (Proposition~\ref{prop:twobasesfail}). For which bases and levels is it true?
+  \item\label{op:many} \emph{More operands.} Is there a version of Theorem~\ref{thm:B} for $N\ge3$ operands that are not supposed equal? How many consecutive levels are needed? For equal
+    operands the answer is Proposition~\ref{prop:invariance}.
+  \item\label{op:sixteenth} \emph{The base $1/16$.} In Proposition~\ref{prop:growth}, does the bounded term $K(b)-\frac2{-\ln\rho_0}\ln\frac1{b-1/16}$ have a limit, or does it oscillate? Which are the analogues of Theorem~\ref{thm:deep} and
+    Proposition~\ref{prop:growth} for $N$ operands and the base $b_N$ of Corollary~\ref{cor:bN}?
+  \item\label{op:noninteger} \emph{Levels that are not integers.} This is Bennett's question~\cite{Bennett1915}. By the general formula, it is enough to define $\Pp_t$ and $\Ll_t$ for real $t$. If $A$ is an injective
+    solution of Abel's equation $A(b^x)=A(x)+1$, on a set without fixed points of $x\mapsto b^x$, one can put $\Pp_t(x)=A^{-1}\bigl(A(x)+t\bigr)$ whenever $A(x)+t$ is in the image of $A$. But there are infinitely many solutions, and a criterion to choose one is needed;
+    Kneser~\cite{Kneser1950} made a choice for $b=e$. For $0<b<1$ there is an obstruction: no continuous function $f\colon\RR\to\RR$ satisfies $f(f(x))=b^x$. Such an $f$ would be
+    injective, hence monotone, and $f\circ f$ would be increasing.
+\end{enumerate}
+
+\subsection{Open problems on the Marta complex numbers}
+
+\begin{enumerate}[label=\textup{\arabic*.},ref=\arabic*,start=5]
+  \item\label{op:topology} \emph{Topology.} We have not defined a topology on $\MM$. It should agree with that of $\CC$ on the values, separate the directed zeros of different angles, separate
+    the points $-\infty+ci$ with different $c$, and include the infinite hyperreals. Theorem~\ref{thm:nocontinuous} excludes a continuous choice of one angle for the sum, with the usual topology of the real coordinates. It does not by itself exclude every topology, or a notion of
+    continuity for operations with several outcomes.
+  \item\label{op:junctions} \emph{Junctions.} We used one rule for the turns of a sum. It carries the extreme angles of the original terms along. Which other rules, with or without such data, are associative, and what can be computed when two rules are mixed? Which rule should be used for all the sums with an absolute infinity?
+  \item\label{op:high} \emph{High levels.} With the turns stored, the levels $1$ and $2$ form a field (Theorem~\ref{thm:Mfield}), but level $3$ depends again on a branch. Definition~\ref{def:layered} gives only the negative levels of $\MMs$. How should its positive levels be defined, and
+    does the layered logarithm remove this dependence for $n\ge3$? It inverts the exponential on one side only.
+  \item\label{op:info} \emph{Information.} In this paper, to preserve information has meant that a computation can be undone. For a function with one outcome this is injectivity; for an operation with several outcomes, it says that different operands have disjoint sets of outcomes. It
+    would be useful to have a measure of what is lost when this fails.
+  \item\label{op:trans} \emph{Comparison.} The relation between $\MM$ and the transcomplex numbers~\cite{ReisAnderson2017} should be studied in detail, with the rules of the sum and the notions of equality of each.
+\end{enumerate}
+
+\subsection{Complex bases}
+
+The base has been real and positive since Section~\ref{sec:iterated}, but the recurrence also makes sense for a complex base. As in Section~\ref{sec:complexbase}, let $\lambda\neq0$ be complex,
+$b=e^\lambda$ and $b^z=e^{\lambda z}$. Three facts show what can be expected.
+
+First, the levels $0$ and $1$ do not depend on the base: level $1$ is multiplication of nonzero complex numbers for every $\lambda$.
+
+Second, the neutral elements turn with the base. For real $b>1$, the points $-\infty+ci$ with $c$ finite are neutral at level $-1$, because their exponential is $0$. For $b=i$ and
+$\lambda=\pi i/2$, we have $|i^{\,a+ci}|=e^{-\pi c/2}$, which tends to $0$ as $c\to+\infty$. If the points $a+i\infty$ with $a$ finite are added, with exponential $0$, they take their place. The last logarithm must then be chosen according to $x$, because $i^{x+4}=i^x$.
+
+Third, Theorem~\ref{thm:B} has a complex counterpart for the pair $(2,2)$.
+
+\begin{proposition}\label{prop:complextwo}
+With suitable choices of the logarithms, $4$ is a value of $2\M{b}{n}2$ at every integer level if and only if $b^2=2$, that is,
+$\lambda=\tfrac12\ln2+\pi im$ with $m\in\ZZ$. The bases are $\sqrt2$, for even $m$, and $-\sqrt2$, for odd $m$.
+\end{proposition}
+
+\begin{proof}
+At level $-1$, $4$ is a logarithm of $b^2+b^2$ if and only if $b^4=2b^2$, that is, $b^2=2$. Conversely, if $b^2=2$, then $b^4=4$. So $2$ and $4$ are fixed points of
+$z\mapsto b^z$, and at each step one can choose $2$ as a logarithm of $2$ and $4$ as a logarithm of $4$: they are $(\ln2+2\pi im)/\lambda$ and $(\ln4+4\pi im)/\lambda$. At level $n$ with $n<0$, the exponentials keep $2$, the sum is $4$, and
+the logarithms keep $4$. With $n\ge0$ the logarithms keep $2$, the sum is $4$, and the exponentials keep $4$.
+\end{proof}
+
+With the principal logarithm the base $-\sqrt2$ fails already at level $-1$, as we saw in Section~\ref{sec:complexbase}. The branch has to be stored, as in $\MM$.
+
+This leads to three questions. For which pairs of complex bases is there a conversion, in the sense of Theorem~\ref{thm:A}? What replaces the domains $D(b,n)$ and the critical bases
+$e^{-e}$, $1/16$ and $e^{1/e}$ in the plane? And how do the turns of the base, that is, the choice of $\lambda$, combine with the turns of the operands in $\MM$?
+
+\subsection{Formalization}\label{sec:formalization}
+
+The Lean file that accompanies this paper contains the general theory for an abstract exponential and logarithm, its application to the real numbers, the extended complex numbers of Section~\ref{sec:extended}, and models of $\MM$ and $\MMs$ with real and with hyperreal data. All the
+theorems, propositions, lemmas and corollaries of the paper have been checked, Theorems~\ref{thm:A} to~\ref{thm:E} among them, with the exceptions below. In this section these are Proposition~\ref{prop:complextwo}; the fact that level $1$ is the multiplication of nonzero complex numbers in
+every complex base; and the fact, stated in problem~\ref{op:noninteger}, that for $0<b<1$ no continuous function $f\colon\RR\to\RR$ satisfies $f(f(x))=b^x$.
+
+The exceptions are these.
+\begin{itemize}[nosep]
+  \item The functions $\Psi_\alpha$ and $\Psi_\beta$ of Section~\ref{sec:deep} have not been proved to be real analytic.
+  \item The decimal values, the tables, the figure and most of the numerical examples are not in the file, and neither are some remarks made in the text.
+  \item For $\MM$ and $\MMs$, what has been checked refers to the two models described at the end of Section~\ref{sec:martacomplex}. The hyperreal numbers there are one ultrapower of $\RR$, and not an arbitrary field with the transfer principle.
+\end{itemize}
+
+The file has $680$ theorems, auxiliary ones included. It contains no \texttt{sorry} and declares no axioms of its own; only the three standard axioms of Lean are used, \texttt{propext}, \texttt{Quot.sound} and \texttt{Classical.choice}. It was compiled with Lean 4.33.0 and Mathlib v4.33.0 on
+December 23, 2026. Lean checks the proofs. That the definitions and statements of the file are those of the paper has to be checked by reading them, and the beginning of the file has a table of correspondence for this purpose.

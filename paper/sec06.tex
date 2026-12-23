@@ -1,0 +1,319 @@
+\section{Change of base}\label{sec:base}
+
+For logarithms, one number is enough to change the base: $\log_kx=\log_kb\,\log_bx$. This
+section asks whether something similar holds for the operations $\M{b}{n}$, and proves
+Theorem~\ref{thm:A}.
+
+In the whole section $b$ and $k$ are two \emph{different} bases, and we write
+\[
+  \eta=\log_bk ,\qquad\text{so that}\qquad k=b^\eta,\quad \eta\neq0,\quad \eta\neq1 .
+\]
+If $b$ and $k$ are on the same side of $1$, then $\eta>0$, and we also put $r=\log_b\eta$, which is
+not $0$. If they are on opposite sides of $1$, then $\eta<0$. As both bases appear together, we
+return to the full notation $\Pp_{b,n}$, $\Ll_{b,n}$, $D(b,n)$ and $I(b,n)$.
+
+\subsection{The question, and the levels where the answer is yes}
+
+Let $A=x\M{b}{n}y$ and $B=x\M{k}{n}y$ be the values of the same pair in the two bases. We ask
+whether $B$ can be computed from $A$ alone, without the operands. As in
+Section~\ref{sec:main-results}, a \emph{conversion} from $b$ to $k$ at level $n$, on a set $S$ of
+pairs admissible for both bases, is a function $C$ with $B=C(A)$ for all pairs in $S$. Nothing
+else is asked of $C$, not even that it be continuous.
+
+At level $0$ we have $A=B=x+y$, and at level $1$, $A=B=xy$. The base does not appear in the
+value, and the identity is a conversion.
+
+\begin{proposition}\label{prop:level2conv}
+Let $b$ and $k$ be on the same side of $1$. If $x$ and $y$ are in $D(b,2)=D(k,2)$, then
+\[
+  x\M{k}{2}y=\bigl(x\M{b}{2}y\bigr)^{\log_kb} .
+\]
+\end{proposition}
+
+\begin{proof}
+$\ln A=\log_bx\,\log_by\,\ln b=\ln x\,\ln y/\ln b$, and likewise $\ln B=\ln x\,\ln y/\ln k$. Hence
+$\ln B=(\ln b/\ln k)\ln A$.
+\end{proof}
+
+For example, $4\M{2}{2}8=64$ and $4\M{4}{2}8=64^{\log_42}=8$. If $b$ and $k$ are on opposite sides
+of $1$, the sets $D(b,2)$ and $D(k,2)$ are $(1,\infty)$ and $(0,1)$, and there are no common
+pairs. The extended operation of level $2$ (Section~\ref{sec:absorbing}) is defined for all
+positive operands in every base, and for it the formula holds for any two bases, with the same
+proof.
+
+\subsection{The transition function}
+
+By Theorem~\ref{thm:general}, level $n$ is addition when it is seen through the coordinate
+$\Ll_{b,n}$. To compare two bases we compare their coordinates. For an integer $n$, let
+\[
+  T_n=\Ll_{k,n}\circ\Ll_{b,-n} ,
+\]
+defined at the real numbers where both steps exist. If $x$ is in both $D(b,n^+)$ and $D(k,n^+)$,
+then $T_n$ takes the coordinate $\Ll_{b,n}(x)$ of $x$ to its coordinate $\Ll_{k,n}(x)$. We call $T_n$
+the \emph{transition function}. For $n\ge0$ it satisfies
+\begin{equation}\label{eq:transition}
+  T_{n+1}(t)=\log_k\bigl(T_n(b^t)\bigr) ,
+\end{equation}
+where one side exists if and only if the other does. The first ones are
+\begin{equation}\label{eq:T2}
+  T_0(t)=t,\qquad T_1(t)=\frac t\eta,\qquad T_2(t)=\frac{t-r}{\eta} ,
+\end{equation}
+the last one for bases on the same side of $1$. Indeed, $\log_k(b^t)=t/\eta$ and
+$\log_k(b^t/\eta)=\bigl(t-\log_b\eta\bigr)/\eta$.
+
+\begin{lemma}\label{lem:affine}
+Let $n$ be an integer. If there is a conversion on a nonempty open set $S$ of pairs admissible for
+both bases, then $T_n$ is affine on some open interval: $T_n(t)=ct+d$.
+\end{lemma}
+
+\begin{proof}
+The map $x\mapsto\Ll_{b,n}(x)$ is a homeomorphism between open intervals. So the pairs of
+coordinates $(X,Y)=\bigl(\Ll_{b,n}(x),\Ll_{b,n}(y)\bigr)$ with $(x,y)\in S$ form an open set, which
+contains a product $U\times V$ of two open intervals. By Theorem~\ref{thm:general}, $A$ is a
+function of $X+Y$, and $B$ is an injective function of $T_n(X)+T_n(Y)$.
+
+Let $(X,Y)\in U\times V$ and let $s$ be small. The pairs $(X,Y)$ and $(X+s,Y-s)$ have the same sum,
+hence the same $A$, hence, by hypothesis, the same $B$. So $T_n(X+s)+T_n(Y-s)$ does not depend on
+$s$. The function $T_n$ is differentiable, and taking the derivative at $s=0$ gives
+$T_n'(X)=T_n'(Y)$. Now fix $Y$ and let $X$ vary: $T_n'$ is constant on $U$.
+\end{proof}
+
+By \eqref{eq:T2}, $T_0$, $T_1$ and $T_2$ are affine, which is the reason why the levels $0$, $1$ and
+$2$ have conversions. It remains to show that no other $T_n$ is affine on an interval.
+
+\begin{remark}
+The method is that of the functional equations of Jensen and Pexider~\cite{Aczel1966}. The lemma is
+close to a classical theorem on quasi-arithmetic means~\cite[Theorem~83]{HLP1952}: two continuous
+strictly monotone functions generate the same mean if and only if each is an affine function of the
+other. What is specific to the family $\M{b}{n}$ is the study of the functions $T_n$, which follows.
+\end{remark}
+
+\subsection{\texorpdfstring{The levels $n\ge3$}{The levels n >= 3}}
+
+For $n\ge3$ there can be common pairs only if $b$ and $k$ are on the same side of $1$, because
+$D(b,n)\subset D(b,2)$. If both are greater than $1$, there always are. If both are smaller than $1$,
+there may be none: $D(0.9,4)=(0.9,\,0.9095\ldots)$ and $D(0.1,4)=(0.1,\,0.7943\ldots)$ are disjoint.
+
+\begin{theorem}\label{thm:noconv-high}
+Let $n\ge3$. There is no conversion from $b$ to $k$ on any nonempty open set of pairs admissible for
+both bases.
+\end{theorem}
+
+\begin{proof}
+Suppose that there is one. Then $b$ and $k$ are on the same side of $1$, and $\eta>0$. By
+Lemma~\ref{lem:affine}, $T_n(t)=ct+d$ on an open interval. Put $m=n-1\ge2$ and $s=b^t$. By
+\eqref{eq:transition}, $T_m(s)=k^{\,ct+d}$, that is,
+\begin{equation}\label{eq:powerlaw}
+  T_m(s)=K s^{\gamma},\qquad K=k^d>0,\quad\gamma=c\eta ,
+\end{equation}
+on an open interval of positive numbers $s$.
+
+Let $J$ be the set where $T_m$ is defined, that is, the set of the real $s$ with
+$\Pp_{b,m}(s)\in D(k,m)$. Since $\Pp_{b,m}$ is continuous and strictly monotone and $D(k,m)$ is an open
+interval, $J$ is an open interval. On $J$ the function $T_m$ is real analytic, as a composition of
+exponentials and logarithms. Hence \eqref{eq:powerlaw} holds on the whole of $J\cap(0,\infty)$.
+Moreover, $T_m$ is strictly increasing, because $\Pp_{b,m}$ and $\Ll_{k,m}$ are both increasing or both
+decreasing (Proposition~\ref{prop:derivatives}). So $\gamma>0$.
+
+\emph{Both bases greater than $1$.} As $s\to\infty$, $\Pp_{b,m}(s)\to\infty$, so $J$ is unbounded to the
+right. We show by induction that, for every $j\ge2$,
+\[
+  T_j(t)=\frac{t-r}{\eta}+o(1)\qquad(t\to\infty).
+\]
+For $j=2$ this is \eqref{eq:T2}. If it holds for $j$, then by \eqref{eq:transition}
+\[
+  T_{j+1}(t)=\log_k\Bigl(\frac{b^t}{\eta}+O(1)\Bigr)=\log_k\frac{b^t}{\eta}+o(1)=\frac{t-r}{\eta}+o(1) .
+\]
+With $j=m$, \eqref{eq:powerlaw} becomes $Ks^\gamma=(s-r)/\eta+o(1)$. Dividing by $s$ and letting
+$s\to\infty$, we get $\gamma=1$ and $K=1/\eta$. What remains is $r=0$, so $\eta=1$ and $k=b$, a contradiction.
+
+\emph{Both bases smaller than $1$.} First, $J$ contains $(0,\infty)$. Otherwise $J$ has an endpoint $R$
+with $0<R<\infty$. When $s\to R$ in $J$, $T_m(s)$ tends to $H=KR^\gamma$. By continuity,
+$\Pp_{k,m}(T_m(s))=\Pp_{b,m}(s)$ gives $\Pp_{k,m}(H)=\Pp_{b,m}(R)$. So $\Pp_{b,m}(R)\in D(k,m)$ and
+$R\in J$, which is impossible, because $J$ is open. Therefore
+\begin{equation}\label{eq:allpos}
+  \Pp_{k,m}\bigl(Ks^\gamma\bigr)=\Pp_{b,m}(s)\qquad\text{for all } s>0 .
+\end{equation}
+Let $s\to\infty$. As $\gamma>0$, Corollary~\ref{cor:limits} gives $I(k,m-1)=I(b,m-1)$. Call this number
+$w$. Since $m-1\ge1$, $w>0$. Now let $s\to0$. By continuity, \eqref{eq:allpos} gives
+$\Pp_{k,m}(0)=\Pp_{b,m}(0)$, that is, $I(k,m)=I(b,m)$, or $k^w=b^w$. As $w>0$, $k=b$, a contradiction.
+\end{proof}
+
+At level $3$ the obstruction can be seen directly. With $u=\Ll_{b,2}(x)$ and $v=\Ll_{b,2}(y)$,
+Corollary~\ref{cor:product} gives $A=\Pp_{b,2}(uv)$ and $B=\Pp_{k,2}\bigl(T_2(u)\,T_2(v)\bigr)$, where
+\begin{equation}\label{eq:level3}
+  T_2(u)\,T_2(v)=\frac{uv-r(u+v)+r^2}{\eta^2} .
+\end{equation}
+The value $A$ fixes the product $uv$, but $B$ depends also on the sum $u+v$, which the product does not
+determine.
+
+\subsection{The negative levels}
+
+\begin{theorem}\label{thm:noconv-low}
+Let $n\le-1$. There is no conversion from $b$ to $k$, on the same side of $1$ or not, on any nonempty
+open set of pairs admissible for both bases.
+\end{theorem}
+
+\begin{proof}
+Put $n=-m$, $m\ge1$. Then $T_n=\Pp_{k,m}\circ\Ll_{b,m}$. If there is a conversion,
+Lemma~\ref{lem:affine}, with $t=\Pp_{b,m}(x)$, gives
+\begin{equation}\label{eq:affine-neg}
+  \Pp_{k,m}(x)=c\,\Pp_{b,m}(x)+d
+\end{equation}
+for all $x$ in an open interval. Both sides are real analytic on $\RR$, so \eqref{eq:affine-neg} holds
+for every real $x$. As $\Pp_{k,m}$ is not constant, $c\neq0$.
+
+\emph{Same side of $1$.} Let $x$ tend to the side on which $b^x\to0$. There also $k^x\to0$. By
+Corollary~\ref{cor:limits}, the two iterated exponentials tend to $I(b,m-1)$ and $I(k,m-1)$. Subtracting
+the limit of \eqref{eq:affine-neg} from \eqref{eq:affine-neg},
+\[
+  \Pp_{k,m}(x)-I(k,m-1)=c\,\bigl(\Pp_{b,m}(x)-I(b,m-1)\bigr) .
+\]
+By Proposition~\ref{prop:speed}, the left-hand side divided by $k^x$ and the right-hand side divided by
+$b^x$ tend to numbers different from $0$. Hence $(k/b)^x$ has a finite limit different from $0$, which is
+possible only if $k=b$.
+
+\emph{Opposite sides of $1$.} Let $x\to+\infty$. By Corollary~\ref{cor:limits}, the iterated exponential
+whose base is greater than $1$ tends to $+\infty$, and the other one has a finite limit. As $c\neq0$, this
+contradicts \eqref{eq:affine-neg}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:A}]
+For the levels $0$ and $1$ the statement is clear, and for level $2$ it is
+Proposition~\ref{prop:level2conv}. For the other levels it is Theorems~\ref{thm:noconv-high}
+and~\ref{thm:noconv-low}.
+\end{proof}
+
+Table~\ref{tab:noconv} shows, for some levels, two pairs with the same value in one base and different
+values in the other.
+
+\begin{table}[t]
+\centering
+\caption{Pairs with the same value $A$ in base $b$ and different values $B$ in base $k$.}\label{tab:noconv}
+\begin{tabular}{@{}ccclcc@{}}
+\toprule
+Level & $b$ & $k$ & Pair $(x,y)$ & $A$ & $B$\\
+\midrule
+$3$ & $2$ & $4$ & $(16,\,2^{64})$ & $2^{4096}$ & $2545.4561\ldots$\\
+ & & & $(256,\,65536)$ & $2^{4096}$ & $65536$\\
+$3$ & $0.4$ & $0.6$ & $(0.9,\,0.8)$ & $0.9678\ldots$ & $0.9612\ldots$\\
+ & & & $(0.93,\,0.7598\ldots)$ & $0.9678\ldots$ & $0.9533\ldots$\\
+$-1$ & $2$ & $4$ & $(0,\,0)$ & $1$ & $0.5$\\
+ & & & $(\log_2\frac32,\,-1)$ & $1$ & $0.6609\ldots$\\
+$-2$ & $2$ & $4$ & $(0,\,0)$ & $1$ & $0.2924\ldots$\\
+ & & & $(\log_2\log_2\frac52,\,\log_2\log_2\frac32)$ & $1$ & $0.4412\ldots$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{remark}
+At level $-1$ one can still pass from one base to the other by a change of scale:
+\[
+  x\M{k}{-1}y=\tfrac1\eta\bigl[(\eta x)\M{b}{-1}(\eta y)\bigr] ,
+\]
+because $k^x=b^{\eta x}$. This is not a conversion. The scale of the operands has to be changed too, and
+for that they must be known.
+\end{remark}
+
+In short, at the levels $0$ and $1$ the base is invisible, and at level $2$ it only changes an exponent. At
+every other level the value in one base does not contain the value in another. This is the first reason to
+write the base in the symbol $\M{b}{n}$.
+
+\subsection{What is missing, and how to keep it}
+
+Outside the levels $0$, $1$ and $2$ the value $A$ alone is not enough. It is enough, however, to keep one
+more number. The first way is to keep one operand: by Theorem~\ref{thm:W}, for every level $n$ and every
+pair admissible for both bases,
+\begin{equation}\label{eq:keepx}
+  y=A\W{b}{n}x\qquad\text{and}\qquad B=x\M{k}{n}\bigl(A\W{b}{n}x\bigr) .
+\end{equation}
+The second way treats both operands alike.
+
+\begin{theorem}\label{thm:keepsum}
+Let $n\ge2$ and $x,y\in D(b,n)$. Put $u=\Ll_{b,n-1}(x)$, $v=\Ll_{b,n-1}(y)$ and $S=u+v$. Then $A$ and $S$
+determine $x$ and $y$ up to their order: $u$ and $v$ are the roots of
+\[
+  z^2-Sz+\Ll_{b,n-1}(A)=0 .
+\]
+If $x$ and $y$ are also in $D(k,n)$, then $A$ and $S$ determine $B$.
+\end{theorem}
+
+\begin{proof}
+By Corollary~\ref{cor:product}, $\Ll_{b,n-1}(A)=uv$. So $u$ and $v$ have known sum and product, and the
+operands are $\Pp_{b,n-1}(u)$ and $\Pp_{b,n-1}(v)$. As $\M{k}{n}$ is commutative, the order does not matter
+for $B$.
+\end{proof}
+
+\begin{corollary}[level $3$]\label{cor:level3}
+Let $x$ and $y$ be in $D(b,3)$ and in $D(k,3)$, and let $S=\Ll_{b,2}(x)+\Ll_{b,2}(y)$. Then
+\[
+  B=\Pp_{k,2}\Bigl(\frac{\Ll_{b,2}(A)-rS+r^2}{\eta^2}\Bigr)
+  \qquad\text{and}\qquad
+  S=\frac{\Ll_{b,2}(A)+r^2-\eta^2\,\Ll_{k,2}(B)}{r} .
+\]
+In particular, $A$ and $B$ together determine the pair up to its order.
+\end{corollary}
+
+\begin{proof}
+The first formula is \eqref{eq:level3}. Since $r\neq0$, it can be solved for $S$, and
+Theorem~\ref{thm:keepsum} gives the pair.
+\end{proof}
+
+For $b=2$ and $k=4$ we have $\eta=2$ and $r=1$. In the first two rows of Table~\ref{tab:noconv},
+$\Ll_{2,2}(A)=12$, and $S$ is $8$ and $7$. The formula gives $B=\Pp_{4,2}(5/4)=4^{4^{5/4}}$ and
+$B=\Pp_{4,2}(3/2)=4^{4^{3/2}}=65536$.
+
+So, at level $3$, two bases together keep what each of them loses. The same happens at level $-1$.
+
+\begin{proposition}\label{prop:twobases}
+At level $-1$, for any two different bases, $A$ and $B$ determine the pair $(x,y)$ up to its order.
+\end{proposition}
+
+\begin{proof}
+Put $U=b^x$ and $V=b^y$. Then $A$ gives $U+V$ and, as $k^x=U^\eta$, $B$ gives $U^\eta+V^\eta$. Let $U+V=2\sigma$ be
+fixed, and let $\sigma+\delta$ and $\sigma-\delta$, with $0\le\delta<\sigma$, be the larger and the smaller
+of $U$ and $V$. The derivative of $(\sigma+\delta)^\eta+(\sigma-\delta)^\eta$ with respect to $\delta$ is
+$\eta\bigl[(\sigma+\delta)^{\eta-1}-(\sigma-\delta)^{\eta-1}\bigr]$. As $\eta\neq0$ and $\eta\neq1$, it has constant sign for
+$\delta>0$. So $U^\eta+V^\eta$ determines $\delta$.
+\end{proof}
+
+At the levels $4$ and $-2$, two bases are not always enough.
+
+\begin{proposition}\label{prop:twobasesfail}
+At level $4$ with the bases $1/4$ and $1/16$, and at level $-2$ with the bases $e^{32}$ and $e^{64}$, there are two different unordered pairs with
+the same value in the first base and the same value in the second.
+\end{proposition}
+
+\begin{proof}
+\emph{Level $4$.} Let $b=1/4$ and $k=1/16$. By Theorem~\ref{thm:domains}, $D(b,4)=(\frac14,2^{-1/2})$ and $D(k,4)=(\frac1{16},2^{-1/4})$, so the closure
+of the first interval is contained in the second. Hence $T=\Ll_{k,4}\circ\Pp_{b,4}$ is continuous and strictly increasing on $\RR$, with finite limits
+$a^-<a^+$ at $-\infty$ and $+\infty$. Choose $s$ with $2T(s)=a^-+a^+$ and put $g(t)=T(s-t)+T(s+t)$ for $t\ge0$. Then $g(t)\to a^-+a^+=g(0)$ as
+$t\to\infty$. A continuous injective function on $[0,\infty)$ is strictly monotone and cannot have this property. So $g(t_1)=g(t_2)$ for some $0\le t_1<t_2$. The pairs formed by
+$\Pp_{b,4}(s-t_i)$ and $\Pp_{b,4}(s+t_i)$, $i=1,2$, are different, because the coordinates of the $i$-th pair in base $b$ differ by $2t_i$. By Corollary~\ref{cor:domains}, they have the same value in base $b$, because
+the sum of the coordinates is $2s$, and the same value in base $k$, because there it is $g(t_i)$.
+
+\emph{Level $-2$.} Let $b=e^{32}$ and $k=e^{64}$. If $u=\Pp_{b,2}(x)$, then $u>1$, $b^x=\frac1{32}\ln u$ and $k^x=(b^x)^2$. So
+\[
+  \Pp_{k,2}(x)=T(u)=e^{(\ln u)^2/16},\qquad
+  T''(u)=\frac{T(u)}{64u^2}\bigl((\ln u)^2-8\ln u+8\bigr) .
+\]
+Let $s=e^2$ and $g(t)=T(s-t)+T(s+t)$ for $0\le t<s-1$. Then $g'(0)=0$ and $g''(0)=2T''(s)<0$, while, as $t\to s-1$, $T'(s-t)=T(s-t)\ln(s-t)/(8(s-t))\to0$ and $g'(t)\to T'(2s-1)>0$. So $g$ first
+decreases and at the end increases, and it is not injective. If $g(t_1)=g(t_2)$ with $t_1<t_2$, the pairs formed by $\Ll_{b,2}(s-t_i)$ and $\Ll_{b,2}(s+t_i)$ are different and have the
+same values in both bases. All the values exist, since $b,k>1$.
+\end{proof}
+
+This does not say that every choice of two bases fails.
+
+\begin{remark}[Provenance]
+Theorem~\ref{thm:A} was not found in the literature we consulted, for $b,k>1$ or for other bases. Its proof
+uses only classical tools.
+\end{remark}
+
+All the theorems, propositions, lemmas and corollaries of this section, Theorem~\ref{thm:A}
+among them, have been checked in Lean~4 with Mathlib, for the real numbers. As above, the
+proof of Theorem~\ref{thm:A} in the file shows first that the transition function is affine.
+At the levels $n\ge3$ it then compares the limits of the two sides of
+$\Pp_{k,n}(ct+d)=\Pp_{b,n}(t)$ on the whole line, without the interval $J$. In
+Proposition~\ref{prop:twobasesfail}, at level $-2$, the file takes the pairs with $u+v=64$
+instead of $u+v=2e^2$. With $g(u)=T(u)+T(64-u)$, the inequalities $g(32)>g(1)$ and $g'(1)<0$
+are enough, and the second derivative is not needed.
